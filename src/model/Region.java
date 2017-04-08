@@ -18,13 +18,6 @@ public interface Region {
 
     /**
      * 
-     * @return The color that is associated to this region.
-     * 
-     */
-    Color getColor();
-
-    /**
-     * 
      * @return The set of States that forms the Region.
      * 
      */
