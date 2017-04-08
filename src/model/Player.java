@@ -4,37 +4,37 @@ import java.util.Set;
 
 /**
  * 
- * The interface models the concept of Player in Risk, this interface offers 
- * different methods to access the various fields of the class. 
+ * The interface models the concept of Player in Risk, this interface offers
+ * different methods to access the various fields of the class.
  *
  */
 
 public interface Player {
 
-    
     /**
-     *@return The name of this Player.
+     * @return The name of this Player.
      */
-	String getName();
-	
-    /**
-     *@return The Color associated to this Player.
-     */
-	Color getColor();
-	
-    /**
-     *@return true if the player is controlled by a person, false if it's controlled by AI
-     */
-	boolean isHuman();
-	
-    /**
-     *@return a set of states occupied by the player 
-     */
-	Set<State> getStates();
+    String getName();
 
     /**
-     *@return a set of regions occupied by the player 
+     * @return The Color associated to this Player.
      */
-	Set<Region> getRegions();
-	
+    Color getColor();
+
+    /**
+     * @return true if the player is controlled by a person, false if it's
+     *         controlled by AI
+     */
+    boolean isHuman();
+
+    /**
+     * @return a set of states occupied by the player
+     */
+    Set<State> getStates();
+
+    /**
+     * @return a set of regions occupied by the player
+     */
+    Set<Region> getRegions();
+
 }
