@@ -1,19 +1,24 @@
 package model;
 
+/**
+ * 
+ * Interface that manages the attack between two States.
+ *
+ */
 public interface AttackManager {
 
     /**
      * method used to set attacker, defender and number of attacking tanks after
-     * having checked these values validity
+     * having checked these values validity.
      * 
-     * @param attacker:
+     * @param attacker
      *            attacking state
      * 
      * 
-     * @param defender:
+     * @param defender
      *            defending state
      * 
-     * @param nTanks:
+     * @param nTanks
      *            number of thanks the attacker wants to attack with
      * 
      * @throws IllegalArgumentException
@@ -25,16 +30,16 @@ public interface AttackManager {
     void attackStateCheck(State attacker, State defender, int nTanks) throws IllegalArgumentException;
 
     /**
-     * method used to handle the attack
+     * method used to handle the attack.
      */
 
     void evaluateResults();
 
     /**
      * method used to let the current player move some of his tanks from the
-     * attacking state to another state
+     * attacking state to another state.
      * 
-     * @param nTanks:
+     * @param nTanks
      *            number of thanks the attacker wants to move
      * 
      * @throws IllegalArgumentException
