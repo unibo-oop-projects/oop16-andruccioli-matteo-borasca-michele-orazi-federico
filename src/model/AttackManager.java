@@ -30,12 +30,6 @@ public interface AttackManager {
     void attackStateCheck(State attacker, State defender, int nTanks) throws IllegalArgumentException;
 
     /**
-     * method used to handle the attack.
-     */
-
-    void evaluateResults();
-
-    /**
      * method used to let the current player move some of his tanks from the
      * attacking state to another state.
      * 
