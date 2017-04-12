@@ -1,7 +1,10 @@
 package controller;
 
 import java.util.List;
-import java.util.Map;
+import utils.Pair;
+import model.Model;
+import model.State;
+import view.View;
 
 /**
  * Interface for a generic Controller.
@@ -13,16 +16,16 @@ public interface Controller {
      * Starts the {@link TankAnalyst} thread that checks correctness of the choice.
      * 
      * @param choice
-     *        specifies the choice made by the user: it consists of the states, where the movement is done, 
-     *        associated with the number of tanks moved.
+     *        specifies the choice made by the user: it consists of the States, where the deployment is done, 
+     *        associated with their own number of tanks deployed.
      */
-    void checkDeployment(Map<State, Integer> choice);
+    void checkDeployment(List<Pair<State, Integer>> choice);
 
     /**
      * Starts the {@link StateAnalyst} thread that checks correctness of the choice.
      * 
      * @param striker
-     *               the {@link State} owned by the stricker.
+     *               the {@link State} owned by the striker.
      * @param defender
      *               the {@link State} owned by the defender.
      * @param tanksNumber

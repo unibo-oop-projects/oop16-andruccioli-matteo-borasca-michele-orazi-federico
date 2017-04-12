@@ -12,7 +12,7 @@ public final class StatusManagerImpl implements StatusManager {
     }
 
     /**
-     * Getter of singleton pattern.
+     * Getter of the object as required in singleton pattern.
      * @return the singleton object.
      */
     public static StatusManager getStatusManager() {
