@@ -22,10 +22,9 @@ public interface Player {
     Color getColor();
 
     /**
-     * @return true if the player is controlled by a person, false if it's
-     *         controlled by AI
+     * @return true if the player is controlled by AI, false otherwise.
      */
-    boolean isHuman();
+    boolean isAI();
 
     /**
      * @return a set of states occupied by the player
