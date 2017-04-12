@@ -1,7 +1,11 @@
 package view;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+import javafx.util.Pair;
+import model.State;
 
 /**
  * 
@@ -9,6 +13,13 @@ import java.util.Optional;
  *
  */
 public interface View {
+
+    /**
+     * 
+     * Start the GUI and show mainmenu.
+     * 
+     */
+    void startView();
 
     /**
      * 
@@ -38,7 +49,7 @@ public interface View {
      * @return an Optional of a Map containing the State selected and the number of tanks to add in it.
      * 
      */
-    Optional<ListPair<<State, Integer>>> deployTanks();
+    Optional<List<Pair<State, Integer>>> deployTanks();
 
     /**
      * 
@@ -64,6 +75,16 @@ public interface View {
     * 
     */
    void updateView();
+
+   /**
+    * 
+    * Print an error message on screen.
+    * 
+    * @param error
+    *               An error message to be displayed.
+    * 
+    */
+   void printError(String error);
 
    /**
     * 
