@@ -1,7 +1,6 @@
 package view;
 
 import java.util.List;
-import java.util.Optional;
 
 import javafx.util.Pair;
 import model.State;
@@ -43,12 +42,10 @@ public interface View {
 
     /**
      * 
-     * Return the State(s) linked to the number of tanks to be added in it(s).
-     * 
-     * @return an Optional of a list containing pair with the State selected and the number of tanks to add in it.
+     * Predispose GUI to tank's "manual insertion" by user interaction.
      * 
      */
-    Optional<List<Pair<State, Integer>>> deployTanks();
+    void deployTanks();
 
     /**
      * 
@@ -56,39 +53,39 @@ public interface View {
      * Due to an error in the selection of the states it make repeat the selection phase.
      * 
      */
-   void revertAction();
+    void revertAction();
 
-   /**
-    * 
-    * Update the view. Show the action made by AI.
-    * 
-    * @param assignment
-    *                   List of pair with State selected by AI linked with the number of tanks to add in it.
-    * 
-    */
-   void updateState(List<Pair<State, Integer>> assignment);
+    /**
+     * 
+     * Update the view. Show the action made by AI.
+     * 
+     * @param assignment
+     *                   List of pair with State selected by AI linked with the number of tanks to add in it.
+     * 
+     */
+    void updateState(List<Pair<State, Integer>> assignment);
 
-   /**
-    * 
-    * Update the view after a battle.
-    * 
-    */
-   void updateView();
+    /**
+     * 
+     * Update the view after a battle.
+     * 
+     */
+    void updateView();
 
-   /**
-    * 
-    * Print an error message on screen.
-    * 
-    * @param error
-    *               An error message to be displayed.
-    * 
-    */
-   void printError(final String error);
+    /**
+     * 
+     * Print an error message on screen.
+     * 
+     * @param error
+     *               An error message to be displayed.
+     * 
+     */
+    void printError(final String error);
 
-   /**
-    * 
-    * If a player completed his objective close the Gameplay View and show another to celebrate the winner.
-    * 
-    */
-   void showVictory();
+    /**
+     * 
+     * If a player completed his objective close the Gameplay View and show another to celebrate the winner.
+     * 
+     */
+    void showVictory();
 }
