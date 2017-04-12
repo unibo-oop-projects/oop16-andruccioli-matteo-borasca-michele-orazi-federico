@@ -10,12 +10,6 @@ import java.util.Set;
  */
 
 public interface Model {
-
-    /**
-     * @return true if the player is controlled by AI, false otherwise.
-     */
-    boolean isAI();
-
     /**
      * 
      * method whose aim is to set data structures when the game is started or
@@ -60,5 +54,10 @@ public interface Model {
      * @return the singleton DeployManager
      */
     DeployManager getDeployManager();
+    
+    /**
+     * @return the player who is currently playing 
+     */
+    Player getActualPlayer();
 
 }
