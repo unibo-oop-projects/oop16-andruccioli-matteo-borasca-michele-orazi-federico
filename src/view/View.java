@@ -1,7 +1,6 @@
 package view;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 import javafx.util.Pair;
@@ -46,7 +45,7 @@ public interface View {
      * 
      * Return the State(s) linked to the number of tanks to be added in it(s).
      * 
-     * @return an Optional of a Map containing the State selected and the number of tanks to add in it.
+     * @return an Optional of a list containing pair with the State selected and the number of tanks to add in it.
      * 
      */
     Optional<List<Pair<State, Integer>>> deployTanks();
@@ -64,10 +63,10 @@ public interface View {
     * Update the view. Show the action made by AI.
     * 
     * @param assignment
-    *                   Map with State selected by AI linked with the number of tanks to add in it.
+    *                   List of pair with State selected by AI linked with the number of tanks to add in it.
     * 
     */
-   void updateState(final Map<State, Integer> assignment);
+   void updateState(List<Pair<State, Integer>> assignment);
 
    /**
     * 
@@ -84,7 +83,7 @@ public interface View {
     *               An error message to be displayed.
     * 
     */
-   void printError(String error);
+   void printError(final String error);
 
    /**
     * 
