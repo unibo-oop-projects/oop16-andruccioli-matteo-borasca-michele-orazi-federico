@@ -38,7 +38,7 @@ public interface View {
      * @return an Optional of a Map containing the State selected and the number of tanks to add in it.
      * 
      */
-    Optional<Map<State, Integer>> deployTanks();
+    Optional<ListPair<<State, Integer>>> deployTanks();
 
     /**
      * 
