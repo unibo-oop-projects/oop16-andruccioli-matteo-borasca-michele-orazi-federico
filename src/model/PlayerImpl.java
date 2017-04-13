@@ -26,18 +26,16 @@ public class PlayerImpl implements Player {
      *          color associated to the player
      * @param controlledByAI
      *          specifies if the player is controlled by a human being or by the AI
-     * @param statesConquered
-     *          specifies the set of States owned by the player when the game starts
      * @param totalTanksToDeploy
      *          n° of tanks owned by the player when the game starts
      */
     public PlayerImpl(final String name, final Color color, final boolean controlledByAI,
-            final Set<State> statesConquered, final int totalTanksToDeploy) {
+            final int totalTanksToDeploy) {
         super();
         this.name = name;
         this.color = color;
         this.controlledByAI = controlledByAI;
-        this.statesConquered = statesConquered;
+        this.statesConquered = new HashSet<>();
         this.regionsConquered = new HashSet<>();
         this.totalTanksToDeploy = totalTanksToDeploy;
         this.tanksToDeploy = 0;
