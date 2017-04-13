@@ -37,15 +37,18 @@ public interface Player {
     Set<Region> getRegions();
 
     /**
-     * @return number of tanks still undeployed by the player during the
+     * @return number of tanks still not deployed by the player during the
      *         "initialization" phase
      */
-    int getTotalTankToDeploy();
+    int getTotalTanksToDeploy();
 
     /**
      * Set number of tanks the player owns at the beginning of "initialization".
-     * phase
+     * phase.
+     * 
+     * @param nTanks
+     *          set n° of tanks the player owns when game starts
      */
-    void setTotalTankToDeploy();
+    void setTotalTanksToDeploy(int nTanks);
 
 }
