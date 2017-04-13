@@ -23,4 +23,11 @@ public interface Region {
      */
     Set<State> getStates();
 
+    /**
+     * 
+     * @return The name of the region.
+     * 
+     */
+    String getName();
+
 }
