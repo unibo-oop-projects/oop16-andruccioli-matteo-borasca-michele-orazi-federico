@@ -1,8 +1,11 @@
 package view;
 
 import java.util.List;
+import java.util.Set;
 
 import javafx.util.Pair;
+import model.AttackManager;
+import model.Player;
 import model.State;
 
 /**
@@ -23,8 +26,17 @@ public interface View {
      * 
      * Set the reference to playerList and stateList.
      * 
+     * @param playerList
+     *                      List of players of the current game.
+     *
+     *@param stateList
+     *                      List of all states.
+     * 
+     *@param attackManager
+     *                      Reference to model's AttackManger.
+     * 
      */
-    void setGameList();
+    void setGameList(final List<Player> playerList, final Set<State> stateList, final AttackManager attackManager);
 
     /**
      * 
