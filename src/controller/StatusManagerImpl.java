@@ -4,8 +4,12 @@ package controller;
  * Implementation of {@link StatusManager} interface by using singleton pattern.
  */
 public final class StatusManagerImpl implements StatusManager {
-    private static StatusManager SINGLETON = null;
+
     private Status actualStatus;
+
+    private static class LazyStatusManager {
+        private static final StatusManager SINGLETON = new StatusManagerImpl();
+    }
 
     private StatusManagerImpl() {
         this.actualStatus = Status.INITIALIZATION;
@@ -16,10 +20,7 @@ public final class StatusManagerImpl implements StatusManager {
      * @return the singleton object.
      */
     public static StatusManager getStatusManager() {
-        if (SINGLETON == null) {
-            SINGLETON = new StatusManagerImpl();
-        }
-        return SINGLETON;
+        return LazyStatusManager.SINGLETON;
     }
 
     @Override
