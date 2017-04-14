@@ -54,7 +54,7 @@ public interface Model {
      * @return the singleton DeployManager
      */
     DeployManager getDeployManager();
-    
+
     /**
      * @return the player who is currently playing 
      */

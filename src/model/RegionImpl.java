@@ -1,5 +1,6 @@
 package model;
 
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -18,17 +19,15 @@ public class RegionImpl implements Region {
      * @param name
      *          the name of the region.
      * @param bonus
-     *          n° of tanks gained at the beginning of each turn by the owner of the region.
-     * @param associatedStates
-     *          states of which the region consists 
+     *          n° of tanks gained at the beginning of each turn by the owner of the region. 
      * 
      */
 
-    public RegionImpl(final String name, final int bonus, final Set<State> associatedStates) {
+    public RegionImpl(final String name, final int bonus) {
         super();
         this.name = name;
         this.bonus = bonus;
-        this.associatedStates = associatedStates;
+        this.associatedStates = new HashSet<>();
     }
 
     @Override
@@ -45,4 +44,10 @@ public class RegionImpl implements Region {
     public String getName() {
         return this.name;
     }
+
+    @Override
+    public void addAssociatedState(final State state) {
+        this.associatedStates.add(state);
+    }
+
 }
