@@ -31,7 +31,7 @@ public interface View {
      * Checks for changes in states and update the current view.
      * 
      */
-    void updateStaes();
+    void updateStates();
 
     /**
      * 
