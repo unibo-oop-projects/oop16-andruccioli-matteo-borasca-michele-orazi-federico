@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Set;
+
 /**
  * 
  * The interface models what a geographical State is in Risk, this interface offers 
@@ -8,6 +10,11 @@ package model;
  *
  */
 public interface State {
+
+    /**
+     *@return The name of this State.
+     */
+    String getName();
 
     /**
      *@return The number of tanks on this State.
@@ -29,8 +36,7 @@ public interface State {
 
     /**
      * Method called after an attack has finished and some tanks of this State have been 
-     * destroyed, this method also takes care to update the total number of tanks of the
-     * owner of the State.
+     * destroyed.
      * 
      * @param nTanks
      *           The number of tanks that have been destroyed.
@@ -47,4 +53,24 @@ public interface State {
      *            The number of tanks to move.
      */
     void moveTanks(State destination, int nTanks);
+
+
+    /**
+     * @return A set of the Neighbouring States.
+     */
+    Set<State> getNeighbouringStates();
+
+    /**
+     * @return the Region which contains the state.
+     */
+    Region getRegion();
+
+    /**
+     * 
+     * @param state
+     *          state which adjoins this one.
+     * 
+     */
+    void addNeighbouringState(State state);
+
 }
