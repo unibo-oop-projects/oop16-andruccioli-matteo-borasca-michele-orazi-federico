@@ -8,6 +8,14 @@ package model;
 public interface AttackManager {
 
     /**
+     * 
+     * @return
+     *          The Instance of the AttackManager.
+     * 
+     */
+    AttackManager getInstance();
+
+    /**
      * method used to set attacker, defender and number of attacking tanks after
      * having checked these values validity.
      * 

@@ -10,6 +10,13 @@ import java.util.Map;
 public interface DeployManager {
 
     /**
+     * 
+     * @return The instance of the DeployManager.
+     * 
+     */
+    DeployManager getInstance();
+
+    /**
      * Method that checks if a combination of State and nTanks is valid for that
      * player, if it's valid the assignment is committed.
      * 

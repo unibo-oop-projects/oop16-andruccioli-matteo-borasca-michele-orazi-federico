@@ -1,6 +1,7 @@
 package model;
 
-import java.util.Map;
+import java.util.List;
+import javafx.util.Pair;
 
 /**
  * 
@@ -10,11 +11,18 @@ import java.util.Map;
 public interface AIManager {
 
     /**
+     * 
+     * @return
+     *          Returns the instance of the AIManager.
+     * 
+     */
+    AIManager getInstance();
+    /**
      * Method that deploy the tanks for AI players.
      * 
      * @return The combination of State-Amount of tanks that player made.
      */
-    Map<State, Integer> deployTanks();
+    List<Pair<State, Integer>> deployTanks();
 
     /**
      * Method used for AI players to attack.
