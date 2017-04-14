@@ -1,6 +1,8 @@
 package controller;
 
 import java.util.List;
+import java.util.concurrent.Semaphore;
+
 import utils.Pair;
 import model.Model;
 import model.State;
@@ -94,4 +96,9 @@ public interface Controller {
      */
     void tanksToMove(State from, State where, int tanksNumber);
 
+    /**
+     * Return a semaphore used for the synchronization of threads. 
+     * @return the semaphore.
+     */
+    Semaphore getSemaphore();
 }

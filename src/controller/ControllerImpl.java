@@ -1,6 +1,7 @@
 package controller;
 
 import java.util.List;
+import java.util.concurrent.Semaphore;
 import utils.Pair;
 import model.Model;
 import model.State;
@@ -14,11 +15,15 @@ public final class ControllerImpl implements Controller {
     private Model model;
     private View view;
     private StatusManager statusMgr;
+    private Semaphore sem;
 
-    private static Controller SINGLETON = null;
+    private static class LazyController {
+        private static final Controller SINGLETON = new ControllerImpl();
+    }
 
     private ControllerImpl() {
         this.statusMgr = StatusManagerImpl.getStatusManager();
+        this.sem = new Semaphore(0);
     }
 
     /**
@@ -26,10 +31,7 @@ public final class ControllerImpl implements Controller {
      * @return the singleton object.
      */
     public static Controller getController() {
-        if (SINGLETON == null) {
-            SINGLETON = new ControllerImpl();
-        }
-        return SINGLETON;
+        return LazyController.SINGLETON;
     }
 
     @Override
@@ -57,7 +59,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initialization(final List<String> players) {
-
+        new Initializer(this.model, this.view, players).start();
     }
 
     @Override
@@ -88,6 +90,11 @@ public final class ControllerImpl implements Controller {
     public void tanksToMove(final State from, final State where, final int tanksNumber) {
         this.statusMgr.setGameStatus(Status.MOVEMENT);
         this.checkStates(from, where, tanksNumber);
+    }
+
+    @Override
+    public Semaphore getSemaphore() {
+        return this.sem;
     }
 
 }
