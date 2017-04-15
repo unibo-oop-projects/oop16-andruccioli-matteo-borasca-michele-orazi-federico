@@ -2,7 +2,7 @@ package controller;
 
 import java.util.List;
 import java.util.concurrent.Semaphore;
-import utils.Pair;
+import javafx.util.Pair;
 import model.Model;
 import model.State;
 import view.View;
