@@ -26,8 +26,6 @@ public class StatesArmer extends Thread {
 
     @Override
     public void run() {
-        StatusManager statusMgr = StatusManagerImpl.getStatusManager();
-
         while (!this.model.getDeployManager().isDeploymentPhaseFinished()) {
             this.model.getDeployManager().setTanksToDeploy();
             if (this.model.getActualPlayer().isAI()) {
@@ -36,13 +34,13 @@ public class StatesArmer extends Thread {
             } else { //The actual player is a normal user.
                 try {
                     this.view.deployTanks();
-                    ControllerImpl.getController().getSemaphore().acquire();
+                    ControllerFactory.getController().getSemaphore().acquire();
                 } catch (InterruptedException e) { }
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
         }
-        statusMgr.setGameStatus(Status.DEPLOYMENT);
+        StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
     }
 

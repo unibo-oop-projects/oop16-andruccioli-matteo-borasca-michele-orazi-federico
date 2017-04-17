@@ -14,15 +14,13 @@ public final class ControllerImpl implements Controller {
 
     private Model model;
     private View view;
-    private StatusManager statusMgr;
     private Semaphore sem;
 
     private static class LazyController {
-        private static final Controller SINGLETON = new ControllerImpl();
+        private static final ControllerImpl SINGLETON = new ControllerImpl();
     }
 
     private ControllerImpl() {
-        this.statusMgr = StatusManagerImpl.getStatusManager();
         this.sem = new Semaphore(0);
     }
 
@@ -30,7 +28,7 @@ public final class ControllerImpl implements Controller {
      * Getter of the object as required in singleton pattern.
      * @return the singleton object.
      */
-    public static Controller getController() {
+    public static ControllerImpl getController() {
         return LazyController.SINGLETON;
     }
 
@@ -47,14 +45,14 @@ public final class ControllerImpl implements Controller {
     @Override
     public void endTurn() {
         this.model.shiftPlayer();
-        this.statusMgr.setGameStatus(Status.DEPLOYMENT);
+        StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.view.updateInfoPlayer();
         this.initBattle();
     }
 
     @Override
     public Status getGameStatus() {
-        return this.statusMgr.getGameStatus();
+        return StatusManager.getStatusManager().getGameStatus();
     }
 
     @Override
@@ -88,7 +86,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void tanksToMove(final State from, final State where, final int tanksNumber) {
-        this.statusMgr.setGameStatus(Status.MOVEMENT);
+        StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
         this.checkStates(from, where, tanksNumber);
     }
 
