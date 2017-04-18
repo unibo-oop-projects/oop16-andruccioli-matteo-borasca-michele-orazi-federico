@@ -58,12 +58,12 @@ public class PlayerImpl implements Player {
 
     @Override
     public Set<State> getStates() {
-        return this.statesConquered;
+        return new HashSet<>(this.statesConquered);
     }
 
     @Override
     public Set<Region> getRegions() {
-        return this.regionsConquered;
+        return new HashSet<>(this.regionsConquered);
     }
 
     @Override
