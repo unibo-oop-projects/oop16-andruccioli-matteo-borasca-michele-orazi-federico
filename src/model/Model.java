@@ -33,12 +33,12 @@ public interface Model {
     /**
      * @return the players' list
      */
-    List<Player> getPlayers();
+    List<PlayerInfo> getPlayers();
 
     /**
      * @return a set of States
      */
-    Set<State> getStates();
+    Set<StateInfo> getStates();
 
     /**
      * @return the singleton AttackManager

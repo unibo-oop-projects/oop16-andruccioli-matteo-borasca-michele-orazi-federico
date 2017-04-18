@@ -22,7 +22,7 @@ public interface AIManager {
      * 
      * @return The combination of State-Amount of tanks that player made.
      */
-    List<Pair<State, Integer>> deployTanks();
+    List<Pair<StateInfo, Integer>> deployTanks();
 
     /**
      * Method used for AI players to attack.
