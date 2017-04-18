@@ -54,7 +54,7 @@ public class AttackManager {
      *             suitable as attacker and defender ) or nTanks is not
      *             appropriate
      */
-    void attackStateCheck(final State attacker, final State defender, final int nTanks)
+    public void attackStateCheck(final State attacker, final State defender, final int nTanks)
             throws IllegalArgumentException {
 
     }
@@ -70,11 +70,11 @@ public class AttackManager {
      *             if nTanks is not appropriate
      */
 
-    void moveTanks(final int nTanks) throws IllegalArgumentException {
+    public void moveTanks(final int nTanks) throws IllegalArgumentException {
 
     }
 
-    List<Pair<Integer, Integer>> getDice() {
+    public List<Pair<Integer, Integer>> getDice() {
         return lastDiceRoll;
     }
 }
