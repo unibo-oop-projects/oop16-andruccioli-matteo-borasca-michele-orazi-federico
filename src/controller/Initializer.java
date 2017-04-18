@@ -34,7 +34,7 @@ public class Initializer extends Thread {
     @Override
     public void run() {
         this.model.initGame(this.players);
-        this.view.setGameList(this.model.getPlayers(), this.model.getStates(), this.model.getAttackManager());
+        this.view.setGameList(this.model.getPlayers(), this.model.getStates());
         this.view.updateStates();
         this.view.updateInfoPlayer();
         new StatesArmer(this.model, this.view).start();
