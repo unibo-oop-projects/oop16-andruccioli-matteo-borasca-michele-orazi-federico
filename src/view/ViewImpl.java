@@ -3,6 +3,7 @@ package view;
 import java.util.List;
 import java.util.Set;
 
+import controller.SurrogateController;
 import javafx.util.Pair;
 import model.PlayerInfo;
 import model.StateInfo;
@@ -15,16 +16,20 @@ import model.StateInfo;
  */
 public class ViewImpl implements View {
 
-    private static List<PlayerInfo> playerList;
-    private static Set<StateInfo> stateList;
+    private static SurrogateController controller;
+    private List<PlayerInfo> playerList;
+    private Set<StateInfo> stateList;
 
     /**
      * 
      * Class constructor.
      * 
+     * @param c
+     *          Reference to Controller interface.
+     * 
      */
-    public ViewImpl() {
-
+    public ViewImpl(final SurrogateController c) {
+        setController(c);
     }
 
     @Override
@@ -35,8 +40,8 @@ public class ViewImpl implements View {
 
     @Override
     public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) {
-        // TODO Auto-generated method stub
-
+        this.playerList = playerList;
+        this.stateList = stateList;
     }
 
     @Override
@@ -85,6 +90,53 @@ public class ViewImpl implements View {
     public void showVictory() {
         // TODO Auto-generated method stub
 
+    }
+
+    /**
+     * 
+     * Setter for the controller.
+     * 
+     * @param c
+     *          Controller of the game.
+     * 
+     */
+    private void setController(final SurrogateController c) {
+        ViewImpl.controller = c;
+    }
+
+    /**
+     * 
+     * Getter for the controller.
+     * 
+     * @return
+     *          Return the controller of the game.
+     */
+    protected static SurrogateController getController() {
+        return ViewImpl.controller;
+    }
+
+    /**
+     * 
+     * Getter for playerList.
+     * 
+     * @return
+     *          Return the player list of the game.
+     * 
+     */
+    protected List<PlayerInfo> getPlayerList() {
+        return this.playerList;
+    }
+
+    /**
+     * 
+     * Getter for stateList.
+     * 
+     * @return
+     *          Return the state list of the game.
+     * 
+     */
+    protected Set<StateInfo> getStateList() {
+        return this.stateList;
     }
 
 }
