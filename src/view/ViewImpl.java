@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Set;
 
 import javafx.util.Pair;
-import model.AttackManager;
 import model.Player;
 import model.State;
 
@@ -18,7 +17,6 @@ public class ViewImpl implements View {
 
     private static List<Player> playerList;
     private static Set<State> stateList;
-    private static AttackManager attackManager;
 
     /**
      * 
@@ -36,7 +34,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void setGameList(final List<Player> playerList, final Set<State> stateList, final AttackManager attackManager) {
+    public void setGameList(final List<Player> playerList, final Set<State> stateList) {
         // TODO Auto-generated method stub
 
     }
