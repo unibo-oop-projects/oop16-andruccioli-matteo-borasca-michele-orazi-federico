@@ -71,7 +71,7 @@ public interface View {
      *                   List of pair with State selected by AI linked with the number of tanks to add in it.
      * 
      */
-    void updateState(List<Pair<State, Integer>> assignment);
+    void updateStates(List<Pair<State, Integer>> assignment);
 
     /**
      * 

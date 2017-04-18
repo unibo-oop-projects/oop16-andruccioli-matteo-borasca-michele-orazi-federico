@@ -64,7 +64,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void updateState(List<Pair<State, Integer>> assignment) {
+    public void updateStates(final List<Pair<State, Integer>> assignment) {
         // TODO Auto-generated method stub
 
     }
