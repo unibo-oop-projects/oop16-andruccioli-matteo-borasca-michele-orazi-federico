@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Set;
 
 import javafx.util.Pair;
-import model.Player;
-import model.State;
+import model.PlayerInfo;
+import model.StateInfo;
 
 /**
  * 
@@ -32,7 +32,7 @@ public interface View {
      *                      List of all states.
      * 
      */
-    void setGameList(final List<Player> playerList, final Set<State> stateList);
+    void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList);
 
     /**
      * 
@@ -71,7 +71,7 @@ public interface View {
      *                   List of pair with State selected by AI linked with the number of tanks to add in it.
      * 
      */
-    void updateStates(List<Pair<State, Integer>> assignment);
+    void updateStates(final List<Pair<StateInfo, Integer>> assignment);
 
     /**
      * 

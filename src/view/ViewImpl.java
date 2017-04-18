@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Set;
 
 import javafx.util.Pair;
-import model.Player;
-import model.State;
+import model.PlayerInfo;
+import model.StateInfo;
 
 /**
  * 
@@ -15,8 +15,8 @@ import model.State;
  */
 public class ViewImpl implements View {
 
-    private static List<Player> playerList;
-    private static Set<State> stateList;
+    private static List<PlayerInfo> playerList;
+    private static Set<StateInfo> stateList;
 
     /**
      * 
@@ -34,7 +34,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void setGameList(final List<Player> playerList, final Set<State> stateList) {
+    public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) {
         // TODO Auto-generated method stub
 
     }
@@ -64,7 +64,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void updateStates(final List<Pair<State, Integer>> assignment) {
+    public void updateStates(final List<Pair<StateInfo, Integer>> assignment) {
         // TODO Auto-generated method stub
 
     }
