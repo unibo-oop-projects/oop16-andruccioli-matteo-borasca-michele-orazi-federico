@@ -1,7 +1,5 @@
 package model;
 
-import java.util.Set;
-
 /**
  * 
  * The interface models what a geographical State is in Risk, this interface offers 
@@ -9,22 +7,7 @@ import java.util.Set;
  * subtract and move tanks from one State to another.
  *
  */
-public interface State {
-
-    /**
-     *@return The name of this State.
-     */
-    String getName();
-
-    /**
-     *@return The number of tanks on this State.
-     */
-    int getTanks();
-
-    /**
-     * @return The player owner of this State.
-     */
-    Player getPlayer();
+public interface State extends StateInfo {
 
     /**
      * Add a specified number of tanks on this State.
@@ -53,17 +36,6 @@ public interface State {
      *            The number of tanks to move.
      */
     void moveTanks(State destination, int nTanks);
-
-
-    /**
-     * @return A set of the Neighbouring States.
-     */
-    Set<State> getNeighbouringStates();
-
-    /**
-     * @return the Region which contains the state.
-     */
-    Region getRegion();
 
     /**
      * 

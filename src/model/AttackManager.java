@@ -1,19 +1,38 @@
 package model;
 
+import java.util.List;
+
+import javafx.util.Pair;
+
 /**
  * 
  * Interface that manages the attack between two States.
  *
  */
-public interface AttackManager {
+public class AttackManager {
+
+    private final int DEFENDING_TANKS = 3;
+    private Player actualPlayer;
+    private StateInfo defender;
+    private StateInfo attacker;
+    private int attackerTanks;
+    private List<Pair<Integer, Integer>> lastDiceRoll;
+
+    private static class AttackManagerHolder {
+        private static final AttackManager SINGLETON = new AttackManager();
+    }
+
+    private AttackManager() {
+    }
 
     /**
      * 
-     * @return
-     *          The Instance of the AttackManager.
+     * @return The instance of the AttackManager.
      * 
      */
-    AttackManager getInstance();
+    public static AttackManager getInstance() {
+        return AttackManagerHolder.SINGLETON;
+    }
 
     /**
      * method used to set attacker, defender and number of attacking tanks after
@@ -35,10 +54,13 @@ public interface AttackManager {
      *             suitable as attacker and defender ) or nTanks is not
      *             appropriate
      */
-    void attackStateCheck(State attacker, State defender, int nTanks) throws IllegalArgumentException;
+    void attackStateCheck(final State attacker, final State defender, final int nTanks)
+            throws IllegalArgumentException {
+
+    }
 
     /**
-     * method used to let the current player move some of his tanks from the
+     * Method used to let the current player move some of his tanks from the
      * attacking state to another state.
      * 
      * @param nTanks
@@ -48,6 +70,11 @@ public interface AttackManager {
      *             if nTanks is not appropriate
      */
 
-    void moveTanks(int nTanks) throws IllegalArgumentException;
+    void moveTanks(final int nTanks) throws IllegalArgumentException {
 
+    }
+
+    List<Pair<Integer, Integer>> getDice() {
+        return lastDiceRoll;
+    }
 }

@@ -1,0 +1,36 @@
+package model;
+
+import java.util.Set;
+
+/**
+ * 
+ * An interface that makes accessible the informations of a State.
+ *
+ */
+public interface StateInfo {
+
+    /**
+     * @return The name of this State.
+     */
+    String getName();
+
+    /**
+     * @return The number of tanks on this State.
+     */
+    int getTanks();
+
+    /**
+     * @return The player owner of this State.
+     */
+    Player getPlayer();
+
+    /**
+     * @return the Region which contains the state.
+     */
+    Region getRegion();
+
+    /**
+     * @return A set of the Neighbouring States.
+     */
+    Set<State> getNeighbouringStates();
+}
