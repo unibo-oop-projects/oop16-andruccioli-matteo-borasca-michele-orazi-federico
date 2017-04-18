@@ -4,9 +4,11 @@ import java.util.List;
 import java.util.Set;
 
 import controller.SurrogateController;
+import javafx.application.Application;
 import javafx.util.Pair;
 import model.PlayerInfo;
 import model.StateInfo;
+import view.mainmenu.MainMenu;
 
 /**
  * 
@@ -34,8 +36,7 @@ public class ViewImpl implements View {
 
     @Override
     public void startView() {
-        // TODO Auto-generated method stub
-
+        Application.launch(MainMenu.class);
     }
 
     @Override
