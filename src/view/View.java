@@ -1,8 +1,10 @@
 package view;
 
 import java.util.List;
+import java.util.Set;
 
 import javafx.util.Pair;
+import model.Player;
 import model.State;
 
 /**
@@ -23,15 +25,21 @@ public interface View {
      * 
      * Set the reference to playerList and stateList.
      * 
+     * @param playerList
+     *                      List of players of the current game.
+     *
+     *@param stateList
+     *                      List of all states.
+     * 
      */
-    void setGameList();
+    void setGameList(final List<Player> playerList, final Set<State> stateList);
 
     /**
      * 
      * Checks for changes in states and update the current view.
      * 
      */
-    void updateStaes();
+    void updateStates();
 
     /**
      * 
@@ -63,14 +71,17 @@ public interface View {
      *                   List of pair with State selected by AI linked with the number of tanks to add in it.
      * 
      */
-    void updateState(List<Pair<State, Integer>> assignment);
+    void updateStates(List<Pair<State, Integer>> assignment);
 
     /**
      * 
-     * Update the view after a battle.
+     * Update the view. Show value of dice after a battle.
+     * 
+     * @param diceValue
+     *                  List of pair containing two integer that are the value of dice thrown by players or AI.
      * 
      */
-    void updateView();
+    void updateDice(final List<Pair<Integer, Integer>> diceValue);
 
     /**
      * 
