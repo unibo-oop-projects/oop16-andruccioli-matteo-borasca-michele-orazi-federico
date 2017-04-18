@@ -70,7 +70,7 @@ public class ViewImpl implements View {
     }
 
     @Override
-    public void updateView() {
+    public void updateDice(final List<Pair<Integer, Integer>> diceValue) {
         // TODO Auto-generated method stub
 
     }

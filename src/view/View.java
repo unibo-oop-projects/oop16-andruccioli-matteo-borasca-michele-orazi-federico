@@ -75,10 +75,13 @@ public interface View {
 
     /**
      * 
-     * Update the view after a battle.
+     * Update the view. Show value of dice after a battle.
+     * 
+     * @param diceValue
+     *                  List of pair containing two integer that are the value of dice thrown by players or AI.
      * 
      */
-    void updateView();
+    void updateDice(final List<Pair<Integer, Integer>> diceValue);
 
     /**
      * 
