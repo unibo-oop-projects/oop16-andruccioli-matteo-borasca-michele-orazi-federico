@@ -1,9 +1,5 @@
 package view.mainmenu;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDialog;
 
@@ -11,9 +7,7 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 
 
@@ -31,7 +25,7 @@ public final class MainMenu extends Application {
     private static final double SPACING = 23;
 
     @Override
-    public void start(final Stage stage) throws IOException {
+    public void start(final Stage stage) {
         final BorderPane mainPane = new BorderPane();
         final VBox buttonContainer = new VBox(MainMenu.SPACING);
         final Scene scene = new Scene(mainPane, MainMenu.WIDTH, MainMenu.HEIGHT);
@@ -66,11 +60,11 @@ public final class MainMenu extends Application {
             gameRulesDiag.show();
         });
 
+        System.out.println(exit.getRipplerFill());
+
         /* Setting up Logo Image. */
-        //StackPane logoContainer = new StackPane();
-       SVGPath logo = new SVGPath();
-       logo.getStyleClass().add("logo-image");
-       logo.setContent(new BufferedReader(new InputStreamReader(this.getClass().getResourceAsStream("/images/tankLogo.txt"))).readLine());
+        LogoContainer logo = new LogoContainer();
+        logo.setContent(getClass().getResourceAsStream("/images/tankLogo.txt"));
 
         /* Completing Stage. */
         buttonContainer.getChildren().addAll(logo, newGame, loadGame, gameRules, options, exit);
