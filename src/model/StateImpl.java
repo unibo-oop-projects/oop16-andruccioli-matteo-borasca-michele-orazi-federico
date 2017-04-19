@@ -95,4 +95,9 @@ public class StateImpl implements State {
         return this.name;
     }
 
+    @Override
+    public State forwarder() {
+        return this;
+    }
+
 }
