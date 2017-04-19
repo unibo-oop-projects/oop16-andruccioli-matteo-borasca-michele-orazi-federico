@@ -153,7 +153,8 @@ public final class AttackManager {
      * come se il dado non fosse mai stato tirato.
      * Poi ordina queste liste di dadi per facilitare il confronto in seguito. Aggiunge alla lista 
      * List<Pair<Integer, Integer>> lastDiceRoll i risultati dei dadi già accoppiati, dopo di chè chiama il metodo 
-     * per confrontare i risultati. 
+     * per confrontare i risultati.
+     * Poi si controlla se lo stato difensore è stato conquistato, in caso positivo si gestisce la conquista. 
      */
     private void evaluateAttack() {
         List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
@@ -175,6 +176,9 @@ public final class AttackManager {
             this.lastDiceRoll.add(new Pair<Integer, Integer>(attackerDice.get(i), defenderDice.get(i)));
         }
         diceComparison();
+        if (this.defender.getTanks() == 0) {
+            conquerState();
+        }
     }
 
     /*
@@ -199,8 +203,6 @@ public final class AttackManager {
     /*
      * Fa il confronto tra i dadi attaccanti e difensori salvati in this.lastDiceRoll, a seconda del risultato
      * distrugge un carro dell'attaccante o del difensore.
-     * Alla fine del confronto controlla se lo stato difensore è rimasto senza carri, in quel caso viene chiamato
-     * il metodo che gestisce la conquista di uno stato.
      */
     private void diceComparison() {
         for (Pair<Integer, Integer> p : this.lastDiceRoll) {
@@ -209,9 +211,6 @@ public final class AttackManager {
             } else if (p.getKey() > p.getValue() && p.getKey() != 0 && p.getValue() != 0) {
                 this.defender.destroyTanks(1);
             }
-        }
-        if (this.defender.getTanks() == 0) {
-            conquerState();
         }
     }
 
