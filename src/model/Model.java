@@ -58,6 +58,6 @@ public interface Model {
     /**
      * @return the player who is currently playing 
      */
-    Player getActualPlayer();
+    PlayerInfo getActualPlayer();
 
 }

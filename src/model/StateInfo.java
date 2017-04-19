@@ -33,4 +33,9 @@ public interface StateInfo {
      * @return A set of the Neighbouring States.
      */
     Set<State> getNeighbouringStates();
+    
+    /**
+     * @return An instance of the extended interface.
+     */
+    State forwarder();
 }
