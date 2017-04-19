@@ -39,8 +39,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void checkStates(final StateInfo striker, final StateInfo defender, final int tanksNumber) {
-
+    public void checkStates(final StateInfo source, final StateInfo destination, final int tanksNumber) {
+        new StatesAnalyst(this.model, this.view, source, destination, tanksNumber).start();
     }
 
     @Override
@@ -63,7 +63,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initBattle() {
-
+        new BattleManager(this.model, this.view).start();
     }
 
     @Override
@@ -86,9 +86,9 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void tanksToMove(final StateInfo from, final StateInfo where, final int tanksNumber) {
+    public void tanksToMove(final StateInfo source, final StateInfo destination, final int tanksNumber) {
         StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
-        this.checkStates(from, where, tanksNumber);
+        this.checkStates(source, destination, tanksNumber);
     }
 
     @Override

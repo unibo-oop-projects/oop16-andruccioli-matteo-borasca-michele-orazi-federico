@@ -39,9 +39,9 @@ public class TanksAnalyst extends Thread {
     @Override
     public void run() {
         try {
-            this.model.getDeployManager().assignmentCheck((List<Pair<model.State, Integer>>) this.choice.stream()
-                                                           .map(e -> new Pair<model.State, Integer>(e.getKey().forwarder(), e.getValue()))
-                                                           .collect(Collectors.toCollection(ArrayList::new)));
+            this.model.getDeployManager().assignmentCheck(this.choice.stream()
+                                                          .map(e -> new Pair<model.State, Integer>(e.getKey().forwarder(), e.getValue()))
+                                                          .collect(Collectors.toCollection(ArrayList::new)));
             ControllerFactory.getController().getSemaphore().release();
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
