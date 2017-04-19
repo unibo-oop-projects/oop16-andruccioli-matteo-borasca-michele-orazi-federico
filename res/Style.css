@@ -1,0 +1,11 @@
+.menu-button {
+	-fx-padding: 0.7em 0.57em;
+    -fx-font-size: 15px;
+    -jfx-button-type: RAISED;
+    -fx-background-color: WHITE;
+    -fx-pref-width: 210;
+}
+
+.menu-button:hover {
+	-fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0)
+}
