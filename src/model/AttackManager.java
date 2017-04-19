@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Random;
 
 import javafx.util.Pair;
+import model.exceptions.GameOverException;
 import utils.CircularList;
 import utils.CircularListImpl;
 
@@ -220,13 +221,16 @@ public final class AttackManager {
      * e poi effettua lo spostamento dei carri che hanno attaccato nello stato appena conquistato, setta la flag di conquista a true
      * e infine controlla se il giocatore ha perso perché non ha più stati.
      */
-    private void conquerState() {
+    private void conquerState() throws GameOverException {
         this.defender.getPlayer().getStates().remove(this.defender);
         this.attacker.getPlayer().getStates().add(this.defender);
         this.attacker.moveTanks(this.defender, this.attackerTanks);
         this.conquered = true;
         if (this.defender.getPlayer().getStates().isEmpty()) {
             playerConquered();
+        }
+        if (/*player.aimAchieved()*/AttackManager.rnd.nextInt(MAX_NUMBER_OF_ROLLS) == DICE_FACES) {
+            throw new GameOverException(this.players.getHead().getName());
         }
     }
 
