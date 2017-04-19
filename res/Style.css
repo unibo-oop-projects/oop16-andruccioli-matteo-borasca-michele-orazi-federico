@@ -7,5 +7,17 @@
 }
 
 .menu-button:hover {
-	-fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0)
+	-fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0);
+}
+
+.logo-image {
+	-fx-fill: WHITE;
+	-fx-stroke: grey;
+	-fx-stroke-width: 0.5;
+	-fx-effect: dropshadow(gaussian, grey, 10, 0, 0, 0);
+}
+
+.logo-image:hover {
+	-fx-stroke-width: 0.2;
+	-fx-effect: dropshadow(gaussian, grey, 6, 0, 0, 0);
 }

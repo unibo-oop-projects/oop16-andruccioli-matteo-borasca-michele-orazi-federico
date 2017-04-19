@@ -1,5 +1,9 @@
 package view.mainmenu;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDialog;
 
@@ -7,7 +11,9 @@ import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.SVGPath;
 import javafx.stage.Stage;
 
 
@@ -22,10 +28,10 @@ public final class MainMenu extends Application {
     /* Setting up constants. */
     private static final double WIDTH = 400;
     private static final double HEIGHT = 600;
-    private static final double SPACING = 20;
+    private static final double SPACING = 23;
 
     @Override
-    public void start(final Stage stage) {
+    public void start(final Stage stage) throws IOException {
         final BorderPane mainPane = new BorderPane();
         final VBox buttonContainer = new VBox(MainMenu.SPACING);
         final Scene scene = new Scene(mainPane, MainMenu.WIDTH, MainMenu.HEIGHT);
@@ -60,8 +66,14 @@ public final class MainMenu extends Application {
             gameRulesDiag.show();
         });
 
+        /* Setting up Logo Image. */
+        //StackPane logoContainer = new StackPane();
+       SVGPath logo = new SVGPath();
+       logo.getStyleClass().add("logo-image");
+       logo.setContent(new BufferedReader(new InputStreamReader(this.getClass().getResourceAsStream("/images/tankLogo.txt"))).readLine());
+
         /* Completing Stage. */
-        buttonContainer.getChildren().addAll(newGame, loadGame, gameRules, options, exit);
+        buttonContainer.getChildren().addAll(logo, newGame, loadGame, gameRules, options, exit);
         buttonContainer.setAlignment(Pos.CENTER);
         mainPane.setCenter(buttonContainer);
         /* Reset Focus. */
