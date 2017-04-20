@@ -3,7 +3,7 @@ package controller;
 import java.util.List;
 import javafx.util.Pair;
 import model.Model;
-import model.State;
+import model.StateInfo;
 import view.View;
 
 /**
@@ -19,7 +19,7 @@ public interface SurrogateController {
      *        specifies the choice made by the user: it consists of the States, where the deployment is done, 
      *        associated with their own number of tanks deployed.
      */
-    void checkDeployment(List<Pair<State, Integer>> choice);
+    void checkDeployment(List<Pair<StateInfo, Integer>> choice);
 
     /**
      * Starts the {@link StateAnalyst} thread that checks correctness of the choice.
@@ -31,7 +31,7 @@ public interface SurrogateController {
      * @param tanksNumber
      *               the number of tanks used for the attack.
      */
-    void checkStates(State striker, State defender, int tanksNumber);
+    void checkStates(StateInfo striker, StateInfo defender, int tanksNumber);
 
     /**
      * Manages the end of the turn.
@@ -93,6 +93,6 @@ public interface SurrogateController {
      * @param tanksNumber
      *            represents the number of tanks to be moved.
      */
-    void tanksToMove(State from, State where, int tanksNumber);
+    void tanksToMove(StateInfo from, StateInfo where, int tanksNumber);
 
 }
