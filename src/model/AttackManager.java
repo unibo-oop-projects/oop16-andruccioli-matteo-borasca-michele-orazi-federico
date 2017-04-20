@@ -28,24 +28,26 @@ public final class AttackManager {
     private static Random rnd = new Random();
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
+    private static AttackManager instance = null;
 
-    private static class AttackManagerHolder {
-        private static final AttackManager SINGLETON = new AttackManager();
-    }
-
-    private AttackManager() {
+    private AttackManager(final CircularList<Player> players) {
+        this.players = players;
         this.lastDiceRoll = new ArrayList<>();
         this.players = new CircularListImpl<>();
         this.conquered = false;
     }
 
     /**
+     * @param players the list of players of this game.
      * 
      * @return The instance of the AttackManager.
      * 
      */
-    public static AttackManager getInstance() {
-        return AttackManagerHolder.SINGLETON;
+    public static AttackManager getInstance(final CircularList<Player> players) {
+        if (instance == null) {
+            instance = new AttackManager(players);
+        }
+        return instance;
     }
 
     /**
@@ -123,28 +125,6 @@ public final class AttackManager {
      */
     public boolean hasConquered() {
         return this.conquered;
-    }
-
-    /**
-     * 
-     * Method used to set the list of Players.
-     * 
-     * @param players
-     *          list of the players of the game.
-     * 
-     */
-    protected void setPlayers(final CircularList<Player> players) {
-        if (isPlayerSet()) {
-            this.players = players;
-        }
-    }
-
-    /**
-     * 
-     * @return True if the player list is empty.
-     */
-    protected boolean isPlayerSet() {
-        return this.players.isEmpty();
     }
 
     /*
