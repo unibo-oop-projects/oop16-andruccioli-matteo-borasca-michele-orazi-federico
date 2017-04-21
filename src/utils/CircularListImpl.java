@@ -11,7 +11,7 @@ import java.util.List;
  */
 public class CircularListImpl<X> implements CircularList<X> {
 
-    private ArrayList<X> list;
+    private List<X> list;
     private int head;
 
     /**
@@ -23,6 +23,15 @@ public class CircularListImpl<X> implements CircularList<X> {
      */
     public CircularListImpl(final List<X> list) {
         this.list = new ArrayList<X>(list);
+        this.head = 0;
+    }
+
+    /**
+     * 
+     * Empty constructor.
+     * 
+     */
+    public CircularListImpl() {
         this.head = 0;
     }
 
@@ -47,7 +56,17 @@ public class CircularListImpl<X> implements CircularList<X> {
 
     @Override
     public void remove(final X x) {
-        list.remove(x);
+        list.remove(this.list.indexOf(x));
+    }
+
+    @Override
+    public X getHead() {
+        return this.list.get(0);
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return this.list.isEmpty();
     }
 
 }
