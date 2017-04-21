@@ -21,6 +21,12 @@ public interface CircularList<X> {
 
     /**
      * 
+     * @return the element at the head of the list.
+     */
+    X getHead();
+
+    /**
+     * 
      * @param x
      *            the element to find in the list.
      * @return true if the list contains the item x.
@@ -40,4 +46,11 @@ public interface CircularList<X> {
      *            the element to remove.
      */
     void remove(X x);
+
+    /**
+     * 
+     * @return true if the list is empty.
+     * 
+     */
+    boolean isEmpty();
 }
