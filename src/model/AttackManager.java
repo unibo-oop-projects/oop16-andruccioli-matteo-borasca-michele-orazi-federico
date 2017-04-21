@@ -12,7 +12,7 @@ import utils.CircularListImpl;
 
 /**
  * 
- * Interface that manages the attack between two States.
+ * Class that manages the attack between two States.
  *
  */
 public final class AttackManager {
@@ -51,7 +51,7 @@ public final class AttackManager {
     }
 
     /**
-     * method used to set attacker, defender and number of attacking tanks after
+     * Method used to set attacker, defender and number of attacking tanks after
      * having checked these values validity.
      * 
      * @param attacker
@@ -85,7 +85,6 @@ public final class AttackManager {
             this.defender = defender;
             this.attackerTanks = nTanks;
             this.defenderTanks = getMaximumDefendingTanks();
-            evaluateAttack();
         }
     }
 
@@ -137,7 +136,10 @@ public final class AttackManager {
      * per confrontare i risultati.
      * Poi si controlla se lo stato difensore è stato conquistato, in caso positivo si gestisce la conquista. 
      */
-    private void evaluateAttack() {
+    /**
+     * Method that evalutes the result of the attack between the states checked before.
+     */
+    public void evaluateResults() {
         List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
             if (i <= attackerTanks) {
