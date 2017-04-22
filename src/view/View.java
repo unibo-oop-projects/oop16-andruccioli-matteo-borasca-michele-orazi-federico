@@ -99,4 +99,18 @@ public interface View {
      * 
      */
     void showVictory();
+
+    /**
+     * 
+     * Set a flag inside view when (user) deploy phase is finished. 
+     * 
+     */
+    void deployPhaseFinished();
+
+    /**
+     * 
+     * Set a flag inside view when (AI) attack pahse is finished.
+     * 
+     */
+    void aIAttackPhaseFinished();
 }
