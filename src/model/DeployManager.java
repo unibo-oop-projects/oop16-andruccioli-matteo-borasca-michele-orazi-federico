@@ -1,6 +1,9 @@
 package model;
 
+import java.util.List;
 import java.util.Map;
+
+import javafx.util.Pair;
 
 /**
  * 
@@ -23,7 +26,7 @@ public interface DeployManager {
      * @param choice
      *            The combinations of State Integer the player made.
      */
-    void assignmentCheck(Map<State, Integer> choice);
+    void assignmentCheck(List<Pair<State, Integer>> choice);
 
     /**
      * Method that checks if the initial deployment phase is finished.
