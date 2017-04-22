@@ -35,7 +35,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
         new TanksAnalyst(this.model, this.view, choice).start();
-
     }
 
     @Override
@@ -63,7 +62,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initBattle() {
-        new BattleManager(this.model, this.view).start();
+        new TanksDealer(this.model, this.view).start();
     }
 
     @Override

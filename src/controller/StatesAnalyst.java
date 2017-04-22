@@ -46,12 +46,11 @@ public class StatesAnalyst extends Thread {
             switch (StatusManager.getStatusManager().getGameStatus()) {
                 case ATTACK: //Control of the movement after a single attack.
                     this.model.getAttackManager().attackStateCheck(this.source.forwarder(), this.destination.forwarder(), this.tanksNumber);
-                    ControllerFactory.getController().getSemaphore().release();
+                    new BattleManager(this.model, this.view).start();
                     break;
                 case MOVEMENT: //Control of the movement at the end of the turn of a single player.
                     this.model.getDeployManager().movementStateCheck(this.source.forwarder(), this.destination.forwarder(), this.tanksNumber);
                     this.model.getAttackManager().moveTanks(this.tanksNumber);
-                    ControllerFactory.getController().endTurn();
                     break;
                 default:
                     break;
@@ -60,4 +59,5 @@ public class StatesAnalyst extends Thread {
             this.view.revertAction();
         }
     }
+
 }

@@ -42,6 +42,7 @@ public class StatesArmer extends Thread {
         }
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
+        this.view.deployPhaseFinished();
     }
 
 }
