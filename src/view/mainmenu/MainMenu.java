@@ -1,14 +1,14 @@
 package view.mainmenu;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXDialog;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import view.mainmenu.dialogs.CloseGameDiag;
 
 
 /**
@@ -24,9 +24,11 @@ public final class MainMenu extends Application {
     private static final double HEIGHT = 600;
     private static final double SPACING = 23;
 
+    private static final String GAMERULES_URL = "http://www.wikihow.com/Play-Risk";
+
     @Override
     public void start(final Stage stage) {
-        final BorderPane mainPane = new BorderPane();
+        final StackPane mainPane = new StackPane();
         final VBox buttonContainer = new VBox(MainMenu.SPACING);
         final Scene scene = new Scene(mainPane, MainMenu.WIDTH, MainMenu.HEIGHT);
         stage.setScene(scene);
@@ -45,8 +47,7 @@ public final class MainMenu extends Application {
         final JFXButton gameRules = new JFXButton("Game Rules");
         gameRules.getStyleClass().add("menu-button");
         gameRules.setOnMouseClicked(e -> {
-            final JFXDialog gameRulesDiag = new JFXDialog();
-            gameRulesDiag.show();
+            getHostServices().showDocument(GAMERULES_URL);
         });
 
         final JFXButton options = new JFXButton("Options");
@@ -56,20 +57,18 @@ public final class MainMenu extends Application {
         final JFXButton exit = new JFXButton("Exit");
         exit.getStyleClass().add("menu-button");
         exit.setOnMouseClicked(e -> {
-            final JFXDialog gameRulesDiag = new JFXDialog();
-            gameRulesDiag.show();
+            final CloseGameDiag exitDiag = new CloseGameDiag(mainPane);
+            exitDiag.show();
         });
 
-        System.out.println(exit.getRipplerFill());
-
         /* Setting up Logo Image. */
-        LogoContainer logo = new LogoContainer();
+        final LogoContainer logo = new LogoContainer();
         logo.setContent(getClass().getResourceAsStream("/images/tankLogo.txt"));
 
         /* Completing Stage. */
         buttonContainer.getChildren().addAll(logo, newGame, loadGame, gameRules, options, exit);
         buttonContainer.setAlignment(Pos.CENTER);
-        mainPane.setCenter(buttonContainer);
+        mainPane.getChildren().add(buttonContainer);
         /* Reset Focus. */
         mainPane.requestFocus();
 
