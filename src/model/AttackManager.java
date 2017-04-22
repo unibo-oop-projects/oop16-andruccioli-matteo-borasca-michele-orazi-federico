@@ -12,7 +12,7 @@ import utils.CircularListImpl;
 
 /**
  * 
- * Interface that manages the attack between two States.
+ * Class that manages the attack between two States.
  *
  */
 public final class AttackManager {
@@ -28,28 +28,30 @@ public final class AttackManager {
     private static Random rnd = new Random();
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
+    private static AttackManager instance = null;
 
-    private static class AttackManagerHolder {
-        private static final AttackManager SINGLETON = new AttackManager();
-    }
-
-    private AttackManager() {
+    private AttackManager(final CircularList<Player> players) {
+        this.players = players;
         this.lastDiceRoll = new ArrayList<>();
         this.players = new CircularListImpl<>();
         this.conquered = false;
     }
 
     /**
+     * @param players the list of players of this game.
      * 
      * @return The instance of the AttackManager.
      * 
      */
-    public static AttackManager getInstance() {
-        return AttackManagerHolder.SINGLETON;
+    public static AttackManager getInstance(final CircularList<Player> players) {
+        if (instance == null) {
+            instance = new AttackManager(players);
+        }
+        return instance;
     }
 
     /**
-     * method used to set attacker, defender and number of attacking tanks after
+     * Method used to set attacker, defender and number of attacking tanks after
      * having checked these values validity.
      * 
      * @param attacker
@@ -83,7 +85,6 @@ public final class AttackManager {
             this.defender = defender;
             this.attackerTanks = nTanks;
             this.defenderTanks = getMaximumDefendingTanks();
-            evaluateAttack();
         }
     }
 
@@ -125,28 +126,6 @@ public final class AttackManager {
         return this.conquered;
     }
 
-    /**
-     * 
-     * Method used to set the list of Players.
-     * 
-     * @param players
-     *          list of the players of the game.
-     * 
-     */
-    protected void setPlayers(final CircularList<Player> players) {
-        if (isPlayerSet()) {
-            this.players = players;
-        }
-    }
-
-    /**
-     * 
-     * @return True if the player list is empty.
-     */
-    protected boolean isPlayerSet() {
-        return this.players.isEmpty();
-    }
-
     /*
      * Calcola il risultato dell'attacco, crea due liste dove verranno salvati i dadi dell'attaccante e del difensore, 
      * riempe queste liste con numeri casuali a seconda di quanti sono i carri attaccanti e difensori, nel caso il 
@@ -157,7 +136,10 @@ public final class AttackManager {
      * per confrontare i risultati.
      * Poi si controlla se lo stato difensore è stato conquistato, in caso positivo si gestisce la conquista. 
      */
-    private void evaluateAttack() {
+    /**
+     * Method that evalutes the result of the attack between the states checked before.
+     */
+    public void evaluateResults() {
         List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
             if (i <= attackerTanks) {
