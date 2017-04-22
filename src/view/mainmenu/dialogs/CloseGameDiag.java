@@ -19,7 +19,7 @@ public class CloseGameDiag extends JFXDialog {
     private static final Text BODY = new Text("Are you sure you want to exit?");
     private static final JFXButton OK_BUTTON = new JFXButton("Yes!");
     private static final JFXButton NO_BUTTON = new JFXButton("Nope!");
-    private static final JFXDialogLayout diagContent = new JFXDialogLayout();
+    private static final JFXDialogLayout DIAG_CONTENT = new JFXDialogLayout();
 
     /**
      * 
@@ -30,10 +30,10 @@ public class CloseGameDiag extends JFXDialog {
      * 
      */
     public CloseGameDiag(final StackPane diagContainer) {
-      super(diagContainer, CloseGameDiag.diagContent, JFXDialog.DialogTransition.CENTER);
-      diagContent.setHeading(CloseGameDiag.TITLE);
-      diagContent.setBody(CloseGameDiag.BODY);
-      diagContent.setActions(CloseGameDiag.OK_BUTTON, CloseGameDiag.NO_BUTTON);
+      super(diagContainer, CloseGameDiag.DIAG_CONTENT, JFXDialog.DialogTransition.CENTER);
+      DIAG_CONTENT.setHeading(CloseGameDiag.TITLE);
+      DIAG_CONTENT.setBody(CloseGameDiag.BODY);
+      DIAG_CONTENT.setActions(CloseGameDiag.OK_BUTTON, CloseGameDiag.NO_BUTTON);
       this.registerListeners();
     }
 
