@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.concurrent.Semaphore;
 import javafx.util.Pair;
 import model.Model;
-import model.State;
+import model.StateInfo;
 import view.View;
 
 /**
@@ -33,12 +33,13 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void checkDeployment(final List<Pair<State, Integer>> choice) {
+    public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
+        new TanksAnalyst(this.model, this.view, choice).start();
 
     }
 
     @Override
-    public void checkStates(final State striker, final State defender, final int tanksNumber) {
+    public void checkStates(final StateInfo striker, final StateInfo defender, final int tanksNumber) {
 
     }
 
@@ -85,7 +86,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void tanksToMove(final State from, final State where, final int tanksNumber) {
+    public void tanksToMove(final StateInfo from, final StateInfo where, final int tanksNumber) {
         StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
         this.checkStates(from, where, tanksNumber);
     }
