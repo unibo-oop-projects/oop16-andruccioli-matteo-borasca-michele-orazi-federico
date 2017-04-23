@@ -32,7 +32,7 @@ public class TanksDealer extends Thread {
         if (this.model.getActualPlayer().isAI()) {  //The actual player is a AI.
             this.view.updateStates(this.model.getAIManager().deployTanks());
             StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
-            new BattleManager(this.model, this.view).start();
+            ControllerFactory.getController().startBattlePhase();
         } else {  //The actual player is a normal user.
             try {
                 this.view.deployTanks();

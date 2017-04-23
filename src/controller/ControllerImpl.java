@@ -95,4 +95,14 @@ public final class ControllerImpl implements Controller {
         return this.sem;
     }
 
+    @Override
+    public void startInitialDeploymentPhase() {
+        new StatesArmer(this.model, this.view).start();
+    }
+
+    @Override
+    public void startBattlePhase() {
+        new BattleManager(this.model, this.view).start();
+    }
+
 }
