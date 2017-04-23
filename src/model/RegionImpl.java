@@ -12,14 +12,16 @@ public class RegionImpl implements Region {
 
     private final String name;
     private final int bonus;
-    private final Set<State> associatedStates;
+    private final Set<StateInfo> associatedStates;
 
     /**
      * constructor for a region.
+     * 
      * @param name
-     *          the name of the region.
+     *            the name of the region.
      * @param bonus
-     *          n° of tanks gained at the beginning of each turn by the owner of the region. 
+     *            n° of tanks gained at the beginning of each turn by the owner
+     *            of the region.
      * 
      */
 
@@ -36,8 +38,8 @@ public class RegionImpl implements Region {
     }
 
     @Override
-    public Set<State> getStates() {
-        return this.associatedStates;
+    public Set<StateInfo> getStates() {
+        return new HashSet<>(this.associatedStates);
     }
 
     @Override
@@ -48,6 +50,16 @@ public class RegionImpl implements Region {
     @Override
     public void addAssociatedState(final State state) {
         this.associatedStates.add(state);
+    }
+
+    @Override
+    public boolean checkOwner(final PlayerInfo player) {
+        for (final StateInfo s : this.associatedStates) {
+            if (!player.getColor().equals(s.getPlayer().getColor())) {
+                return false;
+            }
+        }
+        return true;
     }
 
 }
