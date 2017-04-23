@@ -91,17 +91,17 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public Semaphore getSemaphore() {
+    public synchronized Semaphore getSemaphore() {
         return this.sem;
     }
 
     @Override
-    public void startInitialDeploymentPhase() {
+    public synchronized void startInitialDeploymentPhase() {
         new StatesArmer(this.model, this.view).start();
     }
 
     @Override
-    public void startBattlePhase() {
+    public synchronized void startBattlePhase() {
         new BattleManager(this.model, this.view).start();
     }
 

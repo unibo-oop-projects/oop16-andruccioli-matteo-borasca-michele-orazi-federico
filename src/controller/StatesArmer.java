@@ -32,10 +32,8 @@ public class StatesArmer extends Thread {
               //The actual player is a AI.
                 this.view.updateStates(this.model.getAIManager().deployTanks());
             } else { //The actual player is a normal user.
-                try {
-                    this.view.deployTanks();
-                    ControllerFactory.getController().getSemaphore().acquire();
-                } catch (InterruptedException e) { }
+                this.view.deployTanks();
+                this.pause();
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
@@ -43,6 +41,12 @@ public class StatesArmer extends Thread {
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
         this.view.deployPhaseFinished();
+    }
+
+    private void pause() {
+        try {
+            ControllerFactory.getController().getSemaphore().acquire();
+        } catch (InterruptedException e) { }
     }
 
 }

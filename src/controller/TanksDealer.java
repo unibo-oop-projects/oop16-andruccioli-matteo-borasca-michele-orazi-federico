@@ -34,13 +34,17 @@ public class TanksDealer extends Thread {
             StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
             ControllerFactory.getController().startBattlePhase();
         } else {  //The actual player is a normal user.
-            try {
-                this.view.deployTanks();
-                ControllerFactory.getController().getSemaphore().acquire();
-                this.view.updateStates();
-                StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
-            } catch (InterruptedException e) { }
+            this.view.deployTanks();
+            this.pause();
+            this.view.updateStates();
+            StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
         }
+    }
+
+    private void pause() {
+        try {
+            ControllerFactory.getController().getSemaphore().acquire();
+        } catch (InterruptedException e) { }
     }
 
 }
