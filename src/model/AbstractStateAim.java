@@ -3,7 +3,7 @@ package model;
 /**
  * 
  * Class that implements a behavior common to those aim which need to check
- * number of states owned by the player.
+ *      number of states owned by the player.
  *
  */
 public abstract class AbstractStateAim implements Aim {
@@ -29,7 +29,7 @@ public abstract class AbstractStateAim implements Aim {
 
     /**
      * 
-     *@return whether the number of states controlled by the player is enough or not.
+     *@return whether or not the number of states controlled by the player is enough.
      *
      */
     public boolean checkNumStates() {
