@@ -2,6 +2,7 @@ package controller;
 
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Status;
 import view.View;
 
 /**
@@ -46,7 +47,7 @@ public class StatesAnalyst extends Thread {
             switch (StatusManager.getStatusManager().getGameStatus()) {
                 case ATTACK: //Control of the movement after a single attack.
                     this.model.getAttackManager().attackStateCheck(this.source.forwarder(), this.destination.forwarder(), this.tanksNumber);
-                    new BattleManager(this.model, this.view).start();
+                    ControllerFactory.getController().startBattlePhase();
                     break;
                 case MOVEMENT: //Control of the movement at the end of the turn of a single player.
                     this.model.getDeployManager().movementStateCheck(this.source.forwarder(), this.destination.forwarder(), this.tanksNumber);

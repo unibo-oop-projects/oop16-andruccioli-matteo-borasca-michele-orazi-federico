@@ -1,5 +1,7 @@
 package controller;
 
+import utils.enumerations.Status;
+
 /**
  * The responsible to manage the game state. It records the actual {@link Status} of the game
  * and allows the user to read or modify that. 

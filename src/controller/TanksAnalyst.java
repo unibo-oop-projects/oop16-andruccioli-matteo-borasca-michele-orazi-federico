@@ -42,10 +42,14 @@ public class TanksAnalyst extends Thread {
             this.model.getDeployManager().assignmentCheck(this.choice.stream()
                                                           .map(e -> new Pair<model.State, Integer>(e.getKey().forwarder(), e.getValue()))
                                                           .collect(Collectors.toCollection(ArrayList::new)));
-            ControllerFactory.getController().getSemaphore().release();
+            this.awake();
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
         }
+    }
+
+    private void awake() {
+        ControllerFactory.getController().getSemaphore().release();
     }
 
 }

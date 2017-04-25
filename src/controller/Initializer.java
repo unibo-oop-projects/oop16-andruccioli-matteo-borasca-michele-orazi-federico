@@ -37,7 +37,7 @@ public class Initializer extends Thread {
         this.view.setGameList(this.model.getPlayers(), this.model.getStates());
         this.view.updateStates();
         this.view.updateInfoPlayer();
-        new StatesArmer(this.model, this.view).start();
+        ControllerFactory.getController().startInitialDeploymentPhase();
     }
 
 }

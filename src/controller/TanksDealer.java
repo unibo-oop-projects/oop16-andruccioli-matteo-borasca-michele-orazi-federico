@@ -1,6 +1,7 @@
 package controller;
 
 import model.Model;
+import utils.enumerations.Status;
 import view.View;
 
 /**
@@ -32,15 +33,19 @@ public class TanksDealer extends Thread {
         if (this.model.getActualPlayer().isAI()) {  //The actual player is a AI.
             this.view.updateStates(this.model.getAIManager().deployTanks());
             StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
-            new BattleManager(this.model, this.view).start();
+            ControllerFactory.getController().startBattlePhase();
         } else {  //The actual player is a normal user.
-            try {
-                this.view.deployTanks();
-                ControllerFactory.getController().getSemaphore().acquire();
-                this.view.updateStates();
-                StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
-            } catch (InterruptedException e) { }
+            this.view.deployTanks();
+            this.pause();
+            this.view.updateStates();
+            StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
         }
+    }
+
+    private void pause() {
+        try {
+            ControllerFactory.getController().getSemaphore().acquire();
+        } catch (InterruptedException e) { }
     }
 
 }

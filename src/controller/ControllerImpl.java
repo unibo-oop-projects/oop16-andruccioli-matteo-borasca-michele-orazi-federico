@@ -5,6 +5,7 @@ import java.util.concurrent.Semaphore;
 import javafx.util.Pair;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Status;
 import view.View;
 
 /**
@@ -91,8 +92,18 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public Semaphore getSemaphore() {
+    public synchronized Semaphore getSemaphore() {
         return this.sem;
+    }
+
+    @Override
+    public synchronized void startInitialDeploymentPhase() {
+        new StatesArmer(this.model, this.view).start();
+    }
+
+    @Override
+    public synchronized void startBattlePhase() {
+        new BattleManager(this.model, this.view).start();
     }
 
 }
