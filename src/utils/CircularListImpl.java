@@ -32,6 +32,7 @@ public class CircularListImpl<X> implements CircularList<X> {
      * 
      */
     public CircularListImpl() {
+        this.list = new ArrayList<>();
         this.head = 0;
     }
 
@@ -61,12 +62,33 @@ public class CircularListImpl<X> implements CircularList<X> {
 
     @Override
     public X getHead() {
-        return this.list.get(0);
+        return this.list.get(this.head);
     }
 
     @Override
     public boolean isEmpty() {
         return this.list.isEmpty();
+    }
+
+    @Override
+    public X getNext() {
+        if (this.head >= this.list.size() - 1) {
+            return this.list.get(0);
+        }
+        return this.list.get(this.head + 1);
+    }
+
+    @Override
+    public String toString() {
+        String temp = "[";
+        for (int i = this.head; i < this.list.size(); i++) {
+            temp += this.list.get(i).toString() + ", ";
+        }
+        for (int i = 0; i < this.head; i++) {
+            temp += this.list.get(i).toString() + ", ";
+        }
+        temp += "]";
+        return temp;
     }
 
 }

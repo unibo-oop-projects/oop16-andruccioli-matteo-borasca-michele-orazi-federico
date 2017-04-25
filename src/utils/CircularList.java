@@ -53,4 +53,10 @@ public interface CircularList<X> {
      * 
      */
     boolean isEmpty();
+
+    /**
+     * 
+     * @return the next elements of the list without shifting.
+     */
+    X getNext();
 }
