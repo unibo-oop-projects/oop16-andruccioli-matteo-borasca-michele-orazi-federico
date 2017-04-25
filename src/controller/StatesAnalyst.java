@@ -51,7 +51,7 @@ public class StatesAnalyst extends Thread {
                     break;
                 case MOVEMENT: //Control of the movement at the end of the turn of a single player.
                     this.model.getDeployManager().movementStateCheck(this.source.forwarder(), this.destination.forwarder(), this.tanksNumber);
-                    this.model.getAttackManager().moveTanks(this.tanksNumber);
+                    this.view.updateStates();
                     break;
                 default:
                     break;

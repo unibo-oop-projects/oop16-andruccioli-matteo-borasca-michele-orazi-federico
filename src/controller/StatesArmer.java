@@ -29,12 +29,16 @@ public class StatesArmer extends Thread {
     public void run() {
         while (!this.model.getDeployManager().isDeploymentPhaseFinished()) {
             this.model.getDeployManager().setTanksToDeploy();
-            if (this.model.getActualPlayer().isAI()) {
-              //The actual player is a AI.
-                this.view.updateStates(this.model.getAIManager().deployTanks());
-            } else { //The actual player is a normal user.
-                this.view.deployTanks();
-                this.pause();
+            switch (this.model.getActualPlayer().playerType()) {
+                case AI:
+                    this.view.updateStates(this.model.getAIManager().deployTanks());
+                    break;
+                case HUMAN:
+                    this.view.deployTanks();
+                    this.pause();
+                    this.view.updateStates();
+                    break;
+                default:
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
