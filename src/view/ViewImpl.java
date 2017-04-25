@@ -123,7 +123,7 @@ public class ViewImpl implements View {
      * @return
      *          Return the controller of the game.
      */
-    protected static SurrogateController getController() {
+    public static SurrogateController getController() {
         return ViewImpl.controller;
     }
 
