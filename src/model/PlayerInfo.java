@@ -2,6 +2,8 @@ package model;
 
 import java.util.Set;
 
+import utils.enumerations.ControlType;
+
 /**
  * 
  * An interface that makes accessible the information of a Player.
@@ -20,9 +22,9 @@ public interface PlayerInfo {
     Color getColor();
 
     /**
-     * @return true if the player is controlled by AI, false otherwise.
+     * @return {@link ControlType}.AI if the player is controlled by AI, {@link ControlType}.HUMAN otherwise.
      */
-    boolean isAI();
+    ControlType playerType();
 
     /**
      * @return a set of states occupied by the player
@@ -39,4 +41,9 @@ public interface PlayerInfo {
      *         "initialization" phase
      */
     int getTotalTanksToDeploy();
+
+    /**
+     * @return The Aim associated to this Player.
+     */
+    Aim getAim();
 }

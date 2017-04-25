@@ -1,7 +1,10 @@
 package model;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
+
+import utils.enumerations.ControlType;
 
 /**
  * 
@@ -13,11 +16,12 @@ import java.util.Set;
 public class PlayerImpl implements Player {
     private final String name;
     private final Color color;
-    private boolean controlledByAI;
-    private Set<State> statesConquered;
-    private Set<Region> regionsConquered;
+    private ControlType controller;
+    private final Set<State> statesConquered;
+    private final Set<Region> regionsConquered;
     private int totalTanksToDeploy;
     private int tanksToDeploy;
+    private Optional<Aim> aim;
     /**
      * this is a constructor for an object of class player.
      * @param name
@@ -29,16 +33,17 @@ public class PlayerImpl implements Player {
      * @param totalTanksToDeploy
      *          n° of tanks owned by the player when the game starts
      */
-    public PlayerImpl(final String name, final Color color, final boolean controlledByAI,
+    public PlayerImpl(final String name, final Color color, final ControlType controlledByAI,
             final int totalTanksToDeploy) {
         super();
         this.name = name;
         this.color = color;
-        this.controlledByAI = controlledByAI;
+        this.controller = controlledByAI;
         this.statesConquered = new HashSet<>();
         this.regionsConquered = new HashSet<>();
         this.totalTanksToDeploy = totalTanksToDeploy;
         this.tanksToDeploy = 0;
+        this.aim = Optional.empty();
     }
 
     @Override
@@ -52,8 +57,8 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public boolean isAI() {
-        return this.controlledByAI;
+    public ControlType playerType() {
+        return this.controller;
     }
 
     @Override
@@ -115,6 +120,24 @@ public class PlayerImpl implements Player {
     @Override
     public void removeRegion(final Region region) {
         this.regionsConquered.remove(region);
+    }
+
+    @Override
+    public Aim getAim() {
+        if (this.aim.isPresent()) {
+            return this.aim.get();
+        }
+        throw new IllegalStateException();
+    }
+
+    @Override
+    public void setAim(final Aim aim) {
+        if (this.aim.isPresent()) {
+            throw new IllegalStateException();
+        } else {
+            this.aim = Optional.of(aim);
+        }
+
     }
 
 }

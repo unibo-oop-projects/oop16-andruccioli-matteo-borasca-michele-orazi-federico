@@ -19,6 +19,14 @@ public interface Player extends PlayerInfo {
     void setTotalTanksToDeploy(int nTanks);
 
     /**
+     * This method sets the Aim associated to this Player if the field is empty.
+     * 
+     * @param aim
+     *          aim assigned to the player.
+     */
+    void setAim(Aim aim);
+
+    /**
      * this method decreases value of field "TotalTanksToDeploy" of an amount of
      * tanks equals to nTank.
      * 
@@ -49,7 +57,7 @@ public interface Player extends PlayerInfo {
 
     /**
      * this method adds a state to the list of player's dominions, and updates
-     *  the current owner of the state in stateImpl.
+     * the current owner of the state in stateImpl.
      * 
      * @param state
      *            last state conquered by the player
