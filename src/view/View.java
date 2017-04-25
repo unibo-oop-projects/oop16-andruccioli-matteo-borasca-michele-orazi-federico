@@ -113,4 +113,14 @@ public interface View {
      * 
      */
     void aIAttackPhaseFinished();
+
+    /**
+     * 
+     * Update the log section.
+     * 
+     * @param msg
+     *              String to be added to the log.
+     * 
+     */
+    void updateLog(final String msg);
 }
