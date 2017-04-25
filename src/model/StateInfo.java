@@ -38,4 +38,9 @@ public interface StateInfo {
      * @return An instance of the extended interface.
      */
     State forwarder();
+
+    /**
+     *@return n° of available tanks.
+     */
+    int availableTanks();
 }

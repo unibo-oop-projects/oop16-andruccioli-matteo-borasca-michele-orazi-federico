@@ -1,40 +1,67 @@
 package model;
 
 import java.util.List;
+
 import javafx.util.Pair;
+import model.exceptions.GameOverException;
 
 /**
  * 
- * Interface used to make the AI players take moves.
+ * Class used to make the AI players take moves.
  *
  */
-public interface AIManager {
+public final class AIManager {
+
+    private static AIManager instance = null;
+
+    private AIManager() {
+    }
 
     /**
      * 
-     * @return
-     *          Returns the instance of the AIManager.
+     * @return The instance of the AIManager.
      * 
      */
-    AIManager getInstance();
+    public static AIManager getInstance() {
+        if (instance == null) {
+            instance = new AIManager();
+        }
+        return instance;
+    }
+
     /**
      * Method that deploy the tanks for AI players.
      * 
+     * @throws GameOverException
+     *             if the player has won the game.
+     * 
      * @return The combination of State-Amount of tanks that player made.
      */
-    List<Pair<StateInfo, Integer>> deployTanks();
+    public List<Pair<StateInfo, Integer>> deployTanks() throws GameOverException {
+        return null;
+    }
 
     /**
      * Method used for AI players to attack.
+     * 
+     * @throws GameOverException
+     *             if the player has won the game.
      */
-    void attack();
+    public void attack() throws GameOverException {
+
+    }
 
     /**
      * Method used for AI players to move tanks.
      * 
+     * @throws GameOverException
+     *             if the player has won the game.
+     * 
      * @return True if a movement is done.
      */
-    boolean moveTanks();
+    public boolean moveTanks() throws GameOverException {
+        return false;
+    }
 
     /**
      * Method that check if the AI player has finished to attack in that turn.
@@ -42,5 +69,7 @@ public interface AIManager {
      * @return True if AI has finished to attack.
      * 
      */
-    boolean isAttackOver();
+    public boolean isAttackOver() {
+        return false;
+    }
 }

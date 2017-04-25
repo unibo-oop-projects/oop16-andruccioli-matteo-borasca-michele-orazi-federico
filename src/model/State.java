@@ -45,4 +45,11 @@ public interface State extends StateInfo {
      */
     void addNeighbouringState(State state);
 
+    /**
+     * sets a new owner for the state.
+     * @param player
+     *          the new owner of the state
+     */
+    void setPlayer(Player player);
+
 }

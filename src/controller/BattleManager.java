@@ -1,0 +1,60 @@
+package controller;
+
+import model.Model;
+import model.exceptions.GameOverException;
+import utils.enumerations.Status;
+import view.View;
+
+/**
+ * Manages the battle during the turn of a single player.
+ * Allows the player to attack someone, specifying the State where the attack takes from, the enemy State and 
+ * the number of tanks used. It controls the correctness of this choice making use of {@link StatesAnalyst}.
+ */
+public class BattleManager extends Thread {
+
+    private Model model;
+    private View view;
+    private static final int WAITING_TIME = 2000;
+
+    /**
+     * Creates a new BattleManager.
+     * @param m
+     *         the reference to the Model.
+     * @param v
+     *         the reference to the View.
+     */
+    public BattleManager(final Model m, final View v) {
+        this.model = m;
+        this.view = v;
+    }
+
+    @Override
+    public void run() {
+        try {
+            switch (this.model.getActualPlayer().playerType()) {
+                case AI:
+                    while (!this.model.getAIManager().isAttackOver()) {
+                        this.model.getAIManager().attack();
+                        this.view.updateDice(this.model.getAttackManager().getDice());
+                        this.view.updateStates();
+                        sleep(WAITING_TIME);
+                    }
+                    StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
+                    if (this.model.getAIManager().moveTanks()) {
+                        this.view.updateStates();
+                    }
+                    this.view.aIAttackPhaseFinished();
+                    break;
+                case HUMAN:
+                    this.model.getAttackManager().evaluateResults();
+                    this.view.updateDice(this.model.getAttackManager().getDice());
+                    this.view.updateStates();
+                    break;
+                default:
+            }
+        } catch (GameOverException e) {
+            this.view.showVictory();
+        } catch (InterruptedException e) { }
+    }
+
+}

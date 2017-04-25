@@ -1,6 +1,8 @@
 package controller;
 
 import model.Model;
+import model.exceptions.GameOverException;
+import utils.enumerations.Status;
 import view.View;
 
 /**
@@ -28,20 +30,33 @@ public class StatesArmer extends Thread {
     public void run() {
         while (!this.model.getDeployManager().isDeploymentPhaseFinished()) {
             this.model.getDeployManager().setTanksToDeploy();
-            if (this.model.getActualPlayer().isAI()) {
-              //The actual player is a AI.
-                this.view.updateStates(this.model.getAIManager().deployTanks());
-            } else { //The actual player is a normal user.
-                try {
+            switch (this.model.getActualPlayer().playerType()) {
+                case AI:
+                    try {
+                        this.view.updateStates(this.model.getAIManager().deployTanks());
+                    } catch (GameOverException e) {
+                        this.view.showVictory();
+                    }
+                    break;
+                case HUMAN:
                     this.view.deployTanks();
-                    ControllerFactory.getController().getSemaphore().acquire();
-                } catch (InterruptedException e) { }
+                    this.pause();
+                    this.view.updateStates();
+                    break;
+                default:
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
         }
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
+        this.view.deployPhaseFinished();
+    }
+
+    private void pause() {
+        try {
+            ControllerFactory.getController().getSemaphore().acquire();
+        } catch (InterruptedException e) { }
     }
 
 }

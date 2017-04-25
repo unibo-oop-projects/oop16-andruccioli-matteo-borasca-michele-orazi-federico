@@ -1,4 +1,4 @@
-package controller;
+package utils.enumerations;
 
 /**
  * Contains the possible game status.

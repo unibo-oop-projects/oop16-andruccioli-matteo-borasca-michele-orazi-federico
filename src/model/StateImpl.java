@@ -72,18 +72,12 @@ public class StateImpl implements State {
         this.neighbouringStates.add(state);
     }
 
-    /**
-     * sets a new owner for the state.
-     * @param player
-     *          the new owner of the state
-     */
+    @Override
     public void setPlayer(final Player player) {
         this.owner = Optional.of(player); 
     }
 
-    /**
-     *@return n° of available tanks.
-     */
+    @Override
     public int availableTanks() { 
         return (this.nTanks - MINIMUM_NUM_OF_TANKS);
     }

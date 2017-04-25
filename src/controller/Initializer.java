@@ -1,7 +1,12 @@
 package controller;
 
 import java.util.List;
+
+import org.apache.commons.lang3.tuple.Triple;
+
 import model.Model;
+import utils.enumerations.Color;
+import utils.enumerations.ControlType;
 import view.View;
 
 /**
@@ -13,7 +18,7 @@ public class Initializer extends Thread {
 
     private Model model;
     private View view;
-    private List<String> players;
+    private List<Triple<String, Color, ControlType>> playersInfo;
 
     /**
      * Creates a new Initializer.
@@ -21,23 +26,23 @@ public class Initializer extends Thread {
      *         the reference to the Model.
      * @param v
      *         the reference to the View.
-     * @param players
+     * @param playersInfo
      *         the references to the informations of players used to create 
      *         a list of {@link model.Player}.
      */
-    public Initializer(final Model m, final View v, final List<String> players) {
+    public Initializer(final Model m, final View v, final List<Triple<String, Color, ControlType>> playersInfo) {
         this.model = m;
         this.view = v;
-        this.players = players;
+        this.playersInfo = playersInfo;
     }
 
     @Override
     public void run() {
-        this.model.initGame(this.players);
+        this.model.initGame(this.playersInfo);
         this.view.setGameList(this.model.getPlayers(), this.model.getStates());
         this.view.updateStates();
         this.view.updateInfoPlayer();
-        new StatesArmer(this.model, this.view).start();
+        ControllerFactory.getController().startInitialDeploymentPhase();
     }
 
 }

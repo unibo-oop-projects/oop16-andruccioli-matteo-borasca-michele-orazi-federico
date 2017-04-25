@@ -3,6 +3,11 @@ package model;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.commons.lang3.tuple.Triple;
+
+import utils.enumerations.Color;
+import utils.enumerations.ControlType;
+
 /**
  * 
  * This interface contains some methods required to start the game.
@@ -15,10 +20,11 @@ public interface Model {
      * method whose aim is to set data structures when the game is started or
      * resumed.
      * 
-     * @param players
-     *            a list of string with the players names.
+     * @param playersInfo
+     *            a list of information that includes the players names associated 
+     *            with their {@link Color}, and with their {@link ControlType}.
      */
-    void initGame(List<String> players);
+    void initGame(List<Triple<String, Color, ControlType>> playersInfo);
 
     /**
      * orders the list of players.

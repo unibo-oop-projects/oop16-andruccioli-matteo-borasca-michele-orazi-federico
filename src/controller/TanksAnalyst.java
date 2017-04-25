@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import javafx.util.Pair;
 import model.Model;
 import model.StateInfo;
+import model.exceptions.GameOverException;
 import view.View;
 
 /**
@@ -39,13 +40,19 @@ public class TanksAnalyst extends Thread {
     @Override
     public void run() {
         try {
-            this.model.getDeployManager().assignmentCheck((List<Pair<model.State, Integer>>) this.choice.stream()
-                                                           .map(e -> new Pair<model.State, Integer>(e.getKey().forwarder(), e.getValue()))
-                                                           .collect(Collectors.toCollection(ArrayList::new)));
-            ControllerFactory.getController().getSemaphore().release();
+            this.model.getDeployManager().assignmentCheck(this.choice.stream()
+                                                          .map(e -> new Pair<model.State, Integer>(e.getKey().forwarder(), e.getValue()))
+                                                          .collect(Collectors.toCollection(ArrayList::new)));
+            this.awake();
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
+        } catch (GameOverException e) {
+            this.view.showVictory();
         }
+    }
+
+    private void awake() {
+        ControllerFactory.getController().getSemaphore().release();
     }
 
 }

@@ -21,7 +21,7 @@ public interface Region {
      * @return The set of States that forms the Region.
      * 
      */
-    Set<State> getStates();
+    Set<StateInfo> getStates();
 
     /**
      * 
@@ -37,5 +37,16 @@ public interface Region {
      * 
      */
     void addAssociatedState(State state);
+    
+    /**
+     * 
+     * @param player
+     *          player who might have conquered the whole region.
+     *          
+     * @return a boolean defining if the player owns the whole region
+     * 
+     */
+    boolean checkOwner(PlayerInfo player);
+    
 
 }

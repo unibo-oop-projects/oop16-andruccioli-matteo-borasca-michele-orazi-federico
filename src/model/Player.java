@@ -14,8 +14,80 @@ public interface Player extends PlayerInfo {
      * phase.
      * 
      * @param nTanks
-     *          set n° of tanks the player owns when game starts
+     *            set n° of tanks the player owns when game starts
      */
     void setTotalTanksToDeploy(int nTanks);
+
+    /**
+     * This method sets the Aim associated to this Player if the field is empty.
+     * 
+     * @param aim
+     *          aim assigned to the player.
+     */
+    void setAim(Aim aim);
+
+    /**
+     * this method decreases value of field "TotalTanksToDeploy" of an amount of
+     * tanks equals to nTank.
+     * 
+     * @param nTanks
+     *            amount of tanks deployed
+     */
+    void decreaseTotalTanksToDeploy(int nTanks);
+
+    /**
+     * @return amount of tanks which can be deployed this turn
+     */
+    int getTanksToDeploy();
+
+    /**
+     * this method sets amount of tanks player must deploy at the beginning of
+     * his turn.
+     * 
+     * @param tanksToDeploy
+     *            amount of tanks available
+     */
+    void setTanksToDeploy(int tanksToDeploy);
+
+    /**
+     * this method sets amount of tanks player must deploy at the beginning of
+     * his turn at 0.
+     */
+    void resetTanksToDeploy();
+
+    /**
+     * this method adds a state to the list of player's dominions, and updates
+     * the current owner of the state in stateImpl.
+     * 
+     * @param state
+     *            last state conquered by the player
+     */
+    void addState(State state);
+
+    /**
+     * this method removes a state from the list of player's dominions.
+     * 
+     * @param state
+     *            last state lost by the player
+     */
+    void removeState(State state);
+
+    /**
+     * this method adds a region to the list of regions totally conquered by the
+     * player.
+     * 
+     * @param region
+     *            last region totally conquered by the player
+     */
+    void addRegion(Region region);
+
+    /**
+     * this method removes a region from the list of regions totally conquered
+     * by the player.
+     * 
+     * @param region
+     *            a region which belongs no more to this player
+     */
+    void removeRegion(Region region);
 
 }

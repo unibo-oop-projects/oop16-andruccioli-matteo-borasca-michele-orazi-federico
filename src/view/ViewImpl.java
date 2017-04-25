@@ -93,6 +93,17 @@ public class ViewImpl implements View {
 
     }
 
+    @Override
+    public void deployPhaseFinished() {
+        // TODO Auto-generated method stub
+
+    }
+
+    @Override
+    public void aIAttackPhaseFinished() {
+        // TODO Auto-generated method stub
+    }
+
     /**
      * 
      * Setter for the controller.

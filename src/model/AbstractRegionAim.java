@@ -1,0 +1,57 @@
+package model;
+
+import java.util.Set;
+
+/**
+ * 
+ * Class that implements a behavior common to those aim which need to check
+ * whether or not some regions are owned by the player.
+ *
+ */
+public abstract class AbstractRegionAim implements Aim {
+
+    private final Set<Region> regions;
+    private final PlayerInfo player;
+    private final AimLabel type;
+
+    /**
+     * @param regions
+     *            regions the player must own to win the game.
+     * 
+     * @param player
+     *            player this aim has been assigned to.
+     * 
+     * @param type
+     *            this aim type.
+     * 
+     */
+    public AbstractRegionAim(final Set<Region> regions, final PlayerInfo player, final AimLabel type) {
+        super();
+        this.regions = regions;
+        this.player = player;
+        this.type = type;
+    }
+
+    @Override
+    public abstract boolean aimAchieved();
+
+    /**
+     * 
+     * @return whether or not the regions are controlled by the player.
+     *
+     */
+    public boolean checkRegions() {
+        return this.player.getRegions().containsAll(this.regions) ? true : false;
+    }
+
+    @Override
+    public PlayerInfo getPlayer() {
+        return player;
+    }
+
+    @Override
+    public AimLabel getType() {
+        return this.type;
+    }
+
+}

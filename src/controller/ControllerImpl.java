@@ -2,9 +2,15 @@ package controller;
 
 import java.util.List;
 import java.util.concurrent.Semaphore;
+
+import org.apache.commons.lang3.tuple.Triple;
+
 import javafx.util.Pair;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Color;
+import utils.enumerations.ControlType;
+import utils.enumerations.Status;
 import view.View;
 
 /**
@@ -35,12 +41,11 @@ public final class ControllerImpl implements Controller {
     @Override
     public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
         new TanksAnalyst(this.model, this.view, choice).start();
-
     }
 
     @Override
-    public void checkStates(final StateInfo striker, final StateInfo defender, final int tanksNumber) {
-
+    public void checkStates(final StateInfo source, final StateInfo destination, final int tanksNumber) {
+        new StatesAnalyst(this.model, this.view, source, destination, tanksNumber).start();
     }
 
     @Override
@@ -57,13 +62,13 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void initialization(final List<String> players) {
-        new Initializer(this.model, this.view, players).start();
+    public void initialization(final List<Triple<String, Color, ControlType>> playersInfo) {
+        new Initializer(this.model, this.view, playersInfo).start();
     }
 
     @Override
     public void initBattle() {
-
+        new TanksDealer(this.model, this.view).start();
     }
 
     @Override
@@ -86,14 +91,24 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void tanksToMove(final StateInfo from, final StateInfo where, final int tanksNumber) {
+    public void tanksToMove(final StateInfo source, final StateInfo destination, final int tanksNumber) {
         StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
-        this.checkStates(from, where, tanksNumber);
+        this.checkStates(source, destination, tanksNumber);
     }
 
     @Override
-    public Semaphore getSemaphore() {
+    public synchronized Semaphore getSemaphore() {
         return this.sem;
+    }
+
+    @Override
+    public synchronized void startInitialDeploymentPhase() {
+        new StatesArmer(this.model, this.view).start();
+    }
+
+    @Override
+    public synchronized void startBattlePhase() {
+        new BattleManager(this.model, this.view).start();
     }
 
 }

@@ -3,12 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
-
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import utils.CircularList;
-import utils.CircularListImpl;
 
 /**
  * 
@@ -22,10 +19,10 @@ public final class AttackManager {
     private static final int DICE_FACES = 6;
     private State defender;
     private State attacker;
+    private Player defendingPlayer;
     private int attackerTanks;
     private int defenderTanks;
     private boolean conquered;
-    private static Random rnd = new Random();
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
     private static AttackManager instance = null;
@@ -33,7 +30,6 @@ public final class AttackManager {
     private AttackManager(final CircularList<Player> players) {
         this.players = players;
         this.lastDiceRoll = new ArrayList<>();
-        this.players = new CircularListImpl<>();
         this.conquered = false;
     }
 
@@ -72,15 +68,16 @@ public final class AttackManager {
      */
     public void attackStateCheck(final State attacker, final State defender, final int nTanks)
             throws IllegalArgumentException {
-        if (!attacker.getPlayer().equals(this.players.getHead()) 
-            && !attacker.getNeighbouringStates().contains(defender)
-            && !defender.getPlayer().equals(this.players.getHead())
-            && (attacker.getTanks() <= nTanks)
-            && !(nTanks <= 3 && nTanks > 0)
-            && attacker.getTanks() == 1) {
+        if (!attacker.getPlayer().equals(getCurrentPlayer()) 
+            || !attacker.getNeighbouringStates().contains(defender)
+            || defender.getPlayer().equals(getCurrentPlayer())
+            || (attacker.availableTanks() < nTanks)
+            || (nTanks > 3 || nTanks < 1)
+            || attacker.availableTanks() == 0) {
                 throw new IllegalArgumentException("Invalid arguments.");
         } else {
             reset();
+            this.defendingPlayer = defender.getPlayer();
             this.attacker = attacker;
             this.defender = defender;
             this.attackerTanks = nTanks;
@@ -103,8 +100,7 @@ public final class AttackManager {
         if (nTanks >= attacker.getTanks()) {
             throw new IllegalArgumentException("Not enough tanks.");
         } else {
-            attacker.destroyTanks(nTanks);
-            defender.addTanks(nTanks);
+            this.attacker.moveTanks(this.defender, nTanks);
             this.conquered = false;
         }
     }
@@ -138,16 +134,19 @@ public final class AttackManager {
      */
     /**
      * Method that evalutes the result of the attack between the states checked before.
+     * 
+     * @throws GameOverException
+     *          if the player has won the game.
      */
-    public void evaluateResults() {
+    public void evaluateResults() throws GameOverException {
         List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
-            if (i <= attackerTanks) {
+            if (i < attackerTanks) {
                 attackerDice.add(rollDice());
             } else {
                 attackerDice.add(0);
             }
-            if (i <= defenderTanks) {
+            if (i < defenderTanks) {
                 defenderDice.add(rollDice());
             } else {
                 defenderDice.add(0);
@@ -168,7 +167,7 @@ public final class AttackManager {
      * Lancia un dado e restituisce il risultato.
      */
     private int rollDice() {
-        return AttackManager.rnd.nextInt(DICE_FACES) + 1;
+        return (int) (DICE_FACES * Math.random()) + 1;
     }
 
     /*
@@ -199,19 +198,28 @@ public final class AttackManager {
 
     /*
      * Il metodo gestisce la conquista di uno stato. 
+     * Prima di tutto controllo se il giocatore difensore possedeva una regione intera di cui lo stato conquistato
+     * faceva parte, in caso positivo viene rimosso dal giocatore quella regione.
      * Toglie prima lo stato difensore dal set di stati del giocatore, poi l'aggiunge al giocatore attaccante
-     * e poi effettua lo spostamento dei carri che hanno attaccato nello stato appena conquistato, setta la flag di conquista a true
-     * e infine controlla se il giocatore ha perso perché non ha più stati.
+     * e poi effettua lo spostamento dei carri che hanno attaccato nello stato appena conquistato, controlla se il giocatore 
+     * attuale ha conquistato una regione intera e in caso aggiunge la regione al set di regioni del giocatore attuale,
+     * setta la flag di conquista a true e infine controlla se il giocatore ha perso perché non ha più stati.
      */
     private void conquerState() throws GameOverException {
-        this.defender.getPlayer().getStates().remove(this.defender);
-        this.attacker.getPlayer().getStates().add(this.defender);
+        if (this.defender.getPlayer().getRegions().contains(this.defender.getRegion())) {
+            this.defender.getPlayer().removeRegion(this.defender.getRegion());
+        }
+        this.defender.getPlayer().removeState(this.defender);
+        this.attacker.getPlayer().addState(this.defender);
         this.attacker.moveTanks(this.defender, this.attackerTanks);
+        if (defender.getRegion().checkOwner(getCurrentPlayer())) {
+            getCurrentPlayer().getRegions().add(this.defender.getRegion());
+        }
         this.conquered = true;
-        if (this.defender.getPlayer().getStates().isEmpty()) {
+        if (this.defendingPlayer.getStates().isEmpty()) {
             playerConquered();
         }
-        if (/*player.aimAchieved()*/AttackManager.rnd.nextInt(MAX_NUMBER_OF_ROLLS) == DICE_FACES) {
+        if (/*player.aimAchieved()*/rollDice() == 34312) {
             throw new GameOverException(this.players.getHead().getName());
         }
     }
@@ -229,12 +237,19 @@ public final class AttackManager {
      * (se ne aveva) e infine controlla che un giocatore non aveva come missione quella di distruggere il giocatore difensore.
      */
     private void playerConquered() {
-        this.players.remove(this.defender.getPlayer());
+        this.players.remove(this.defendingPlayer);
         /*
          * Manca da gestire il passaggio delle carte!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
          * E inoltre bisogna controllare se a qualche giocatore bisogna cambiare l'obbiettivo nel caso in cui
          * un giocatore diverso da quello corrente avesse come missione "Distruggi questo giocatore Difensore".
          */
+    }
+
+    /*
+     * Ritorna il player corrente.
+     */
+    private Player getCurrentPlayer() {
+        return this.players.getHead();
     }
 
 }
