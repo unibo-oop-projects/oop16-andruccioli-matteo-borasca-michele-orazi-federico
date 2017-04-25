@@ -2,6 +2,7 @@ package controller;
 
 import model.Model;
 import model.StateInfo;
+import model.exceptions.GameOverException;
 import utils.enumerations.Status;
 import view.View;
 
@@ -58,6 +59,8 @@ public class StatesAnalyst extends Thread {
             }
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
+        } catch (GameOverException e) {
+            this.view.showVictory();
         }
     }
 

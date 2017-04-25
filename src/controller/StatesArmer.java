@@ -1,6 +1,7 @@
 package controller;
 
 import model.Model;
+import model.exceptions.GameOverException;
 import utils.enumerations.Status;
 import view.View;
 
@@ -31,7 +32,11 @@ public class StatesArmer extends Thread {
             this.model.getDeployManager().setTanksToDeploy();
             switch (this.model.getActualPlayer().playerType()) {
                 case AI:
-                    this.view.updateStates(this.model.getAIManager().deployTanks());
+                    try {
+                        this.view.updateStates(this.model.getAIManager().deployTanks());
+                    } catch (GameOverException e) {
+                        this.view.showVictory();
+                    }
                     break;
                 case HUMAN:
                     this.view.deployTanks();

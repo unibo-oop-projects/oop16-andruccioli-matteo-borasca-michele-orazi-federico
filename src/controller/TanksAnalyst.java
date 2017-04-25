@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import javafx.util.Pair;
 import model.Model;
 import model.StateInfo;
+import model.exceptions.GameOverException;
 import view.View;
 
 /**
@@ -45,6 +46,8 @@ public class TanksAnalyst extends Thread {
             this.awake();
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
+        } catch (GameOverException e) {
+            this.view.showVictory();
         }
     }
 
