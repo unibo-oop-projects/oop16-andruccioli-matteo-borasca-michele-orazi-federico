@@ -151,4 +151,10 @@ public class ViewImpl implements View {
         return this.stateList;
     }
 
+    @Override
+    public void updateLog(String msg) {
+        // TODO Auto-generated method stub
+        
+    }
+
 }
