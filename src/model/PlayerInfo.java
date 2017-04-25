@@ -2,6 +2,7 @@ package model;
 
 import java.util.Set;
 
+import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 
 /**

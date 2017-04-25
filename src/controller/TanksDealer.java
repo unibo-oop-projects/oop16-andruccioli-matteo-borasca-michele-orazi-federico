@@ -1,6 +1,7 @@
 package controller;
 
 import model.Model;
+import model.exceptions.GameOverException;
 import utils.enumerations.Status;
 import view.View;
 
@@ -30,15 +31,23 @@ public class TanksDealer extends Thread {
     @Override
     public void run() {
         this.model.getDeployManager().setTanksToDeploy();
-        if (this.model.getActualPlayer().isAI()) {  //The actual player is a AI.
-            this.view.updateStates(this.model.getAIManager().deployTanks());
-            StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
-            ControllerFactory.getController().startBattlePhase();
-        } else {  //The actual player is a normal user.
-            this.view.deployTanks();
-            this.pause();
-            this.view.updateStates();
-            StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
+        switch (this.model.getActualPlayer().playerType()) {
+            case AI:
+                try {
+                    this.view.updateStates(this.model.getAIManager().deployTanks());
+                    StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
+                    ControllerFactory.getController().startBattlePhase();
+                } catch (GameOverException e) {
+                    this.view.showVictory();
+                }
+                break;
+            case HUMAN:
+                this.view.deployTanks();
+                this.pause();
+                this.view.updateStates();
+                StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
+                break;
+            default:
         }
     }
 

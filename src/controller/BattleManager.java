@@ -31,22 +31,26 @@ public class BattleManager extends Thread {
     @Override
     public void run() {
         try {
-            if (this.model.getActualPlayer().isAI()) {
-                while (!this.model.getAIManager().isAttackOver()) {
-                    this.model.getAIManager().attack();
-                    this.view.updateDice(this.model.getAttackManager().getDice());
-                    this.view.updateStates();
-                    sleep(WAITING_TIME);
-                }
-                StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
-                if (this.model.getAIManager().moveTanks()) {
-                    this.view.updateStates();
-                }
-                this.view.aIAttackPhaseFinished();
-            } else {
+            switch (this.model.getActualPlayer().playerType()) {
+                case AI:
+                    while (!this.model.getAIManager().isAttackOver()) {
+                        this.model.getAIManager().attack();
+                        this.view.updateDice(this.model.getAttackManager().getDice());
+                        this.view.updateStates();
+                        sleep(WAITING_TIME);
+                    }
+                    StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
+                    if (this.model.getAIManager().moveTanks()) {
+                        this.view.updateStates();
+                    }
+                    this.view.aIAttackPhaseFinished();
+                    break;
+                case HUMAN:
                     this.model.getAttackManager().evaluateResults();
                     this.view.updateDice(this.model.getAttackManager().getDice());
                     this.view.updateStates();
+                    break;
+                default:
             }
         } catch (GameOverException e) {
             this.view.showVictory();
