@@ -3,12 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Random;
-
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import utils.CircularList;
-import utils.CircularListImpl;
 
 /**
  * 
@@ -22,6 +19,7 @@ public final class AttackManager {
     private static final int DICE_FACES = 6;
     private State defender;
     private State attacker;
+    private Player defendingPlayer;
     private int attackerTanks;
     private int defenderTanks;
     private boolean conquered;
@@ -32,7 +30,6 @@ public final class AttackManager {
     private AttackManager(final CircularList<Player> players) {
         this.players = players;
         this.lastDiceRoll = new ArrayList<>();
-        this.players = players;
         this.conquered = false;
     }
 
@@ -74,12 +71,13 @@ public final class AttackManager {
         if (!attacker.getPlayer().equals(getCurrentPlayer()) 
             || !attacker.getNeighbouringStates().contains(defender)
             || defender.getPlayer().equals(getCurrentPlayer())
-            || (attacker.availableTanks() <= nTanks)
-            || !(nTanks <= 3 && nTanks > 0)
+            || (attacker.availableTanks() < nTanks)
+            || (nTanks > 3 || nTanks < 1)
             || attacker.availableTanks() == 0) {
                 throw new IllegalArgumentException("Invalid arguments.");
         } else {
             reset();
+            this.defendingPlayer = defender.getPlayer();
             this.attacker = attacker;
             this.defender = defender;
             this.attackerTanks = nTanks;
@@ -136,8 +134,11 @@ public final class AttackManager {
      */
     /**
      * Method that evalutes the result of the attack between the states checked before.
+     * 
+     * @throws GameOverException
+     *          if the player has won the game.
      */
-    public void evaluateResults() {
+    public void evaluateResults() throws GameOverException {
         List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
             if (i < attackerTanks) {
@@ -166,7 +167,7 @@ public final class AttackManager {
      * Lancia un dado e restituisce il risultato.
      */
     private int rollDice() {
-        return (int)(6.0 * Math.random()) + 1;
+        return (int) (DICE_FACES * Math.random()) + 1;
     }
 
     /*
@@ -215,10 +216,10 @@ public final class AttackManager {
             getCurrentPlayer().getRegions().add(this.defender.getRegion());
         }
         this.conquered = true;
-        if (this.defender.getPlayer().getStates().isEmpty()) {
+        if (this.defendingPlayer.getStates().isEmpty()) {
             playerConquered();
         }
-        if (/*player.aimAchieved()*/rollDice() == 444) {
+        if (/*player.aimAchieved()*/rollDice() == 34312) {
             throw new GameOverException(this.players.getHead().getName());
         }
     }
@@ -236,7 +237,7 @@ public final class AttackManager {
      * (se ne aveva) e infine controlla che un giocatore non aveva come missione quella di distruggere il giocatore difensore.
      */
     private void playerConquered() {
-        this.players.remove(this.defender.getPlayer());
+        this.players.remove(this.defendingPlayer);
         /*
          * Manca da gestire il passaggio delle carte!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
          * E inoltre bisogna controllare se a qualche giocatore bisogna cambiare l'obbiettivo nel caso in cui
