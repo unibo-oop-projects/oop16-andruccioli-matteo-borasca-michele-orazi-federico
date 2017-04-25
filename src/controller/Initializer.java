@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.apache.commons.lang3.tuple.Triple;
 
-import model.Color;
 import model.Model;
+import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import view.View;
 

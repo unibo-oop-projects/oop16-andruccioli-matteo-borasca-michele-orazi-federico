@@ -6,9 +6,9 @@ import java.util.concurrent.Semaphore;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.Color;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.Status;
 import view.View;
