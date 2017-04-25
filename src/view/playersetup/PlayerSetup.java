@@ -147,7 +147,9 @@ public class PlayerSetup extends Application {
 
         playerView.getStyleClass().add("tree-table-view");
         playerView.setShowRoot(false);
-        playerView.getColumns().addAll(playerNameCol, playerColorCol, playerTypeCol);
+        playerView.getColumns().add(playerNameCol);
+        playerView.getColumns().add(playerColorCol);
+        playerView.getColumns().add(playerTypeCol);
         playerView.setEditable(true);
 
 /* Start Button Row */
