@@ -13,4 +13,19 @@ public interface Aim {
      * 
      */
     boolean aimAchieved();
+
+    /**
+     * 
+     * @return the type of Aim to which the specific aim belong.
+     * 
+     */
+    AimLabel getType();
+
+    /**
+     * 
+     * @return player this aim has been assigned to.
+     *
+     */
+    public PlayerInfo getPlayer();
+
 }

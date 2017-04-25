@@ -1,0 +1,28 @@
+package model;
+
+import java.util.Set;
+/**
+ * 
+ *This Class models the concept of a DefinedConquerAim. 
+ *  This aim consists in conquering all the states of specified regions.
+ *
+ */
+public class DefinedConquerAim extends AbstractRegionAim {
+    /**
+     * @param regions
+     *          regions the player must own to win the game.
+     * 
+     * @param player
+     *          player this aim has been assigned to.
+     * 
+     */
+    public DefinedConquerAim(final Set<Region> regions, final PlayerInfo player) {
+        super(regions, player, AimLabel.DCA);
+    }
+
+    @Override
+    public boolean aimAchieved() {
+        return checkRegions();
+    }
+
+}

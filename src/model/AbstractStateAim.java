@@ -10,6 +10,7 @@ public abstract class AbstractStateAim implements Aim {
 
     private final int numStates;
     private final PlayerInfo player;
+    private final AimLabel type;
 
     /**
      * @param numStates
@@ -18,14 +19,20 @@ public abstract class AbstractStateAim implements Aim {
      * @param player
      *          player this aim has been assigned to.
      * 
+     * @param type
+     *            this aim type.
      */
-    public AbstractStateAim(final int numStates, final PlayerInfo player) {
+    public AbstractStateAim(final int numStates, final PlayerInfo player, final AimLabel type) {
+        super();
         this.numStates = numStates;
         this.player = player;
+        this.type = type;
     }
 
     @Override
     public abstract boolean aimAchieved();
+
+
 
     /**
      * 
@@ -34,6 +41,25 @@ public abstract class AbstractStateAim implements Aim {
      */
     public boolean checkNumStates() {
         return this.player.getStates().size() >= this.numStates ? true : false;
+    }
+
+    /**
+     * 
+     *@return  Number of states the player must own to win the game.
+     *
+     */
+    public int getNumStates() {
+        return numStates;
+    }
+
+    @Override
+    public PlayerInfo getPlayer() {
+        return player;
+    }
+
+    @Override
+    public AimLabel getType() {
+        return this.type;
     }
 
 }
