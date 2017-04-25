@@ -26,6 +26,6 @@ public interface Aim {
      * @return player this aim has been assigned to.
      *
      */
-    public PlayerInfo getPlayer();
+    PlayerInfo getPlayer();
 
 }

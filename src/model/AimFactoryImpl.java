@@ -9,6 +9,8 @@ import javax.print.attribute.standard.RequestingUserName;
 
 import org.omg.CORBA.INITIALIZE;
 
+import utils.enumerations.Color;
+
 /**
  * 
  * This Class is a factory for objects of those Classes which implement
