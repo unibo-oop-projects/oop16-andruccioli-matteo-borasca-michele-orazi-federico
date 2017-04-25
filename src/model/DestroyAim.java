@@ -1,6 +1,8 @@
 package model;
 
 import java.util.Optional;
+
+import utils.enumerations.Color;
 /**
  * 
  *This Class models the concept of a DestroyAim. 
