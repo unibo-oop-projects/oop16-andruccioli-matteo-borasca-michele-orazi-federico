@@ -1,12 +1,13 @@
 package view.playersetup;
 
+import java.util.stream.Collectors;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXSnackbar;
 import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.controls.JFXTreeTableColumn;
 import com.jfoenix.controls.JFXTreeTableView;
-import com.jfoenix.controls.datamodels.treetable.RecursiveTreeObject;
 import com.jfoenix.validation.RequiredFieldValidator;
 
 import javafx.application.Application;
@@ -24,6 +25,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+import utils.enumerations.Color;
+import view.ViewImpl;
 
 /**
  * 
@@ -42,7 +45,7 @@ public class PlayerSetup extends Application {
 
     private static final int N_PLAYERS = 6;
 
-    private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false));
+    private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
     private final JFXTreeTableView<TempPlayer> playerView = new JFXTreeTableView<>(root); 
 
     @Override
@@ -87,7 +90,7 @@ public class PlayerSetup extends Application {
         /* Adding add btn listener */
         addBtn.setOnMouseClicked(e -> {
             if (!(nameField.getText().isEmpty()) && colorPicker.getColor().isPresent()) {
-                addTempPlayer(nameField.getText(), colorPicker.getColor().get(), isAICheckBox.isSelected());
+                addTempPlayer(nameField.getText(), colorPicker.getColor().get(), isAICheckBox.isSelected(), colorPicker.getValue().get());
                 ColorPicker.getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(colorPicker.getColor().get())).findAny().ifPresent(c -> {
                     c.setDisable(true);
                     nameField.setText("");
@@ -102,7 +105,7 @@ public class PlayerSetup extends Application {
                         snackbar.show("Please select a valid color!", 1000);
                     }
                 }
-            if (this.root.getChildren().size() == N_PLAYERS) {
+            if (this.root.getChildren().size() == (N_PLAYERS + 1)) {
                 addBtn.setDisable(true);
             }
         });
@@ -119,17 +122,17 @@ public class PlayerSetup extends Application {
         final JFXTreeTableColumn<TempPlayer, String> playerNameCol = new JFXTreeTableColumn<>("Name");
         playerNameCol.setCellValueFactory((
                 TreeTableColumn.CellDataFeatures<TempPlayer, String> param) -> new ReadOnlyStringWrapper(
-                param.getValue().getValue().name));
+                param.getValue().getValue().getName()));
 
         final JFXTreeTableColumn<TempPlayer, Circle> playerColorCol = new JFXTreeTableColumn<>("Color");
         playerColorCol.setCellValueFactory((
                 TreeTableColumn.CellDataFeatures<TempPlayer, Circle> param) -> new ReadOnlyObjectWrapper<Circle>(
-                        new Circle(4, param.getValue().getValue().color)));
+                        new Circle(4, param.getValue().getValue().getColor())));
 
         final JFXTreeTableColumn<TempPlayer, String> playerTypeCol = new JFXTreeTableColumn<>("Type");
         playerTypeCol.setCellValueFactory((
                 TreeTableColumn.CellDataFeatures<TempPlayer, String> param) -> new ReadOnlyStringWrapper(
-                param.getValue().getValue().isAI.toString()));
+                param.getValue().getValue().getIsAI().toString()));
 
         /* Styling columns */
         playerColorCol.setPrefWidth(COLOR_COLUMN_WIDTH);
@@ -162,28 +165,12 @@ public class PlayerSetup extends Application {
         stage.show();
     }
 
-    /*private void registerListener(final JFXButton btn) {
-        root.getChildren().stream().forEachOrdered(p -> {
-            
-        });
-    }
-    */
-    private class TempPlayer extends RecursiveTreeObject<TempPlayer> {
-
-        private final String name;
-        private final Paint color;
-        private final Boolean isAI;
-
-        TempPlayer(final String name, final Paint color, final Boolean isAI) {
-            this.name = name;
-            this.color = color;
-            this.isAI = isAI;
-        }
-
+    private void registerListener(final JFXButton btn) {
+        btn.setOnMouseClicked(e -> ViewImpl.getController().initialization(root.getChildren().stream().map(m -> m.getValue().toTriple()).collect(Collectors.toList())));
     }
 
-    private void addTempPlayer(final String name, final Paint color, final Boolean isAI) {
-        root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI)));
+    private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
+        root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI, value)));
         playerView.refresh();
     }
 
