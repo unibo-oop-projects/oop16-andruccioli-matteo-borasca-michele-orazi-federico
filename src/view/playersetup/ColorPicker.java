@@ -25,17 +25,17 @@ import utils.enumerations.Color;
 public class ColorPicker extends JFXButton {
 
     private static Optional<Paint> color = Optional.empty();
-    private static Optional<Color> value = Optional.empty();
+    private Optional<Color> value = Optional.empty();
     private static final int N_COLOR = 6;
     private static final int TILE_GAP = 10;
     private static final int INSETS = 7;
     private static final List<Pair<Paint, Color>> COLOR_LIST = new ArrayList<>(Arrays.asList(new Pair<>(Paint.valueOf("#303F9F"), Color.BLUE),
-                                                                                                  new Pair<>(Paint.valueOf("#C2185B"), Color.PURPLE), 
-                                                                                                  new Pair<>(Paint.valueOf("#FDD835"), Color.YELLOW),
-                                                                                                  new Pair<>(Paint.valueOf("#388E3C"), Color.GREEN),
-                                                                                                  new Pair<>(Paint.valueOf("#000000"), Color.BLACK),
-                                                                                                  new Pair<>(Paint.valueOf("#D32F2F"), Color.RED)));
-    private static final List<JFXButton> BUTTON_LIST = new ArrayList<>();
+                                                                                             new Pair<>(Paint.valueOf("#C2185B"), Color.PURPLE), 
+                                                                                             new Pair<>(Paint.valueOf("#FDD835"), Color.YELLOW),
+                                                                                             new Pair<>(Paint.valueOf("#388E3C"), Color.GREEN),
+                                                                                             new Pair<>(Paint.valueOf("#000000"), Color.BLACK),
+                                                                                             new Pair<>(Paint.valueOf("#D32F2F"), Color.RED)));
+    private static final List<ColorPickerBtn> BUTTON_LIST = new ArrayList<>();
 
     /**
      * 
@@ -88,7 +88,7 @@ public class ColorPicker extends JFXButton {
      *          Return the button list.
      * 
      */
-    public static List<JFXButton> getButtonList() {
+    public static List<ColorPickerBtn> getButtonList() {
         return ColorPicker.BUTTON_LIST;
     }
 
@@ -104,7 +104,7 @@ public class ColorPicker extends JFXButton {
 
     private void setColor(final Optional<Paint> color) {
         ColorPicker.color = color;
-        }
+    }
 
     /**
      * 
@@ -115,11 +115,11 @@ public class ColorPicker extends JFXButton {
      * 
      */
     public Optional<Color> getValue() {
-        return ColorPicker.value;
+        return value;
     }
 
-    private static void setValue(final Optional<Color> value) {
-        ColorPicker.value = value;
+    private void setValue(final Optional<Color> value) {
+        this.value = value;
     }
 
 }

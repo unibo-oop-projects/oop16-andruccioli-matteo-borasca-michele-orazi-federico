@@ -14,7 +14,7 @@ import utils.enumerations.Color;
  */
 public class ColorPickerBtn extends JFXButton {
 
-    private static Color value;
+    private Color value;
 
     /**
      * 
@@ -34,7 +34,7 @@ public class ColorPickerBtn extends JFXButton {
     }
 
     private void setValue(final Color value) {
-        ColorPickerBtn.value = value;
+        this.value = value;
     }
 
     /**
@@ -46,7 +46,7 @@ public class ColorPickerBtn extends JFXButton {
      * 
      */
     public Color getValue() {
-        return ColorPickerBtn.value;
+        return value;
     }
 
 }
