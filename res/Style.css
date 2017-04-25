@@ -24,12 +24,25 @@
 
 
 /**--  PlayerSetup  --**/
+
+
 .color-picker {
 	/*-fx-padding: 0.7em 0.57em;*/
     -fx-font-size: 13px;
     /*-jfx-button-type: RAISED;*/
     -fx-background-color: WHITE;
     -fx-pref-width: 100;
+}
+
+.add-button {
+	-fx-font-size: 13px;
+    -jfx-button-type: RAISED;
+    -fx-background-color: WHITE;
+    -fx-pref-width: 75;
+}
+
+.add-button:hover {
+	-fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0);
 }
 
 .tree-table-view{
@@ -107,4 +120,25 @@
 }
 .tree-table-row-cell .jfx-text-field{
     -fx-focus-color: rgba(240,40,40);
+}
+
+.startgame-button {
+	-fx-padding: 0.7em 0.57em;
+    -fx-font-size: 15px;
+    -jfx-button-type: RAISED;
+    -fx-background-color: WHITE;
+    -fx-pref-width: 200;
+}
+
+.startgame-button:hover {
+	-fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0);
+}
+
+.jfx-snackbar-content {
+	-fx-background-color: #323232;
+}
+
+.jfx-snackbar-toast {
+	-fx-text-fill: WHITE;
+	-fx-font-size: 15px;	
 }
