@@ -5,6 +5,7 @@ import java.util.concurrent.Semaphore;
 import javafx.util.Pair;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Status;
 import view.View;
 
 /**

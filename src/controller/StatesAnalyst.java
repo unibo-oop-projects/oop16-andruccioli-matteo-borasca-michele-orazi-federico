@@ -2,6 +2,7 @@ package controller;
 
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.Status;
 import view.View;
 
 /**

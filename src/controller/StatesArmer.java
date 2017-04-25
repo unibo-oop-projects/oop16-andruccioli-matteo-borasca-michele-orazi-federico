@@ -1,6 +1,7 @@
 package controller;
 
 import model.Model;
+import utils.enumerations.Status;
 import view.View;
 
 /**
