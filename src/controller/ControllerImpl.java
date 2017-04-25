@@ -2,9 +2,14 @@ package controller;
 
 import java.util.List;
 import java.util.concurrent.Semaphore;
+
+import org.apache.commons.lang3.tuple.Triple;
+
 import javafx.util.Pair;
+import model.Color;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.ControlType;
 import utils.enumerations.Status;
 import view.View;
 
@@ -57,8 +62,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void initialization(final List<String> players) {
-        new Initializer(this.model, this.view, players).start();
+    public void initialization(final List<Triple<String, Color, ControlType>> playersInfo) {
+        new Initializer(this.model, this.view, playersInfo).start();
     }
 
     @Override

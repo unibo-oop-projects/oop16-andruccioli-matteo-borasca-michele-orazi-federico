@@ -1,9 +1,14 @@
 package controller;
 
 import java.util.List;
+
+import org.apache.commons.lang3.tuple.Triple;
+
 import javafx.util.Pair;
+import model.Color;
 import model.Model;
 import model.StateInfo;
+import utils.enumerations.ControlType;
 import utils.enumerations.Status;
 import view.View;
 
@@ -48,10 +53,10 @@ public interface SurrogateController {
 
     /**
      * Starts the {@link Initializer} thread that initializes the game.
-     * @param players
+     * @param playersInfo
      *               the players to be inserted.
      */
-    void initialization(List<String> players);
+    void initialization(List<Triple<String, Color, ControlType>> playersInfo);
 
     /**
      * Starts the {@link BattleManager} thread that starts the battle.
