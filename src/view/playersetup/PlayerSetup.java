@@ -47,10 +47,10 @@ public class PlayerSetup extends Application {
 
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
     private final JFXTreeTableView<TempPlayer> playerView = new JFXTreeTableView<>(root); 
+    private final BorderPane mainPane = new BorderPane();
 
     @Override
     public void start(final Stage stage) {
-        final BorderPane mainPane = new BorderPane();
         final JFXSnackbar snackbar = new JFXSnackbar(mainPane);
         final Scene scene = new Scene(mainPane, PlayerSetup.WIDTH, PlayerSetup.HEIGHT);
         stage.setScene(scene);
@@ -86,6 +86,7 @@ public class PlayerSetup extends Application {
         final JFXButton addBtn = new JFXButton("Add");
         addBtnContainer.getChildren().add(addBtn);
         addBtnContainer.setAlignment(Pos.CENTER_RIGHT);
+        addBtn.getStyleClass().add("add-button");
 
         /* Adding add btn listener */
         addBtn.setOnMouseClicked(e -> {
@@ -105,7 +106,7 @@ public class PlayerSetup extends Application {
                         snackbar.show("Please select a valid color!", 1000);
                     }
                 }
-            if (this.root.getChildren().size() == (N_PLAYERS + 1)) {
+            if (this.root.getChildren().size() == (N_PLAYERS)) {
                 addBtn.setDisable(true);
             }
         });
@@ -156,6 +157,7 @@ public class PlayerSetup extends Application {
         StackPane.setMargin(startGame, new Insets(INSETS));
         startBtnContainer.getChildren().add(startGame);
         registerListener(startGame);
+        startGame.getStyleClass().add("startgame-button");
 
         mainPane.setTop(dataContainer);
         mainPane.setCenter(playerView);
@@ -166,7 +168,14 @@ public class PlayerSetup extends Application {
     }
 
     private void registerListener(final JFXButton btn) {
-        btn.setOnMouseClicked(e -> ViewImpl.getController().initialization(root.getChildren().stream().map(m -> m.getValue().toTriple()).collect(Collectors.toList())));
+        btn.setOnMouseClicked(e -> {
+            if (root.getChildren().isEmpty()) {
+                final JFXSnackbar sb = new JFXSnackbar(mainPane);
+                sb.show("Please insert one player!", 1000);
+            } else {
+                ViewImpl.getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
+            }
+        });
     }
 
     private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
