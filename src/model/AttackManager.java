@@ -23,27 +23,39 @@ public final class AttackManager {
     private int attackerTanks;
     private int defenderTanks;
     private boolean conquered;
+    private boolean initialized = false;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
     private static AttackManager instance = null;
 
-    private AttackManager(final CircularList<Player> players) {
-        this.players = players;
+    private AttackManager() {
         this.lastDiceRoll = new ArrayList<>();
         this.conquered = false;
     }
 
     /**
-     * @param players the list of players of this game.
      * 
      * @return The instance of the AttackManager.
      * 
      */
-    public static AttackManager getInstance(final CircularList<Player> players) {
+    public static AttackManager getInstance() {
         if (instance == null) {
-            instance = new AttackManager(players);
+            instance = new AttackManager();
         }
         return instance;
+    }
+
+    /**
+     * Method to set the players.
+     * 
+     * @param players
+     *          The list of the players.
+     */
+    public void setPlayers(final CircularList<Player> players) {
+        if (!this.initialized) {
+            this.players = players;
+            this.initialized = true;
+        }
     }
 
     /**
@@ -139,7 +151,7 @@ public final class AttackManager {
      *          if the player has won the game.
      */
     public void evaluateResults() throws GameOverException {
-        List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
+        final List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
             if (i < attackerTanks) {
                 attackerDice.add(rollDice());
@@ -187,7 +199,7 @@ public final class AttackManager {
      * distrugge un carro dell'attaccante o del difensore.
      */
     private void diceComparison() {
-        for (Pair<Integer, Integer> p : this.lastDiceRoll) {
+        for (final Pair<Integer, Integer> p : this.lastDiceRoll) {
             if (p.getKey() <= p.getValue() && p.getKey() != 0 && p.getValue() != 0) {
                 this.attacker.destroyTanks(1);
             } else if (p.getKey() > p.getValue() && p.getKey() != 0 && p.getValue() != 0) {
