@@ -3,6 +3,7 @@ package view.mainmenu;
 import com.jfoenix.controls.JFXButton;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
@@ -38,7 +39,14 @@ public final class MainMenu extends Application {
         /* Setting up buttons. */
         final JFXButton newGame = new JFXButton("New Game");
         newGame.getStyleClass().add("menu-button");
-        newGame.setOnMouseClicked(e -> {System.out.println("Click!");});
+        newGame.setOnMouseClicked(e -> {
+            Platform.runLater(new Runnable() {
+                public void run() {
+                    new view.playersetup.PlayerSetup().start(new Stage());
+                }
+            });
+            stage.close();
+        });
 
         final JFXButton loadGame = new JFXButton("Load Game");
         loadGame.getStyleClass().add("menu-button");
