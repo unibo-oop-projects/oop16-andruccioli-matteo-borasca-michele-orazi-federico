@@ -73,6 +73,7 @@ public final class AimManager {
             this.instance.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
                     doubleGarrisonNumStates);
             assignAim();
+            fixDestroyAims();
         }
 
     }
