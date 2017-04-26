@@ -1,62 +1,82 @@
 package utils;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 
  * An immutable Circular list of elements of type X.
  * A circular list is constructed from a standard list, when the end of the list
  * is reached the pointer returns to the beginning.
  * 
- * @param <X>
+ * @param <E>
  *      the type of the elements contained in the list.
  * 
  */
-public interface CircularList<X> {
-
+public class CircularList<E> extends ArrayList<E> {
     /**
      * 
-     * @return the size of the list.
-     * 
      */
-    int size();
+    private static final long serialVersionUID = -2338716826227827024L;
+
+    private int head;
 
     /**
-     * 
-     * @return the element at the head of the list.
+     * @param list
+     *          The list object to transform in circular list.
      */
-    X getHead();
+    public CircularList(final List<E> list) {
+        super(list);
+        this.head = 0;
+    }
 
     /**
-     * 
-     * @param x
-     *            the element to find in the list.
-     * @return true if the list contains the item x.
+     * Constructor without arguments.
      */
-    boolean contains(X x);
+    public CircularList() {
+        this.head = 0;
+    }
+
+    /**
+     * @return 
+     *          The element at the head of the list.
+     */
+    public E getHead() {
+        return super.get(head);
+    }
+
+    /**
+     * @return 
+     *          The next elements of the list without shifting.
+     */
+    public E getNext() {
+        if (this.head == (super.size() - 1)) {
+            return super.get(0);
+        }
+        return super.get(head + 1);
+    }
 
     /**
      * Shifts all the list of one position, in case the end of the list is
      * reached the pointer return to the head.
      */
-    void shift();
+    public void shift() {
+        if (this.head == super.size() - 1) {
+            this.head = 0;
+        }
+        this.head++;
+    }
 
-    /**
-     * Remove an element from the list.
-     * 
-     * @param x
-     *            the element to remove.
-     */
-    void remove(X x);
-
-    /**
-     * 
-     * @return true if the list is empty.
-     * 
-     */
-    boolean isEmpty();
-
-    /**
-     * 
-     * @return the next elements of the list without shifting.
-     */
-    X getNext();
+    @Override
+    public String toString() {
+        String temp = "[";
+        for (int i = this.head; i < super.size(); i++) {
+            temp += super.get(i).toString() + ", ";
+        }
+        for (int i = 0; i < this.head; i++) {
+            temp += super.get(i).toString() + ", ";
+        }
+        temp += "]";
+        return temp;
+    }
 }
