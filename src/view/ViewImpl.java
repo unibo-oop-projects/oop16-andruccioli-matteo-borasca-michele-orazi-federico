@@ -123,7 +123,7 @@ public class ViewImpl implements View {
      * @return
      *          Return the controller of the game.
      */
-    protected static SurrogateController getController() {
+    public static SurrogateController getController() {
         return ViewImpl.controller;
     }
 
@@ -149,6 +149,12 @@ public class ViewImpl implements View {
      */
     protected Set<StateInfo> getStateList() {
         return this.stateList;
+    }
+
+    @Override
+    public void updateLog(String msg) {
+        // TODO Auto-generated method stub
+        
     }
 
 }
