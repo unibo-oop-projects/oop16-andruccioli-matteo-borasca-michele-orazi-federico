@@ -1,5 +1,7 @@
 package utils;
 
+import java.util.List;
+
 /**
  * 
  * An immutable Circular list of elements of type X.
@@ -10,7 +12,7 @@ package utils;
  *      the type of the elements contained in the list.
  * 
  */
-public interface CircularList<E> {
+public interface CircularList<E> extends List<E> {
 
     /**
      * Shifts all the list of one position, in case the end of the list is
