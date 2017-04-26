@@ -231,7 +231,7 @@ public final class AttackManager {
         if (this.defendingPlayer.getStates().isEmpty()) {
             playerConquered();
         }
-        if (/*player.aimAchieved()*/rollDice() == 34312) {
+        if (AimManager.getInstance().checkWin(this.defendingPlayer)) {
             throw new GameOverException(this.players.getHead().getName());
         }
     }

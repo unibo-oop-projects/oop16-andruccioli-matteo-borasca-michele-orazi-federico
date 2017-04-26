@@ -62,7 +62,7 @@ public final class DeployManager {
         for (final Pair<State, Integer> p : choice) {
             p.getKey().addTanks(p.getValue());
         }
-        if (Math.random() == 8/*isDeploymentPhaseFinished && aimAchieved()*/) {
+        if (AimManager.getInstance().checkWin()) {
             throw new GameOverException(this.players.getHead().getName());
         }
     }
@@ -99,7 +99,7 @@ public final class DeployManager {
             && to.getPlayer().equals(this.players.getHead())
             && from.availableTanks() >= nTanks) {
             from.moveTanks(to, nTanks);
-            if (!isDeploymentPhaseFinished()/*aimAchieved()*/) {
+            if (AimManager.getInstance().checkWin()) {
                 throw new GameOverException(this.players.getHead().getName());
             }
         } else {
