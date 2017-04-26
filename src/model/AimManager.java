@@ -16,26 +16,30 @@ import utils.CircularList;
  */
 public final class AimManager {
 
-    private final List<Set<Region>> definedAvailableRegion;
-    private final List<Set<Region>> undefinedAvailableRegion;
-    private final int defaultNumStates;
-    private final int doubleGarrisonNumStates;
-    private final List<Player> players;
-    private static AimManager instance = null;
+    private List<Player> players;
+    private static AimManager instance;
+    private boolean initCalled;
     private AimFactory af;
 
-    private AimManager(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
-            final int defaultNumStates, final int doubleGarrisonNumStates, final List<Player> players) {
-        super();
-        this.definedAvailableRegion = definedAvailableRegion;
-        this.undefinedAvailableRegion = undefinedAvailableRegion;
-        this.defaultNumStates = defaultNumStates;
-        this.doubleGarrisonNumStates = doubleGarrisonNumStates;
-        this.players = players;
-
+    private AimManager() {
+        this.initCalled = false;
     }
 
     /**
+     * 
+     * @return The instance of the AimManager.
+     * 
+     */
+    public static AimManager getInstance() {
+        if (instance == null) {
+            instance = new AimManager();
+        }
+        return instance;
+    }
+
+    /**
+     *
+     * This method initializes the field af and must be called just once.
      * 
      * @param definedAvailableRegion
      *            a collection containing the available sets of Region for the
@@ -55,26 +59,19 @@ public final class AimManager {
      * @param players
      *            the list of players
      * 
-     * @return The instance of the AimManager.
+     *
      *
      */
-    public static AimManager getInstance(final List<Set<Region>> definedAvailableRegion,
-            final List<Set<Region>> undefinedAvailableRegion, final int defaultNumStates,
-            final int doubleGarrisonNumStates, final List<Player> players) {
-        if (instance == null) {
-            instance = new AimManager(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
-                    doubleGarrisonNumStates, players);
+    public void init(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
+            final int defaultNumStates, final int doubleGarrisonNumStates, final List<Player> players) {
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.players = players;
+            this.instance.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
+                    doubleGarrisonNumStates);
+            assignAim();
         }
-        instance.assignAimFactory();
-        return instance;
-    }
 
-    private void assignAimFactory() {
-        if (this.instance.af == null) {
-            this.instance.af = new AimFactoryImpl(this.instance.definedAvailableRegion,
-                    this.instance.undefinedAvailableRegion, this.instance.defaultNumStates,
-                    this.instance.doubleGarrisonNumStates);
-        }
     }
 
     /**
@@ -82,7 +79,7 @@ public final class AimManager {
      * This method assigns a random drawn aim to each player.
      *
      */
-    public void assignAim() {
+    private void assignAim() {
         for (Player p : this.players) {
             p.setAim(this.af.assignAim(p));
         }
@@ -98,6 +95,9 @@ public final class AimManager {
      *
      */
     public boolean checkWin() {
+        if (!this.initCalled){
+            throw new IllegalStateException("init method must be called before");
+        }
         if (this.players.get(0).getAim().getType() == AimLabel.DGA) {
             return this.players.get(0).getAim().aimAchieved() ? true : false;
         }
@@ -117,6 +117,9 @@ public final class AimManager {
      *
      */
     public boolean checkWin(final Player p) {
+        if (!this.initCalled){
+            throw new IllegalStateException("init method must be called before");
+        }
         if (p.getStates().size() == 0) {
             if (this.players.get(0).getAim() instanceof DestroyAim) {
                 ((DestroyAim) this.players.get(0).getAim()).setLastDefeated(p);
