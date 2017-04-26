@@ -33,20 +33,19 @@ public interface Region {
     /**
      * 
      * @param state
-     *          state contained in the region.
+     *            state contained in the region.
      * 
      */
     void addAssociatedState(State state);
-    
+
     /**
      * 
      * @param player
-     *          player who might have conquered the whole region.
-     *          
+     *            player who might have conquered the whole region.
+     * 
      * @return a boolean defining if the player owns the whole region
      * 
      */
     boolean checkOwner(PlayerInfo player);
-    
 
 }
