@@ -6,32 +6,11 @@ package utils;
  * A circular list is constructed from a standard list, when the end of the list
  * is reached the pointer returns to the beginning.
  * 
- * @param <X>
+ * @param <E>
  *      the type of the elements contained in the list.
  * 
  */
-public interface CircularList<X> {
-
-    /**
-     * 
-     * @return the size of the list.
-     * 
-     */
-    int size();
-
-    /**
-     * 
-     * @return the element at the head of the list.
-     */
-    X getHead();
-
-    /**
-     * 
-     * @param x
-     *            the element to find in the list.
-     * @return true if the list contains the item x.
-     */
-    boolean contains(X x);
+public interface CircularList<E> {
 
     /**
      * Shifts all the list of one position, in case the end of the list is
@@ -40,23 +19,36 @@ public interface CircularList<X> {
     void shift();
 
     /**
-     * Remove an element from the list.
-     * 
-     * @param x
-     *            the element to remove.
+     * @return The next elements of the list without shifting.
      */
-    void remove(X x);
+    E getNext();
 
     /**
-     * 
-     * @return true if the list is empty.
-     * 
+     * @return The element at the head of the list.
+     */
+    E getHead();
+
+    /**
+     * @return The size of the list.
+     */
+    int size();
+
+    /**
+     * @return True if the list is empty.
      */
     boolean isEmpty();
 
     /**
-     * 
-     * @return the next elements of the list without shifting.
+     * @param elem
+     *            The element to search in the list.
+     * @return True if the element is contained.
      */
-    X getNext();
+    boolean contains(Object elem);
+
+    /**
+     * @param elem
+     *            The element to remove in the list.
+     * @return True if the element was effectively removed.
+     */
+    boolean remove(Object elem);
 }
