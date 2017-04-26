@@ -13,22 +13,33 @@ import utils.CircularList;
 public final class DeployManager {
 
     private CircularList<Player> players;
+    private boolean initialized = false;
     private static DeployManager instance = null;
 
-    private DeployManager(final CircularList<Player> players) {
-        this.players = players;
+    private DeployManager() {
     }
 
     /**
-     * @param players
-     *            The list of players.
      * @return The instance of the DeployManager.
      */
-    public static DeployManager getInstance(final CircularList<Player> players) {
+    public static DeployManager getInstance() {
         if (instance == null) {
-            instance = new DeployManager(players);
+            instance = new DeployManager();
         }
         return instance;
+    }
+
+    /**
+     * Method to set the players.
+     * 
+     * @param players
+     *            The list of the players.
+     */
+    public void setPlayers(final CircularList<Player> players) {
+        if (!this.initialized) {
+            this.players = players;
+            this.initialized = true;
+        }
     }
 
     /**
@@ -43,12 +54,12 @@ public final class DeployManager {
      *          if the player has won the game.
      */
     public void assignmentCheck(final List<Pair<State, Integer>> choice) throws IllegalArgumentException, GameOverException {
-        for (Pair<State, Integer> p : choice) {
+        for (final Pair<State, Integer> p : choice) {
             if (!p.getKey().getPlayer().equals(this.players.getHead())) {
                 throw new IllegalArgumentException("Invalid states.");
             }
         }
-        for (Pair<State, Integer> p : choice) {
+        for (final Pair<State, Integer> p : choice) {
             p.getKey().addTanks(p.getValue());
         }
         if (Math.random() == 8/*isDeploymentPhaseFinished && aimAchieved()*/) {
@@ -116,7 +127,7 @@ public final class DeployManager {
 
     private void evaluateTanks() {
         this.players.getHead().setTanksToDeploy(this.players.getHead().getStates().size() / 3);
-        for (Region r : this.players.getHead().getRegions()) {
+        for (final Region r : this.players.getHead().getRegions()) {
             this.players.getHead().setTanksToDeploy(this.players.getHead().getTanksToDeploy() + r.getBonusTanks());
         }
     }
