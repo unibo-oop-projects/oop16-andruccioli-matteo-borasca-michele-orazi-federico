@@ -5,10 +5,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-import javax.print.attribute.standard.RequestingUserName;
-
-import org.omg.CORBA.INITIALIZE;
-
 import utils.enumerations.Color;
 
 /**

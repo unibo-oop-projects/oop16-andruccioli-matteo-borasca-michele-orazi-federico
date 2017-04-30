@@ -1,12 +1,8 @@
 package model;
 
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-
-import org.hamcrest.core.IsInstanceOf;
 
 import utils.CircularList;
 import utils.enumerations.Color;
@@ -70,8 +66,9 @@ public final class AimManager {
         if (!this.initCalled) {
             this.initCalled = true;
             this.players = players;
-            this.instance.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
+            instance.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
                     doubleGarrisonNumStates);
+            this.af.initializeFactory();
             assignAim();
             fixDestroyAims();
         }
@@ -103,7 +100,7 @@ public final class AimManager {
                 assigned.add(p.getColor());
             }
             for (final Player p : this.players) {
-                if (this.players.getHead().getAim() instanceof DestroyAim
+                if (p.getAim() instanceof DestroyAim
                         && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
                     ((DestroyAim) p.getAim()).switchAim();
                 }
