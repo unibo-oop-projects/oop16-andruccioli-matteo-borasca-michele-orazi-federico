@@ -23,14 +23,18 @@ public final class AttackManager {
     private int attackerTanks;
     private int defenderTanks;
     private boolean conquered;
-    private boolean initialized = false;
+    private boolean initialized;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
-    private static AttackManager instance = null;
+
+    private static class AttackManagerHolder {
+        private static final AttackManager SINGLETON = new AttackManager();
+    }
 
     private AttackManager() {
         this.lastDiceRoll = new ArrayList<>();
         this.conquered = false;
+        this.initialized = false;
     }
 
     /**
@@ -39,10 +43,7 @@ public final class AttackManager {
      * 
      */
     public static AttackManager getInstance() {
-        if (instance == null) {
-            instance = new AttackManager();
-        }
-        return instance;
+        return AttackManagerHolder.SINGLETON;
     }
 
     /**

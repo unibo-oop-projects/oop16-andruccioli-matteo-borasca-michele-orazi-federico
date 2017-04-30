@@ -13,20 +13,21 @@ import utils.CircularList;
 public final class DeployManager {
 
     private CircularList<Player> players;
-    private boolean initialized = false;
-    private static DeployManager instance = null;
+    private boolean initialized;
+
+    private static class DeployManagerHolder {
+        private static final DeployManager SINGLETON = new DeployManager();
+    }
 
     private DeployManager() {
+        this.initialized = false;
     }
 
     /**
      * @return The instance of the DeployManager.
      */
     public static DeployManager getInstance() {
-        if (instance == null) {
-            instance = new DeployManager();
-        }
-        return instance;
+        return DeployManagerHolder.SINGLETON;
     }
 
     /**
@@ -73,10 +74,7 @@ public final class DeployManager {
      * @return true if this phase is finished.
      */
     public boolean isDeploymentPhaseFinished() {
-        if (this.players.getNext().getTanksToDeploy() == 0) {
-            return true;
-        }
-        return false;
+        return this.players.getNext().getTanksToDeploy() == 0;
     }
 
     /**
