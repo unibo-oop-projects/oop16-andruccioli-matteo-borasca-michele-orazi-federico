@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -68,8 +69,8 @@ public class StateImpl implements State {
     }
 
     @Override
-    public void addNeighbouringState(final State state) {
-        this.neighbouringStates.add(state);
+    public void addNeighbouringState(final Collection<State> states) {
+        this.neighbouringStates.addAll(states);
     }
 
     @Override

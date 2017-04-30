@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Collection;
+
 /**
  * 
  * The interface models what a geographical State is in Risk, this interface offers 
@@ -39,11 +41,11 @@ public interface State extends StateInfo {
 
     /**
      * 
-     * @param state
-     *          state which adjoins this one.
+     * @param states
+     *          states which adjoins this one.
      * 
      */
-    void addNeighbouringState(State state);
+    void addNeighbouringState(Collection<State> states);
 
     /**
      * sets a new owner for the state.
