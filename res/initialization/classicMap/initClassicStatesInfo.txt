@@ -1,0 +1,42 @@
+Japan:Asia:Mongolia#Kamchatka
+India:Asia:Siam#China#Afghanistan#Middle east
+Middle east:Asia:Egypt#East Africa#Southern Europe#Ukraine#Afghanistan#India
+Afghanistan:Asia:Ukraine#Ural#China#India#Middle east
+Ural:Asia:Siberia#China#Afghanistan#Ukraine
+Siberia:Asia:Ural#Yakutsk#Irkutsk#Mongolia#China
+Yakutsk:Asia:Kamchatka#Irkutsk#Siberia
+Kamchatka:Asia:Japan#Yakutsk#Alaska#Irkutsk#Mongolia
+Mongolia:Asia:Japan#China#Siberia#Irkutsk#Afghanistan
+Irkutsk:Asia:Siberia#Yakutsk#Kamchatka#Mongolia
+China:Asia:India#Siam#Mongolia#Siberia#Ural#Afghanistan
+Siam:Asia:China#India#Indonesia
+Southern Europe:Europe:North Africa#Egypt#Middle east#Ukraine#Northern Europe#Western Europe
+Western Europe:Europe:Southern Europe#Great Britain#Northern Europe#North Africa
+Northern Europe:Europe:Southern Europe#Western Europe#Ukraine#Scandinavia#Great Britain
+Ukraine:Europe:Scandinavia#Northern Europe#Southern Europe#Middle east#Afghanistan#Ural
+Scandinavia:Europe:Ukraine#Northern Europe#Iceland#Great Britain
+Great Britain:Europe:Iceland#Scandinavia#Western Europe#Northern Europe
+Iceland:Europe:Greenland#Great Britain#Scandinavia
+New Guinea:Oceania:Indonesia#Eastern Australia#Western Australia
+Western Australia:Oceania:Eastern Australia#Indonesia#New Guinea
+Eastern Australia:Oceania:New Guinea#Western Australia
+Indonesia:Oceania:Siam#New Guinea#Western Australia
+Madagascar:Africa:East Africa#South Africa
+South Africa:Africa:Madagascar#Congo#East Africa
+East Africa:Africa:Egypt#Middle east#Madagascar#South Africa#Congo#North Africa
+Congo:Africa:East Africa#North Africa#South Africa
+North Africa:Africa:Brazil#Western Europe#Southern Europe#Egypt#East Africa#Congo
+Egypt:Africa:Southern Europe#Middle east#East Africa#North Africa
+Greenland:North America:Northwest Territory#Ontario#Quebec#Iceland
+Western United States:North America:Alberta#Ontario#Eastern United States#Central America
+Eastern United States:North America:Central America#Western United States#Ontario#Quebec
+Central America:North America:Venezuela#Eastern United States#Western United States
+Quebec:North America:Greenland#Ontario#Eastern United States
+Alberta:North America:Alaska#Northwest Territory#Ontario#Western United States
+Northwest Territory:North America:Alaska#Greenland#Ontario#Alberta
+Ontario:North America:Quebec#Northwest Territory#Alberta#Eastern United States#Western United States
+Alaska:North America:Kamchatka#Alberta#Northwest Territory
+Peru:South America:Venezuela#Brazil#Argentina
+Argentina:South America:Brazil#Peru
+Venezuela:South America:Brazil#Central America#Peru
+Brazil:South America:Venezuela#Peru#Argentina
