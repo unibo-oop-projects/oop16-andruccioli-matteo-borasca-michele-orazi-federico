@@ -1,5 +1,7 @@
 package model;
 
+import model.player.PlayerInfo;
+
 /**
  * 
  * Class that implements a behavior common to those aim which need to check

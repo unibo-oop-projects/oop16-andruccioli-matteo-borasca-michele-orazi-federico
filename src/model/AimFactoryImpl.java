@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import model.player.PlayerInfo;
+import model.region.Region;
 import utils.enumerations.Color;
 
 /**

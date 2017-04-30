@@ -2,6 +2,7 @@ package model;
 
 import java.util.Optional;
 
+import model.player.PlayerInfo;
 import utils.enumerations.Color;
 /**
  * 

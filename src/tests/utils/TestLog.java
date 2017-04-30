@@ -6,8 +6,8 @@ import java.util.Set;
 import org.junit.Test;
 
 import javafx.util.Pair;
-import model.PlayerInfo;
-import model.StateInfo;
+import model.player.PlayerInfo;
+import model.state.StateInfo;
 import utils.Log;
 import view.View;
 

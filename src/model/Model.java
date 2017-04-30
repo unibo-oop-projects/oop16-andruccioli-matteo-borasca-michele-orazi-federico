@@ -5,6 +5,8 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Triple;
 
+import model.player.PlayerInfo;
+import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 

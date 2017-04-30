@@ -3,6 +3,9 @@ package model;
 import java.util.List;
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
+import model.player.Player;
+import model.region.Region;
+import model.state.State;
 import utils.CircularList;
 
 /**

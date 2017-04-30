@@ -1,4 +1,8 @@
-package model;
+package model.player;
+
+import model.Aim;
+import model.region.Region;
+import model.state.State;
 
 /**
  * 

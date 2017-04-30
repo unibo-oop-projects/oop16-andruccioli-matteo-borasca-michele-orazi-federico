@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
+import model.player.Player;
+import model.state.State;
 import utils.CircularList;
 
 /**

@@ -1,4 +1,7 @@
 package model;
+
+import model.player.PlayerInfo;
+
 /**
  * 
  *This Class models the concept of a StateAim. This Aim consists in conquering
