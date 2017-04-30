@@ -1,5 +1,7 @@
 package model;
 
+import model.state.State;
+
 /**
  * 
  * The Class models the concept of a bonus card with a link to a state.

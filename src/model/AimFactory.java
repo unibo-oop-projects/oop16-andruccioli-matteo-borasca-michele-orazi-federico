@@ -1,5 +1,7 @@
 package model;
 
+import model.player.PlayerInfo;
+
 /**
  * 
  * Interface for a Factory of Aims.

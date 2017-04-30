@@ -1,5 +1,7 @@
 package model;
 
+import model.player.PlayerInfo;
+
 /**
  * 
  * The interface models the concept of a card "aim".

@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import model.player.Player;
+import model.region.Region;
 import utils.CircularList;
 import utils.enumerations.Color;
 

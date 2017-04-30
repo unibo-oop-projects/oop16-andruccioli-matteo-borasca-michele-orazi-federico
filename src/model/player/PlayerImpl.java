@@ -1,9 +1,12 @@
-package model;
+package model.player;
 
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import model.Aim;
+import model.region.Region;
+import model.state.State;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 

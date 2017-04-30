@@ -1,6 +1,9 @@
-package model;
+package model.state;
 
 import java.util.Set;
+
+import model.player.Player;
+import model.region.Region;
 
 /**
  * 
