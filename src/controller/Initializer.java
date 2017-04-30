@@ -7,6 +7,7 @@ import org.apache.commons.lang3.tuple.Triple;
 import model.Model;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
 import view.View;
 
 /**
@@ -19,6 +20,7 @@ public class Initializer extends Thread {
     private Model model;
     private View view;
     private List<Triple<String, Color, ControlType>> playersInfo;
+    private MapType mapType;
 
     /**
      * Creates a new Initializer.
@@ -29,11 +31,14 @@ public class Initializer extends Thread {
      * @param playersInfo
      *         the references to the informations of players used to create 
      *         a list of {@link model.player.Player}.
+     * @param mapType
+     *               the chosen map type.
      */
-    public Initializer(final Model m, final View v, final List<Triple<String, Color, ControlType>> playersInfo) {
+    public Initializer(final Model m, final View v, final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
         this.model = m;
         this.view = v;
         this.playersInfo = playersInfo;
+        this.mapType = mapType;
     }
 
     @Override
