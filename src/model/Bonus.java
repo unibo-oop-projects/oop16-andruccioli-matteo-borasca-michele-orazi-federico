@@ -22,7 +22,7 @@ public enum Bonus {
     /**
      * @return the priority level of a specified bonus.
      */
-    public int getPriority() {
+    public Integer getPriority() {
         return this.priority;
     }
 
