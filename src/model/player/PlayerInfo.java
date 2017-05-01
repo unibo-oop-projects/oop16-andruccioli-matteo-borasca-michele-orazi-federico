@@ -1,8 +1,12 @@
 package model.player;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import model.Aim;
+import model.Bonus;
+import model.BonusCard;
 import model.region.Region;
 import model.state.State;
 import utils.enumerations.Color;
@@ -26,23 +30,24 @@ public interface PlayerInfo {
     Color getColor();
 
     /**
-     * @return {@link ControlType}.AI if the player is controlled by AI, {@link ControlType}.HUMAN otherwise.
+     * @return {@link ControlType}.AI if the player is controlled by AI,
+     *         {@link ControlType}.HUMAN otherwise.
      */
     ControlType playerType();
 
     /**
-     * @return a set of states occupied by the player
+     * @return a set of states occupied by the player.
      */
     Set<State> getStates();
 
     /**
-     * @return a set of regions occupied by the player
+     * @return a set of regions occupied by the player.
      */
     Set<Region> getRegions();
 
     /**
      * @return number of tanks still not deployed by the player during the
-     *         "initialization" phase
+     *         "initialization" phase.
      */
     int getTotalTanksToDeploy();
 
@@ -50,4 +55,15 @@ public interface PlayerInfo {
      * @return The Aim associated to this Player.
      */
     Aim getAim();
+
+    /**
+     * @return a Map whose values contain all the player's bonusCards, it's a
+     *         copy of the map contained in player Object.
+     */
+    Map<Bonus, List<BonusCard>> getBonusCards();
+
+    /**
+     * @return a List whose values contain all the player's bonusCards.
+     */
+    List<BonusCard> getBonusCardsList();
 }

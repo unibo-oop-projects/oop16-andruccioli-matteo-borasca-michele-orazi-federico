@@ -1,10 +1,16 @@
 package model.player;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
 import model.Aim;
+import model.Bonus;
+import model.BonusCard;
 import model.region.Region;
 import model.state.State;
 import utils.enumerations.Color;
@@ -20,22 +26,26 @@ import utils.enumerations.ControlType;
 public class PlayerImpl implements Player {
     private final String name;
     private final Color color;
-    private ControlType controller;
+    private final ControlType controller;
     private final Set<State> statesConquered;
     private final Set<Region> regionsConquered;
     private int totalTanksToDeploy;
     private int tanksToDeploy;
+    private final Map<Bonus, List<BonusCard>> bonusCards;
     private Optional<Aim> aim;
+
     /**
      * this is a constructor for an object of class player.
+     * 
      * @param name
-     *         player's name in the game
+     *            player's name in the game
      * @param color
-     *          color associated to the player
+     *            color associated to the player
      * @param controlledByAI
-     *          specifies if the player is controlled by a human being or by the AI
+     *            specifies if the player is controlled by a human being or by
+     *            the AI
      * @param totalTanksToDeploy
-     *          n° of tanks owned by the player when the game starts
+     *            n° of tanks owned by the player when the game starts
      */
     public PlayerImpl(final String name, final Color color, final ControlType controlledByAI,
             final int totalTanksToDeploy) {
@@ -48,6 +58,10 @@ public class PlayerImpl implements Player {
         this.totalTanksToDeploy = totalTanksToDeploy;
         this.tanksToDeploy = 0;
         this.aim = Optional.empty();
+        this.bonusCards = new HashMap<>();
+        for (final Bonus b : Bonus.values()) {
+            this.bonusCards.put(b, new LinkedList<>());
+        }
     }
 
     @Override
@@ -96,11 +110,6 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void setTanksToDeploy(final int tanksToDeploy) {
-        this.tanksToDeploy = tanksToDeploy;
-    }
-
-    @Override
     public void resetTanksToDeploy() {
         this.tanksToDeploy = 0;
     }
@@ -141,6 +150,42 @@ public class PlayerImpl implements Player {
         } else {
             this.aim = Optional.of(aim);
         }
+
+    }
+
+    @Override
+    public Map<Bonus, List<BonusCard>> getBonusCards() {
+        final Map<Bonus, List<BonusCard>> tmp = new HashMap<>();
+        for (final Bonus b : Bonus.values()) {
+            tmp.put(b, new LinkedList<>(this.bonusCards.get(b)));
+        }
+        return tmp;
+    }
+
+    @Override
+    public void addBonusCard(final BonusCard bonusCard) {
+        this.bonusCards.get(bonusCard.getBonusType()).add(bonusCard);
+    }
+
+    @Override
+    public List<BonusCard> getBonusCardsList() {
+        final List<BonusCard> tmp = new LinkedList<>();
+        for (final Bonus b : Bonus.values()) {
+            tmp.addAll(this.bonusCards.get(b));
+        }
+        return tmp;
+    }
+
+    @Override
+    public void removeCombo(final List<BonusCard> combo) {
+        for (final BonusCard bc : combo) {
+            this.bonusCards.get(bc.getBonusType()).remove(bc);
+        }
+    }
+
+    @Override
+    public void addTanksToDeploy(final int tanksToDeploy) {
+        this.tanksToDeploy += tanksToDeploy;
 
     }
 
