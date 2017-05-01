@@ -6,8 +6,8 @@ import java.util.Set;
 import controller.SurrogateController;
 import javafx.application.Application;
 import javafx.util.Pair;
-import model.PlayerInfo;
-import model.StateInfo;
+import model.player.PlayerInfo;
+import model.state.StateInfo;
 import view.mainmenu.MainMenu;
 
 /**

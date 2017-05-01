@@ -1,7 +1,11 @@
-package model;
+package model.region;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import model.player.PlayerInfo;
+import model.state.State;
+import model.state.StateInfo;
 
 /**
  * 

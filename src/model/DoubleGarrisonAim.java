@@ -1,4 +1,8 @@
 package model;
+
+import model.player.PlayerInfo;
+import model.state.StateInfo;
+
 /**
  * 
  *This Class models the concept of a DoubleGarrisonAim. This Aim consists in conquering

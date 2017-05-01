@@ -1,6 +1,9 @@
 package model;
 
 import java.util.Set;
+
+import model.player.PlayerInfo;
+import model.region.Region;
 /**
  * 
  *This Class models the concept of a DefinedConquerAim. 

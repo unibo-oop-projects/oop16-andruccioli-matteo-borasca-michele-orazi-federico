@@ -6,7 +6,7 @@ import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
 import model.Model;
-import model.StateInfo;
+import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.Status;

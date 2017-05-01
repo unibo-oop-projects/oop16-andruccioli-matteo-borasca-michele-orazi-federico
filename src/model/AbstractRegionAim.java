@@ -2,6 +2,9 @@ package model;
 
 import java.util.Set;
 
+import model.player.PlayerInfo;
+import model.region.Region;
+
 /**
  * 
  * Class that implements a behavior common to those aim which need to check

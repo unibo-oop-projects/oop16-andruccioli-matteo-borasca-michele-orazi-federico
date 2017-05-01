@@ -1,8 +1,12 @@
-package model;
+package model.state;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+
+import model.player.Player;
+import model.region.Region;
 
 /**
  * class representing the concept of State.
@@ -68,8 +72,8 @@ public class StateImpl implements State {
     }
 
     @Override
-    public void addNeighbouringState(final State state) {
-        this.neighbouringStates.add(state);
+    public void addNeighbouringState(final Collection<State> states) {
+        this.neighbouringStates.addAll(states);
     }
 
     @Override
