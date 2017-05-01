@@ -13,7 +13,9 @@ import model.state.StateInfo;
  */
 public final class AIManager {
 
-    private static AIManager instance = null;
+    private static class AIManagerHolder {
+        private static final AIManager SINGLETON = new AIManager();
+    }
 
     private AIManager() {
     }
@@ -24,10 +26,7 @@ public final class AIManager {
      * 
      */
     public static AIManager getInstance() {
-        if (instance == null) {
-            instance = new AIManager();
-        }
-        return instance;
+        return AIManagerHolder.SINGLETON;
     }
 
     /**
