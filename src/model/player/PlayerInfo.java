@@ -1,5 +1,6 @@
 package model.player;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,7 +18,7 @@ import utils.enumerations.ControlType;
  * An interface that makes accessible the information of a Player.
  *
  */
-public interface PlayerInfo {
+public interface PlayerInfo extends Serializable {
 
     /**
      * @return The name of this Player.

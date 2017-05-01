@@ -14,6 +14,7 @@ import model.state.StateInfo;
  */
 public class RegionImpl implements Region {
 
+    private static final long serialVersionUID = -7637202951707060092L;
     private final String name;
     private final int bonus;
     private final Set<StateInfo> associatedStates;

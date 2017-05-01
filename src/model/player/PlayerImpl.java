@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import model.Aim;
@@ -24,6 +23,8 @@ import utils.enumerations.ControlType;
  */
 
 public class PlayerImpl implements Player {
+
+    private static final long serialVersionUID = 7820730216855667873L;
     private final String name;
     private final Color color;
     private final ControlType controller;
@@ -32,7 +33,7 @@ public class PlayerImpl implements Player {
     private int totalTanksToDeploy;
     private int tanksToDeploy;
     private final Map<Bonus, List<BonusCard>> bonusCards;
-    private Optional<Aim> aim;
+    private Aim aim;
 
     /**
      * this is a constructor for an object of class player.
@@ -57,7 +58,7 @@ public class PlayerImpl implements Player {
         this.regionsConquered = new HashSet<>();
         this.totalTanksToDeploy = totalTanksToDeploy;
         this.tanksToDeploy = 0;
-        this.aim = Optional.empty();
+        this.aim = null;
         this.bonusCards = new HashMap<>();
         for (final Bonus b : Bonus.values()) {
             this.bonusCards.put(b, new LinkedList<>());
@@ -137,18 +138,18 @@ public class PlayerImpl implements Player {
 
     @Override
     public Aim getAim() {
-        if (this.aim.isPresent()) {
-            return this.aim.get();
+        if (this.aim != null) {
+            return this.aim;
         }
         throw new IllegalStateException();
     }
 
     @Override
     public void setAim(final Aim aim) {
-        if (this.aim.isPresent()) {
+        if (this.aim != null) {
             throw new IllegalStateException();
         } else {
-            this.aim = Optional.of(aim);
+            this.aim = aim;
         }
 
     }

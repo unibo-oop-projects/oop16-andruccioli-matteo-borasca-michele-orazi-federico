@@ -10,6 +10,7 @@ import model.player.PlayerInfo;
  */
 public abstract class AbstractStateAim implements Aim {
 
+    private static final long serialVersionUID = 2716708729276439165L;
     private final int numStates;
     private final PlayerInfo player;
     private final AimLabel type;

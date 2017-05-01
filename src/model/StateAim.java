@@ -10,6 +10,8 @@ import model.player.PlayerInfo;
  */
 public class StateAim extends AbstractStateAim {
 
+    private static final long serialVersionUID = -2813311227742966776L;
+
     /**
      * @param numStates
      *          Number of states the player must own to win the game.

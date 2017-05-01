@@ -1,5 +1,7 @@
 package model;
 
+import java.io.Serializable;
+
 import model.player.PlayerInfo;
 
 /**
@@ -7,7 +9,7 @@ import model.player.PlayerInfo;
  * The interface models the concept of a card "aim".
  *
  */
-public interface Aim {
+public interface Aim extends Serializable {
 
     /**
      * 

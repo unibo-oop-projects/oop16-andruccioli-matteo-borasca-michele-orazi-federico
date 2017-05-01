@@ -1,5 +1,6 @@
 package model.region;
 
+import java.io.Serializable;
 import java.util.Set;
 
 import model.player.PlayerInfo;
@@ -11,7 +12,7 @@ import model.state.StateInfo;
  * The interface models a Region that is formed by a set of States.
  *
  */
-public interface Region {
+public interface Region extends Serializable {
 
     /**
      * 

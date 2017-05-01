@@ -6,6 +6,7 @@ package model;
  */
 public class BonusCardImpl implements BonusCard {
 
+    private static final long serialVersionUID = -807961984553887578L;
     private final Bonus type;
 
     /**

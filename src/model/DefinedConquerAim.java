@@ -11,6 +11,9 @@ import model.region.Region;
  *
  */
 public class DefinedConquerAim extends AbstractRegionAim {
+
+    private static final long serialVersionUID = -8401677739426115333L;
+
     /**
      * @param regions
      *          regions the player must own to win the game.

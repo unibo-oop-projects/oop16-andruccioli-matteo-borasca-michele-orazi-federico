@@ -9,6 +9,7 @@ import model.state.State;
  */
 public class StateBonusCardImpl extends BonusCardImpl implements StateBonusCard {
 
+    private static final long serialVersionUID = 275025866324534516L;
     private final State state;
     /**
      * 
