@@ -1,5 +1,7 @@
 package model;
 
+import model.player.PlayerInfo;
+
 /**
  * 
  * Class that implements a behavior common to those aim which need to check
@@ -8,6 +10,7 @@ package model;
  */
 public abstract class AbstractStateAim implements Aim {
 
+    private static final long serialVersionUID = 2716708729276439165L;
     private final int numStates;
     private final PlayerInfo player;
     private final AimLabel type;

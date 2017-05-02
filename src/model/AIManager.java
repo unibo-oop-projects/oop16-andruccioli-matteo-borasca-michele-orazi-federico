@@ -4,6 +4,7 @@ import java.util.List;
 
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
+import model.state.StateInfo;
 
 /**
  * 
@@ -12,7 +13,9 @@ import model.exceptions.GameOverException;
  */
 public final class AIManager {
 
-    private static AIManager instance = null;
+    private static class AIManagerHolder {
+        private static final AIManager SINGLETON = new AIManager();
+    }
 
     private AIManager() {
     }
@@ -23,10 +26,7 @@ public final class AIManager {
      * 
      */
     public static AIManager getInstance() {
-        if (instance == null) {
-            instance = new AIManager();
-        }
-        return instance;
+        return AIManagerHolder.SINGLETON;
     }
 
     /**

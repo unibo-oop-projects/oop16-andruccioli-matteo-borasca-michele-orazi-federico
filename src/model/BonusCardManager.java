@@ -1,0 +1,374 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Random;
+import java.util.Set;
+
+import javafx.util.Pair;
+import model.player.Player;
+import model.state.State;
+
+/**
+ * 
+ * This class manages the assignment of bonusCards to players and trading of
+ * bonusCArd combo for Tanks.
+ *
+ */
+public final class BonusCardManager {
+
+    private static final int SECOND_TYPE_CARD_NUM = 2;
+    private static final int TANKS_PER_STATE_OWNED = 2;
+    private static final int COMBO_SIZE = 3;
+    private static final int JOLLY_COMBO_TANK = 12;
+    private static final int ALL_TYPES_COMBO_TANK = 10;
+    private static final int CAVALRY_COMBO_TANK = 8;
+    private static final int INFANTRY_COMBO_TANK = 6;
+    private static final int ARTILLERY_COMBO_TANK = 4;
+    private static final int NUM_JOLLY = 2;
+    private static final int NUM_STATEBONUSCARD = 3;
+    private List<State> states;
+    private final List<BonusCard> bonusCardDeck;
+    private final Map<List<Bonus>, Integer> basicBonusAssociation;
+    private boolean initCalled;
+    private final BonusFactory bf;
+    private final Random random;
+
+    private static class BonusCardManagerHolder {
+        private static final BonusCardManager SINGLETON = new BonusCardManager();
+    }
+
+    private BonusCardManager() {
+        this.basicBonusAssociation = new HashMap<>();
+        this.initCalled = false;
+        this.bonusCardDeck = new LinkedList<>();
+        this.bf = new BonusFactoryImpl();
+        this.random = new Random();
+    }
+
+    /**
+     * 
+     * @return The instance of the BonusCardManager.
+     * 
+     */
+    public static BonusCardManager getInstance() {
+        return BonusCardManagerHolder.SINGLETON;
+    }
+
+    /**
+     * 
+     * This method initializes the BonusCardManager.
+     * 
+     * @param states
+     *            list of all states;
+     * 
+     */
+    public void init(final List<State> states) {
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.states = new ArrayList<>(states);
+            fillDeck();
+            initBasicBonusAssociation();
+        }
+
+    }
+
+    private void fillDeck() {
+        int num = 0;
+        final int fraction = this.states.size() / NUM_STATEBONUSCARD;
+        int end = fraction;
+        for (int i = 0; i < NUM_JOLLY; i++) {
+            this.bonusCardDeck.add(this.bf.getJolly());
+        }
+
+        for (; num < end; num++) {
+            this.bonusCardDeck.add(this.bf.getArtillery(getRandomState()));
+        }
+        end += fraction;
+        for (; num < end; num++) {
+            this.bonusCardDeck.add(this.bf.getInfantry(getRandomState()));
+        }
+        while (!this.states.isEmpty()) {
+            this.bonusCardDeck.add(this.bf.getCavalry(getRandomState()));
+        }
+
+    }
+
+    private State getRandomState() {
+        final int pos = random.nextInt(this.states.size());
+        return this.states.remove(pos);
+    }
+
+    private BonusCard getRandomBonusCard() {
+        final int pos = random.nextInt(this.bonusCardDeck.size());
+        return this.bonusCardDeck.remove(pos);
+    }
+
+    private boolean isCombo(final List<Bonus> combo) {
+        return this.basicBonusAssociation.keySet().contains(new ArrayList<>(combo));
+    }
+
+    private int calculateStateTanks(final Player player, final List<BonusCard> combo) {
+        int num = 0;
+        for (final BonusCard bc : combo) {
+            if (bc instanceof StateBonusCard && player.getStates().contains(((StateBonusCard) bc).getState())) {
+                num++;
+            }
+        }
+        return (num * TANKS_PER_STATE_OWNED);
+    }
+
+    private void initBasicBonusAssociation() {
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.INFANTRY, Bonus.INFANTRY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.CAVALRY, Bonus.CAVALRY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
+                ALL_TYPES_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.CAVALRY, Bonus.CAVALRY)),
+                CAVALRY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.INFANTRY, Bonus.INFANTRY, Bonus.INFANTRY)),
+                INFANTRY_COMBO_TANK);
+        this.basicBonusAssociation.put(
+                new ArrayList<>(Arrays.asList(Bonus.ARTILLERY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
+                ARTILLERY_COMBO_TANK);
+    }
+
+    /**
+     * 
+     * This method randomly assigns a BonusCard to the specified player if the
+     * BonusCard Deck isn't empty.
+     * 
+     * @param player
+     *            player who obtained a BonusCard;
+     * 
+     */
+    public void addRandomBonusCardTo(final Player player) {
+        if (!this.bonusCardDeck.isEmpty()) {
+            player.addBonusCard(getRandomBonusCard());
+        }
+    }
+
+    /**
+     * 
+     * This method calculates the number of tanks related to the combo traded,
+     *      add this number of tanks to the amount of tank available to the player,
+     *          removes those cards of which the combo is made up from the player's
+     *              BonusCard list, add those card to the bonusCardDeck.
+     * 
+     * @param player
+     *            player who required the trade;
+     * 
+     * @param combo
+     *            combo traded for tanks;
+     * 
+     */
+    public void tradeCombo(final Player player, final List<BonusCard> combo) {
+        if (combo.size() == COMBO_SIZE) {
+            final List<Bonus> tmp = new ArrayList<>();
+            for (final BonusCard bc : combo) {
+                tmp.add(bc.getBonusType());
+            }
+            Collections.sort(tmp, new Comparator<Bonus>() {
+                public int compare(final Bonus o1, final Bonus o2) {
+                    return o2.getPriority().compareTo(o1.getPriority());
+                }
+            });
+            if (isCombo(tmp) && player.getBonusCardsList().containsAll(combo)) {
+                player.addTanksToDeploy((this.basicBonusAssociation.get(tmp) + calculateStateTanks(player, combo)));
+                player.removeCombo(combo);
+                this.bonusCardDeck.addAll(combo);
+            }
+        }
+    }
+
+    private Optional<BonusCard> drawWhithState(final List<BonusCard> cards, final Set<State> states) {
+        for (final BonusCard c : cards) {
+            if (c instanceof StateBonusCard && states.contains(((StateBonusCard) c).getState())) {
+                cards.remove(c);
+                return Optional.of(c);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private BonusCard drawFirst(final List<BonusCard> cards) {
+        return cards.remove(0);
+    }
+
+    private void fillJollyEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
+            final Bonus secondType) {
+        Optional<BonusCard> opTmp;
+        int numWithState = 0;
+
+        if (player.getBonusCards().get(secondType).size() < SECOND_TYPE_CARD_NUM) {
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, secondType, secondType)),
+                    new Pair<>(0, new LinkedList<>()));
+        } else {
+            final List<BonusCard> toAdd = new LinkedList<>();
+            toAdd.add(player.getBonusCards().get(Bonus.JOLLY).get(0));
+            final List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(secondType));
+            opTmp = drawWhithState(cards, player.getStates());
+
+            if (opTmp.isPresent()) {
+                numWithState++;
+                toAdd.add(opTmp.get());
+                opTmp = drawWhithState(cards, player.getStates());
+                if (opTmp.isPresent()) {
+                    numWithState++;
+                    toAdd.add(opTmp.get());
+                }
+            }
+
+            while (toAdd.size() < COMBO_SIZE) {
+                toAdd.add(drawFirst(cards));
+            }
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, secondType, secondType)),
+                    new Pair<>(((numWithState * TANKS_PER_STATE_OWNED) + this.basicBonusAssociation
+                            .get(new ArrayList<>(Arrays.asList(Bonus.JOLLY, secondType, secondType)))), toAdd));
+
+        }
+    }
+
+    private void fillAllDifferentEntry(final Player player,
+            final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp) {
+        int numWithState = 0;
+        Optional<BonusCard> opTmp;
+        final List<BonusCard> toAdd = new LinkedList<>();
+        List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(Bonus.CAVALRY));
+        opTmp = drawWhithState(cards, player.getStates());
+        if (opTmp.isPresent()) {
+            toAdd.add(opTmp.get());
+            numWithState++;
+        } else {
+            toAdd.add(drawFirst(cards));
+        }
+
+        cards = new LinkedList<>(player.getBonusCards().get(Bonus.INFANTRY));
+        opTmp = drawWhithState(cards, player.getStates());
+        if (opTmp.isPresent()) {
+            toAdd.add(opTmp.get());
+            numWithState++;
+        } else {
+            toAdd.add(drawFirst(cards));
+        }
+
+        cards = new LinkedList<>(player.getBonusCards().get(Bonus.ARTILLERY));
+        opTmp = drawWhithState(cards, player.getStates());
+        if (opTmp.isPresent()) {
+            toAdd.add(opTmp.get());
+            numWithState++;
+        } else {
+            toAdd.add(drawFirst(cards));
+        }
+
+        tmp.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
+                new Pair<>(
+                        ((numWithState * TANKS_PER_STATE_OWNED) + this.basicBonusAssociation
+                                .get(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)))),
+                        toAdd));
+    }
+
+    private void fillEqualEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
+            final Bonus type) {
+        Optional<BonusCard> opTmp;
+        int numWithState = 0;
+
+        if (player.getBonusCards().get(type).size() < COMBO_SIZE) {
+            tmp.put(new ArrayList<>(Arrays.asList(type, type, type)), new Pair<>(0, new LinkedList<>()));
+        } else {
+            final List<BonusCard> toAdd = new LinkedList<>();
+            final List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(type));
+
+            opTmp = drawWhithState(cards, player.getStates());
+            if (opTmp.isPresent()) {
+                numWithState++;
+                toAdd.add(opTmp.get());
+                opTmp = drawWhithState(cards, player.getStates());
+                if (opTmp.isPresent()) {
+                    numWithState++;
+                    toAdd.add(opTmp.get());
+                    opTmp = drawWhithState(cards, player.getStates());
+                    if (opTmp.isPresent()) {
+                        numWithState++;
+                        toAdd.add(opTmp.get());
+                    }
+                }
+            }
+            while (toAdd.size() < COMBO_SIZE) {
+                toAdd.add(drawFirst(cards));
+            }
+            tmp.put(new ArrayList<>(Arrays.asList(type, type, type)),
+                    new Pair<>(
+                            ((numWithState * TANKS_PER_STATE_OWNED)
+                                    + this.basicBonusAssociation.get(new ArrayList<>(Arrays.asList(type, type, type)))),
+                            toAdd));
+        }
+    }
+
+    /**
+     * 
+     * This method tries to establish which is the best combo of BonusCard
+     * available to the player.
+     * 
+     * @param player
+     *            player who owns the combo;
+     * 
+     * @return the best combo of the player if the player has at least one
+     *         combo, a void list otherwise.
+     * 
+     */
+    public List<BonusCard> getBestCombo(final Player player) {
+        if (player.getBonusCardsList().size() < COMBO_SIZE) {
+            return new ArrayList<>();
+        }
+
+        List<Bonus> bestComboKey = new ArrayList<>();
+        int bestComboTank = 0;
+
+        final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp = new HashMap<>();
+        if (player.getBonusCards().get(Bonus.JOLLY).isEmpty()) {
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
+                    new Pair<>(0, new LinkedList<>()));
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.INFANTRY, Bonus.INFANTRY)),
+                    new Pair<>(0, new LinkedList<>()));
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.CAVALRY, Bonus.CAVALRY)),
+                    new Pair<>(0, new LinkedList<>()));
+        } else {
+            fillJollyEntries(player, tmp, Bonus.ARTILLERY);
+            fillJollyEntries(player, tmp, Bonus.INFANTRY);
+            fillJollyEntries(player, tmp, Bonus.CAVALRY);
+        }
+        if (player.getBonusCards().get(Bonus.ARTILLERY).isEmpty()
+                || player.getBonusCards().get(Bonus.INFANTRY).isEmpty()
+                || player.getBonusCards().get(Bonus.CAVALRY).isEmpty()) {
+            tmp.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
+                    new Pair<>(0, new LinkedList<>()));
+        } else {
+            fillAllDifferentEntry(player, tmp);
+        }
+
+        fillEqualEntries(player, tmp, Bonus.CAVALRY);
+        fillEqualEntries(player, tmp, Bonus.INFANTRY);
+        fillEqualEntries(player, tmp, Bonus.ARTILLERY);
+
+        for (List<Bonus> ck : tmp.keySet()) {
+            if (tmp.get(ck).getKey() > bestComboTank) {
+                bestComboTank = tmp.get(ck).getKey();
+                bestComboKey = ck;
+            }
+        }
+
+        return tmp.get(bestComboKey).getValue();
+
+    }
+}

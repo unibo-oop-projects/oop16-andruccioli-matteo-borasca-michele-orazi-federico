@@ -2,6 +2,9 @@ package model;
 
 import java.util.Set;
 
+import model.player.PlayerInfo;
+import model.region.Region;
+
 /**
  * 
  *This Class models the concept of a DefinedConquerAim. 
@@ -11,6 +14,7 @@ import java.util.Set;
  */
 public class UndefinedConquerAim extends AbstractRegionAim {
 
+    private static final long serialVersionUID = 4684740344091889226L;
     private static final int TOTAL_NUM_REGION = 3;
 
     /**

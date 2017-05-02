@@ -1,0 +1,6 @@
+North America:Africa
+North America:Oceania
+Asia:South America
+Asia:Africa
+Europe:South America
+Europe:Oceania

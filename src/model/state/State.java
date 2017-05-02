@@ -1,4 +1,8 @@
-package model;
+package model.state;
+
+import java.util.Collection;
+
+import model.player.Player;
 
 /**
  * 
@@ -39,11 +43,11 @@ public interface State extends StateInfo {
 
     /**
      * 
-     * @param state
-     *          state which adjoins this one.
+     * @param states
+     *          states which adjoins this one.
      * 
      */
-    void addNeighbouringState(State state);
+    void addNeighbouringState(Collection<State> states);
 
     /**
      * sets a new owner for the state.

@@ -1,4 +1,11 @@
-package model;
+package model.player;
+
+import java.util.List;
+
+import model.Aim;
+import model.BonusCard;
+import model.region.Region;
+import model.state.State;
 
 /**
  * 
@@ -22,7 +29,7 @@ public interface Player extends PlayerInfo {
      * This method sets the Aim associated to this Player if the field is empty.
      * 
      * @param aim
-     *          aim assigned to the player.
+     *            aim assigned to the player.
      */
     void setAim(Aim aim);
 
@@ -47,7 +54,7 @@ public interface Player extends PlayerInfo {
      * @param tanksToDeploy
      *            amount of tanks available
      */
-    void setTanksToDeploy(int tanksToDeploy);
+    void addTanksToDeploy(int tanksToDeploy);
 
     /**
      * this method sets amount of tanks player must deploy at the beginning of
@@ -89,5 +96,23 @@ public interface Player extends PlayerInfo {
      *            a region which belongs no more to this player
      */
     void removeRegion(Region region);
+
+    /**
+     * this method adds a BonusCard to the map of BonusCards owned by the
+     * player.
+     * 
+     * @param bonusCard
+     *            bonusCard assigned to the player.
+     */
+    void addBonusCard(BonusCard bonusCard);
+
+    /**
+     * this method removes a BonusCard combo from the map of BonusCards owned by
+     * the player.
+     * 
+     * @param combo
+     *            combo the player wants to trade.
+     */
+    void removeCombo(List<BonusCard> combo);
 
 }

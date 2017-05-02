@@ -2,6 +2,9 @@ package model;
 
 import java.util.Set;
 
+import model.player.PlayerInfo;
+import model.region.Region;
+
 /**
  * 
  * Class that implements a behavior common to those aim which need to check
@@ -10,6 +13,7 @@ import java.util.Set;
  */
 public abstract class AbstractRegionAim implements Aim {
 
+    private static final long serialVersionUID = 8281632899492361468L;
     private final Set<Region> regions;
     private final PlayerInfo player;
     private final AimLabel type;

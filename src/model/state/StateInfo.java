@@ -1,13 +1,17 @@
-package model;
+package model.state;
 
+import java.io.Serializable;
 import java.util.Set;
+
+import model.player.Player;
+import model.region.Region;
 
 /**
  * 
  * An interface that makes accessible the informations of a State.
  *
  */
-public interface StateInfo {
+public interface StateInfo extends Serializable {
 
     /**
      * @return The name of this State.
@@ -30,7 +34,7 @@ public interface StateInfo {
     Region getRegion();
 
     /**
-     * @return A set of the Neighbouring States.
+     * @return A copy of the set of the Neighbouring States.
      */
     Set<State> getNeighbouringStates();
 

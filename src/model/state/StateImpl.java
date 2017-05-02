@@ -1,19 +1,23 @@
-package model;
+package model.state;
 
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.Optional;
 import java.util.Set;
+
+import model.player.Player;
+import model.region.Region;
 
 /**
  * class representing the concept of State.
  */
 public class StateImpl implements State {
 
+    private static final long serialVersionUID = -644430206458056334L;
     private static final int MINIMUM_NUM_OF_TANKS = 1;
     private final String name;
     private int nTanks;
     private final Region associatedRegion;
-    private Optional<Player> owner;
+    private Player owner;
     private final Set<State> neighbouringStates;
 
     /**
@@ -27,7 +31,7 @@ public class StateImpl implements State {
         this.name = name;
         this.nTanks = 0;
         this.associatedRegion = associatedRegion;
-        this.owner = Optional.empty();
+        this.owner = null;
         this.neighbouringStates = new HashSet<>();
     }
 
@@ -38,7 +42,7 @@ public class StateImpl implements State {
 
     @Override
     public Player getPlayer() {
-        return this.owner.get();
+        return this.owner;
     }
 
     @Override
@@ -59,7 +63,7 @@ public class StateImpl implements State {
 
     @Override
     public Set<State> getNeighbouringStates() {
-        return this.neighbouringStates;
+        return new HashSet<>(this.neighbouringStates);
     }
 
     @Override
@@ -68,13 +72,13 @@ public class StateImpl implements State {
     }
 
     @Override
-    public void addNeighbouringState(final State state) {
-        this.neighbouringStates.add(state);
+    public void addNeighbouringState(final Collection<State> states) {
+        this.neighbouringStates.addAll(states);
     }
 
     @Override
     public void setPlayer(final Player player) {
-        this.owner = Optional.of(player); 
+        this.owner = player; 
     }
 
     @Override

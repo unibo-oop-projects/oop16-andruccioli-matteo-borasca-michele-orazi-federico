@@ -6,10 +6,13 @@ package model;
  */
 public enum AimLabel {
     /**
-     * List of the possible colors.
+     * List of the possible aimLabels.
      * 
-     * DCA->DefinedConquerAim UCA->UndefinedConquerAim SA ->StateAim DA
-     * ->DestroyAim DGA->DoubleGarrisonAim
+     * DCA->DefinedConquerAim
+     * UCA->UndefinedConquerAim
+     * SA ->StateAim
+     * DA ->DestroyAim
+     * DGA->DoubleGarrisonAim
      * 
      */
     DCA, UCA, SA, DA, DGA;

@@ -1,13 +1,13 @@
 package model;
 
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
-import org.hamcrest.core.IsInstanceOf;
-
+import model.player.Player;
+import model.region.Region;
 import utils.CircularList;
+import utils.enumerations.Color;
 
 /**
  * 
@@ -16,26 +16,31 @@ import utils.CircularList;
  */
 public final class AimManager {
 
-    private final List<Set<Region>> definedAvailableRegion;
-    private final List<Set<Region>> undefinedAvailableRegion;
-    private final int defaultNumStates;
-    private final int doubleGarrisonNumStates;
-    private final List<Player> players;
-    private static AimManager instance = null;
+    private static final int MAX_NUM_PLAYER = 6;
+    private CircularList<Player> players;
+    private boolean initCalled;
     private AimFactory af;
 
-    private AimManager(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
-            final int defaultNumStates, final int doubleGarrisonNumStates, final List<Player> players) {
-        super();
-        this.definedAvailableRegion = definedAvailableRegion;
-        this.undefinedAvailableRegion = undefinedAvailableRegion;
-        this.defaultNumStates = defaultNumStates;
-        this.doubleGarrisonNumStates = doubleGarrisonNumStates;
-        this.players = players;
+    private static class AimManagerHolder {
+        private static final AimManager SINGLETON = new AimManager();
+    }
 
+    private AimManager() {
+        this.initCalled = false;
     }
 
     /**
+     * 
+     * @return The instance of the AimManager.
+     * 
+     */
+    public static AimManager getInstance() {
+        return AimManagerHolder.SINGLETON;
+    }
+
+    /**
+     *
+     * This method initializes the field af and must be called just once.
      * 
      * @param definedAvailableRegion
      *            a collection containing the available sets of Region for the
@@ -55,26 +60,21 @@ public final class AimManager {
      * @param players
      *            the list of players
      * 
-     * @return The instance of the AimManager.
+     *
      *
      */
-    public static AimManager getInstance(final List<Set<Region>> definedAvailableRegion,
-            final List<Set<Region>> undefinedAvailableRegion, final int defaultNumStates,
-            final int doubleGarrisonNumStates, final List<Player> players) {
-        if (instance == null) {
-            instance = new AimManager(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
-                    doubleGarrisonNumStates, players);
+    public void init(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
+            final int defaultNumStates, final int doubleGarrisonNumStates, final CircularList<Player> players) {
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.players = players;
+            this.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
+                    doubleGarrisonNumStates);
+            this.af.initializeFactory();
+            assignAim();
+            fixDestroyAims();
         }
-        instance.assignAimFactory();
-        return instance;
-    }
 
-    private void assignAimFactory() {
-        if (this.instance.af == null) {
-            this.instance.af = new AimFactoryImpl(this.instance.definedAvailableRegion,
-                    this.instance.undefinedAvailableRegion, this.instance.defaultNumStates,
-                    this.instance.doubleGarrisonNumStates);
-        }
     }
 
     /**
@@ -82,10 +82,33 @@ public final class AimManager {
      * This method assigns a random drawn aim to each player.
      *
      */
-    public void assignAim() {
-        for (Player p : this.players) {
+    private void assignAim() {
+        for (final Player p : this.players) {
             p.setAim(this.af.assignAim(p));
         }
+    }
+
+    /**
+     * 
+     * This method assigns switches the aim to those player who were assigned a
+     *      "DestroyAim" but should defeat an army which hasn't been assigned to
+     *          anybody .
+     *
+     */
+    private void fixDestroyAims() {
+        if (this.players.size() != MAX_NUM_PLAYER) {
+            final Set<Color> assigned = new HashSet<>();
+            for (final Player p : this.players) {
+                assigned.add(p.getColor());
+            }
+            for (final Player p : this.players) {
+                if (p.getAim() instanceof DestroyAim
+                        && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
+                    ((DestroyAim) p.getAim()).switchAim();
+                }
+            }
+        }
+
     }
 
     /**
@@ -98,8 +121,11 @@ public final class AimManager {
      *
      */
     public boolean checkWin() {
-        if (this.players.get(0).getAim().getType() == AimLabel.DGA) {
-            return this.players.get(0).getAim().aimAchieved() ? true : false;
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
+        if (this.players.getHead().getAim().getType() == AimLabel.DGA) {
+            return this.players.getHead().getAim().aimAchieved() ? true : false;
         }
         return false;
     }
@@ -117,23 +143,25 @@ public final class AimManager {
      *
      */
     public boolean checkWin(final Player p) {
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
         if (p.getStates().size() == 0) {
-            if (this.players.get(0).getAim() instanceof DestroyAim) {
-                ((DestroyAim) this.players.get(0).getAim()).setLastDefeated(p);
-                if (this.players.get(0).getAim().aimAchieved()) {
+            if (this.players.getHead().getAim() instanceof DestroyAim) {
+                ((DestroyAim) this.players.getHead().getAim()).setLastDefeated(p);
+                if (this.players.getHead().getAim().aimAchieved()) {
                     return true;
                 }
             }
-            for (Player other : this.players) {
-                if (other.getAim() instanceof DestroyAim) {
-                    if (((DestroyAim) other.getAim()).getEnemy() == p.getColor()) {
-                        ((DestroyAim) other.getAim()).switchAim();
-                    }
+            for (final Player other : this.players) {
+                if (other.getAim() instanceof DestroyAim 
+                        && ((DestroyAim) other.getAim()).getEnemy() == p.getColor()) {
+                    ((DestroyAim) other.getAim()).switchAim();
                 }
             }
         }
 
-        return this.players.get(0).getAim().aimAchieved() ? true : false;
+        return this.players.getHead().getAim().aimAchieved() ? true : false;
     }
 
 }

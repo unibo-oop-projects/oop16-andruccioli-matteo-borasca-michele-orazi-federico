@@ -1,0 +1,99 @@
+package tests.utils;
+
+import java.util.List;
+import java.util.Set;
+
+import org.junit.Test;
+
+import javafx.util.Pair;
+import model.player.PlayerInfo;
+import model.state.StateInfo;
+import utils.Log;
+import view.View;
+
+/**
+ * Test of {@link Log}. 
+ */
+public class TestLog {
+
+    private static final int MODIFIED_A = 5;
+    private static final int MODIFIED_B = 6;
+
+    /**
+     * Tests the general working.
+     */
+    @Test
+    public void test1() {
+        Model m = new Model(2, 3);
+        try {
+            m.modify(MODIFIED_A, MODIFIED_B);
+        } catch (IllegalStateException e) {
+            System.out.println("Exception launched: " + e.getMessage());
+        }
+        Log.getLog().registerView(view);
+        m.modify(MODIFIED_A, MODIFIED_B);
+    }
+
+    private static class Model {
+
+        private int a;
+        private int b;
+
+        Model(final int a, final int b) {
+            this.a = a;
+            this.b = b;
+        }
+
+        public void modify(final int a, final int b) {
+            Log.getLog().send("Modifies: a: " + this.a + " -> " + a + " | b: " + this.b + " -> " + b);
+            this.a = a;
+            this.b = b;
+        }
+
+    }
+
+    private static View view = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() { }
+
+        @Override
+        public void updateStates(final List<Pair<StateInfo, Integer>> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) { }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+    };
+}

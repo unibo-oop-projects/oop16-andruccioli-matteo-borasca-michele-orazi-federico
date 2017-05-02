@@ -1,6 +1,9 @@
 package model;
 
 import java.util.Set;
+
+import model.player.PlayerInfo;
+import model.region.Region;
 /**
  * 
  *This Class models the concept of a DefinedConquerAim. 
@@ -8,6 +11,9 @@ import java.util.Set;
  *
  */
 public class DefinedConquerAim extends AbstractRegionAim {
+
+    private static final long serialVersionUID = -8401677739426115333L;
+
     /**
      * @param regions
      *          regions the player must own to win the game.

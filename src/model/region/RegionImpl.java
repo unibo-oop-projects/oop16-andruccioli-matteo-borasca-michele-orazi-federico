@@ -1,7 +1,11 @@
-package model;
+package model.region;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import model.player.PlayerInfo;
+import model.state.State;
+import model.state.StateInfo;
 
 /**
  * 
@@ -10,6 +14,7 @@ import java.util.Set;
  */
 public class RegionImpl implements Region {
 
+    private static final long serialVersionUID = -7637202951707060092L;
     private final String name;
     private final int bonus;
     private final Set<StateInfo> associatedStates;
