@@ -118,6 +118,18 @@ public class ColorPicker extends HBox {
         setColor(Optional.empty());
     }
 
+    /**
+     * 
+     * When a player is removed it re-enables ColorBtn button of the specified color.
+     * 
+     * @param color
+     *              Color of the button to be re-enabled.
+     * 
+     */
+    public void refreshButtonList(final Color color) {
+        BUTTON_LIST.stream().filter(p -> p.getValue().equals(color)).findFirst().ifPresent(o ->o.setDisable(false));
+    }
+
     private void setColor(final Optional<Paint> color) {
         ColorPicker.color = color;
         this.colorViewer.setFill(color.isPresent() ? color.get() : javafx.scene.paint.Color.TRANSPARENT);
