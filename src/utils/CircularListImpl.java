@@ -5,90 +5,70 @@ import java.util.List;
 
 /**
  * 
- * Implementation of the circular list.
+ * Implementation of the interface CircularList<E>.
  *
- * @param <X>
+ * @param <E>
+ *            The type of the elements contained in the list.
  */
-public class CircularListImpl<X> implements CircularList<X> {
+public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E> {
 
-    private List<X> list;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -3108274240646179285L;
+
     private int head;
 
     /**
-     * 
-     * Constructor for the CircularListImpl.
+     * The constructor of the circular list.
      * 
      * @param list
-     *            list of elements to transform in CircularList.
+     *          The list to convert to circular list.
      */
-    public CircularListImpl(final List<X> list) {
-        this.list = new ArrayList<X>(list);
+    public CircularListImpl(final List<E> list) {
+        super(list);
         this.head = 0;
-    }
-
-    /**
-     * 
-     * Empty constructor.
-     * 
-     */
-    public CircularListImpl() {
-        this.list = new ArrayList<>();
-        this.head = 0;
-    }
-
-    @Override
-    public int size() {
-        return this.list.size();
-    }
-
-    @Override
-    public boolean contains(final X x) {
-        return this.list.contains(x);
     }
 
     @Override
     public void shift() {
-        if (this.head >= this.list.size() - 1) {
+        if (this.head == super.size() - 1) {
             this.head = 0;
-        } else {
-            this.head++;
         }
+        this.head++;
     }
 
     @Override
-    public void remove(final X x) {
-        list.remove(this.list.indexOf(x));
+    public E getNext() {
+        if (this.head >= (super.size() - 1)) {
+            return super.get(0);
+        }
+        return super.get(head + 1);
     }
 
     @Override
-    public X getHead() {
-        return this.list.get(this.head);
+    public E getHead() {
+        return super.get(head);
+    }
+
+    @Override
+    public int size() {
+        return super.size();
     }
 
     @Override
     public boolean isEmpty() {
-        return this.list.isEmpty();
+        return super.isEmpty();
     }
 
     @Override
-    public X getNext() {
-        if (this.head >= this.list.size() - 1) {
-            return this.list.get(0);
-        }
-        return this.list.get(this.head + 1);
+    public boolean contains(final Object elem) {
+        return super.contains(elem);
     }
 
     @Override
-    public String toString() {
-        String temp = "[";
-        for (int i = this.head; i < this.list.size(); i++) {
-            temp += this.list.get(i).toString() + ", ";
-        }
-        for (int i = 0; i < this.head; i++) {
-            temp += this.list.get(i).toString() + ", ";
-        }
-        temp += "]";
-        return temp;
+    public boolean remove(final Object elem) {
+        return super.remove(elem);
     }
 
 }

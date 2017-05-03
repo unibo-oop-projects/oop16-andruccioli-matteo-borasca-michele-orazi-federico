@@ -1,0 +1,6 @@
+Asia:7
+North America:5
+Europe:5
+Africa:3
+South America:2
+Oceania:2

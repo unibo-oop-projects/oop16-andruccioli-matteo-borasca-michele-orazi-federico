@@ -28,7 +28,7 @@ public class Initializer extends Thread {
      *         the reference to the View.
      * @param playersInfo
      *         the references to the informations of players used to create 
-     *         a list of {@link model.Player}.
+     *         a list of {@link model.player.Player}.
      */
     public Initializer(final Model m, final View v, final List<Triple<String, Color, ControlType>> playersInfo) {
         this.model = m;

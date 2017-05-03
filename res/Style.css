@@ -142,3 +142,17 @@
 	-fx-text-fill: WHITE;
 	-fx-font-size: 15px;	
 }
+
+/**--  GameScreen  --**/
+.state-svg {
+	-fx-stroke: black;
+}
+
+.state-svg:hover {
+	fx-effect: innershadow(gaussian, lightgrey, 2, 0, 0, 0);
+}
+
+.state-svg#selected {
+	-fx-stroke: black;
+	-fx-fill:#9dff78;
+}

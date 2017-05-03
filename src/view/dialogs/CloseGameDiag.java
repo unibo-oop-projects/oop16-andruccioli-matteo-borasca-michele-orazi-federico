@@ -1,4 +1,4 @@
-package view.mainmenu.dialogs;
+package view.dialogs;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDialog;

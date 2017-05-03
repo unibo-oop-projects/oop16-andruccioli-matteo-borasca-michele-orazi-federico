@@ -11,6 +11,7 @@ import com.jfoenix.controls.JFXTreeTableView;
 import com.jfoenix.validation.RequiredFieldValidator;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
@@ -175,7 +176,13 @@ public class PlayerSetup extends Application {
                 final JFXSnackbar sb = new JFXSnackbar(mainPane);
                 sb.show("Please insert one player!", 1000);
             } else {
-                ViewImpl.getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
+                /*ViewImpl.getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));*/
+                Platform.runLater(new Runnable() {
+                    public void run() {
+                        new view.gamescreen.GameScreen().start(new Stage());
+                    }
+                });
+                ((Stage) btn.getScene().getWindow()).close();
             }
         });
     }

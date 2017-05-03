@@ -1,8 +1,8 @@
 package controller;
 
 import model.Model;
-import model.StateInfo;
 import model.exceptions.GameOverException;
+import model.state.StateInfo;
 import utils.enumerations.Status;
 import view.View;
 
