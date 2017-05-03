@@ -3,12 +3,18 @@ package view.playersetup;
 import com.jfoenix.controls.JFXTreeTableView;
 import com.jfoenix.controls.JFXTreeTableColumn;
 
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
+import javafx.scene.control.TreeTableRow;
+import javafx.scene.control.TreeTableView;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
+import javafx.util.Callback;
 
 /**
  * 
@@ -24,6 +30,7 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
     private final ImageView aIIcon = new ImageView(getClass().getResource("/images/AI.png").toExternalForm());
     private final ImageView humanIcon = new ImageView(getClass().getResource("/images/human.png").toExternalForm());
 
+
     /**
      * 
      * Class constructor.
@@ -34,6 +41,28 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
      */
     public PlayersTable(final TreeItem<TempPlayer> root) {
         this.setRoot(root);
+
+        /* Remove Player Context Menu */
+        this.setRowFactory(new Callback<TreeTableView<TempPlayer>, TreeTableRow<TempPlayer>>() { 
+            @Override
+            public TreeTableRow<TempPlayer> call(final TreeTableView<TempPlayer> tableView) {
+                final TreeTableRow<TempPlayer> row = new TreeTableRow<>(); 
+                final ContextMenu contextMenu = new ContextMenu();
+                final MenuItem remove = new MenuItem("Remove");
+                remove.setOnAction(e -> {
+                    getRoot().getChildren().remove(getRoot().getChildren().stream().filter(tp -> tp.getValue().equals(row.getItem())).findFirst().get());
+                    refresh();
+                });
+                contextMenu.getItems().add(remove);
+               // Set context menu on row, but use a binding to make it only show for non-empty rows:
+                row.contextMenuProperty().bind(
+                        Bindings.when(row.emptyProperty())
+                        .then((ContextMenu) null)
+                        .otherwise(contextMenu)
+                );
+                return row;
+            }
+        });
 
         aIIcon.setFitHeight(32);
         aIIcon.setFitWidth(32);
