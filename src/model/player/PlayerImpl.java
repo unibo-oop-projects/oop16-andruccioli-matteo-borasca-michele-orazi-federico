@@ -32,7 +32,7 @@ public class PlayerImpl implements Player {
     private final Set<Region> regionsConquered;
     private int totalTanksToDeploy;
     private int tanksToDeploy;
-    private final Map<Bonus, List<BonusCard>> bonusCards;
+    private Map<Bonus, List<BonusCard>> bonusCards;
     private Aim aim;
 
     /**
@@ -188,6 +188,14 @@ public class PlayerImpl implements Player {
     public void addTanksToDeploy(final int tanksToDeploy) {
         this.tanksToDeploy += tanksToDeploy;
 
+    }
+
+    @Override
+    public void removeAllBonusCard() {
+        if (!this.statesConquered.isEmpty()) {
+            throw new IllegalStateException("player must have been defeated");
+        }
+        this.bonusCards = null;
     }
 
 }

@@ -115,4 +115,11 @@ public interface Player extends PlayerInfo {
      */
     void removeCombo(List<BonusCard> combo);
 
+    /**
+     * this method removes all the BonusCard from the map of BonusCards owned by
+     * the player. this method can be called only if the player lost.
+     * 
+     */
+    void removeAllBonusCard();
+
 }
