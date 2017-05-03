@@ -10,6 +10,7 @@ import model.Model;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
 import utils.enumerations.Status;
 import view.View;
 
@@ -62,8 +63,8 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void initialization(final List<Triple<String, Color, ControlType>> playersInfo) {
-        new Initializer(this.model, this.view, playersInfo).start();
+    public void initialization(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
+        new Initializer(this.model, this.view, playersInfo, mapType).start();
     }
 
     @Override
