@@ -161,9 +161,9 @@ public final class BonusCardManager {
     /**
      * 
      * This method calculates the number of tanks related to the combo traded,
-     *      add this number of tanks to the amount of tank available to the player,
-     *          removes those cards of which the combo is made up from the player's
-     *              BonusCard list, add those card to the bonusCardDeck.
+     * add this number of tanks to the amount of tank available to the player,
+     * removes those cards of which the combo is made up from the player's
+     * BonusCard list, add those card to the bonusCardDeck.
      * 
      * @param player
      *            player who required the trade;
@@ -361,7 +361,7 @@ public final class BonusCardManager {
         fillEqualEntries(player, tmp, Bonus.INFANTRY);
         fillEqualEntries(player, tmp, Bonus.ARTILLERY);
 
-        for (List<Bonus> ck : tmp.keySet()) {
+        for (final List<Bonus> ck : tmp.keySet()) {
             if (tmp.get(ck).getKey() > bestComboTank) {
                 bestComboTank = tmp.get(ck).getKey();
                 bestComboKey = ck;
@@ -370,5 +370,26 @@ public final class BonusCardManager {
 
         return tmp.get(bestComboKey).getValue();
 
+    }
+
+    /**
+     * 
+     * This method assigns to the Player (conqueror) who defeated another player
+     * (defeated) the deck of BonusCard owned by the last one.
+     * 
+     * @param conqueror
+     *            player who defeated the other player;
+     * 
+     * @param defeated
+     *            player defeated.
+     * 
+     */
+    public void acquireBonusCard(final Player conqueror, final Player defeated) {
+        if (!defeated.getBonusCards().isEmpty()) {
+            for (final BonusCard bc : defeated.getBonusCardsList()) {
+                conqueror.addBonusCard(bc);
+            }
+            defeated.removeAllBonusCard();
+        }
     }
 }
