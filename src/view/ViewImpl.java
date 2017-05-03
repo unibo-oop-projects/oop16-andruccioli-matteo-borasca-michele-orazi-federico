@@ -23,7 +23,7 @@ import view.mainmenu.MainMenu;
  */
 public final class ViewImpl implements View {
 
-    private static SurrogateController controller;
+    private SurrogateController controller;
     private List<PlayerInfo> playerList;
     private Set<StateInfo> stateList;
 
@@ -158,7 +158,7 @@ public final class ViewImpl implements View {
      * 
      */
     private void setController(final SurrogateController c) {
-        ViewImpl.controller = c;
+        this.controller = c;
     }
 
     /**
@@ -168,8 +168,8 @@ public final class ViewImpl implements View {
      * @return
      *          Return the controller of the game.
      */
-    public static SurrogateController getController() {
-        return ViewImpl.controller;
+    public SurrogateController getController() {
+        return this.controller;
     }
 
     /**
