@@ -11,11 +11,12 @@ import utils.CircularList;
 
 /**
  * 
- * Class that manages the attack between two States.
+ * Class that manages the attack between two States. It's a thread-safe Singleton class.
  *
  */
 public final class AttackManager {
 
+    private static final String NOT_INITIALIZED_ERROR_MESSAGE = "AttackManager not initialized.";
     private static final int DEFAULT_DEFENDING_TANKS = 3;
     private static final int MAX_NUMBER_OF_ROLLS = 3;
     private static final int DICE_FACES = 6;
@@ -25,35 +26,37 @@ public final class AttackManager {
     private int attackerTanks;
     private int defenderTanks;
     private boolean conquered;
-    private boolean initialized = false;
+    private boolean initialized;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
-    private static AttackManager instance = null;
+
+    private static class AttackManagerHolder {
+        private static final AttackManager SINGLETON = new AttackManager();
+    }
 
     private AttackManager() {
         this.lastDiceRoll = new ArrayList<>();
         this.conquered = false;
+        this.initialized = false;
     }
 
     /**
      * 
-     * @return The instance of the AttackManager.
+     * @return 
+     *          The instance of the AttackManager.
      * 
      */
     public static AttackManager getInstance() {
-        if (instance == null) {
-            instance = new AttackManager();
-        }
-        return instance;
+        return AttackManagerHolder.SINGLETON;
     }
 
     /**
-     * Method to set the players.
+     * Method to initialize the AttackManager, must be called before using other methods.
      * 
      * @param players
      *          The list of the players.
      */
-    public void setPlayers(final CircularList<Player> players) {
+    public void init(final CircularList<Player> players) {
         if (!this.initialized) {
             this.players = players;
             this.initialized = true;
@@ -82,6 +85,9 @@ public final class AttackManager {
      */
     public void attackStateCheck(final State attacker, final State defender, final int nTanks)
             throws IllegalArgumentException {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
         if (!attacker.getPlayer().equals(getCurrentPlayer()) 
             || !attacker.getNeighbouringStates().contains(defender)
             || defender.getPlayer().equals(getCurrentPlayer())
@@ -111,6 +117,9 @@ public final class AttackManager {
      */
 
     public void moveTanks(final int nTanks) throws IllegalArgumentException {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
         if (nTanks >= attacker.getTanks()) {
             throw new IllegalArgumentException("Not enough tanks.");
         } else {
@@ -124,6 +133,9 @@ public final class AttackManager {
      * @return The last attack dice rolled.
      */
     public List<Pair<Integer, Integer>> getDice() {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
         return this.lastDiceRoll;
     }
 
@@ -133,6 +145,9 @@ public final class AttackManager {
      *          true if in the last attack there was a conquer.
      */
     public boolean hasConquered() {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
         return this.conquered;
     }
 
@@ -153,6 +168,9 @@ public final class AttackManager {
      *          if the player has won the game.
      */
     public void evaluateResults() throws GameOverException {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
         final List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
             if (i < attackerTanks) {

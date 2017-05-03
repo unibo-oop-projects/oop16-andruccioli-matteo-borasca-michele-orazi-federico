@@ -11,6 +11,7 @@ import model.state.StateInfo;
  */
 public class DoubleGarrisonAim extends AbstractStateAim {
 
+    private static final long serialVersionUID = 3577342721370780279L;
     private static final int TANKS_ON_EACH_STATE = 2;
 
     /**

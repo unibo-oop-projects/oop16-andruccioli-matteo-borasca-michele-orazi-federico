@@ -13,6 +13,7 @@ import model.region.Region;
  */
 public abstract class AbstractRegionAim implements Aim {
 
+    private static final long serialVersionUID = 8281632899492361468L;
     private final Set<Region> regions;
     private final PlayerInfo player;
     private final AimLabel type;

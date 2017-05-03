@@ -1,11 +1,13 @@
 package model;
 
+import java.io.Serializable;
+
 /**
  * 
  * The interface models the concept of a card bonus.
  *
  */
-public interface BonusCard {
+public interface BonusCard extends Serializable {
 
     /**
      * 

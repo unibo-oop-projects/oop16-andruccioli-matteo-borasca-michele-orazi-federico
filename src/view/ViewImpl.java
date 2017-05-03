@@ -1,13 +1,18 @@
 package view;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import controller.SurrogateController;
 import javafx.application.Application;
+import javafx.event.Event;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
+import view.gamescreen.FooterInfoBox;
+import view.gamescreen.events.InfoPlayerEvent;
+import view.gamescreen.events.StateUpdatedEvent;
 import view.mainmenu.MainMenu;
 
 /**
@@ -16,11 +21,42 @@ import view.mainmenu.MainMenu;
  * Main class of program's view. It implements methods written into View interface.
  *
  */
-public class ViewImpl implements View {
+public final class ViewImpl implements View {
 
-    private static SurrogateController controller;
+    private SurrogateController controller;
     private List<PlayerInfo> playerList;
     private Set<StateInfo> stateList;
+
+    private static ViewImpl istance;
+
+    /**
+     * Singleton creator.
+     * 
+     * @param c
+     *          Controller to be set.
+     * 
+     * @return
+     *          Actual ViewImpl object.
+     */
+    public static ViewImpl create(final SurrogateController c) {
+        synchronized (ViewImpl.class) {
+            if (istance == null) {
+                istance = new ViewImpl(c);
+            }
+        }
+        return istance;
+    }
+
+    /**
+     * 
+     * Singleton getter.
+     * 
+     * @return
+     *          Actual ViewImpl object.
+     */
+    public static ViewImpl getIstance() {
+        return istance;
+    }
 
     /**
      * 
@@ -30,7 +66,7 @@ public class ViewImpl implements View {
      *          Reference to Controller interface.
      * 
      */
-    public ViewImpl(final SurrogateController c) {
+    private ViewImpl(final SurrogateController c) {
         setController(c);
     }
 
@@ -47,13 +83,14 @@ public class ViewImpl implements View {
 
     @Override
     public void updateStates() {
-        // TODO Auto-generated method stub
-
+        final Event updateStateEvt = new StateUpdatedEvent();
+        Event.fireEvent(Event.NULL_SOURCE_TARGET, updateStateEvt);
     }
 
     @Override
     public void updateInfoPlayer() {
-        // TODO Auto-generated method stub
+        final Event updatePlayerInfoEvt = new InfoPlayerEvent();
+        Event.fireEvent(Event.NULL_SOURCE_TARGET, updatePlayerInfoEvt);
 
     }
 
@@ -77,12 +114,20 @@ public class ViewImpl implements View {
 
     @Override
     public void updateDice(final List<Pair<Integer, Integer>> diceValue) {
-        // TODO Auto-generated method stub
+        final List<Integer> atkDice = new ArrayList<>();
+        final List<Integer> defDice = new ArrayList<>();
 
+        diceValue.iterator().forEachRemaining(d -> {
+            atkDice.add(d.getKey());
+            defDice.add(d.getValue());
+        });
+
+        FooterInfoBox.updateAtkDice(atkDice);
+        FooterInfoBox.updateDefDice(defDice);
     }
 
     @Override
-    public void printError(String error) {
+    public void printError(final String error) {
         // TODO Auto-generated method stub
 
     }
@@ -113,7 +158,7 @@ public class ViewImpl implements View {
      * 
      */
     private void setController(final SurrogateController c) {
-        ViewImpl.controller = c;
+        this.controller = c;
     }
 
     /**
@@ -123,8 +168,8 @@ public class ViewImpl implements View {
      * @return
      *          Return the controller of the game.
      */
-    public static SurrogateController getController() {
-        return ViewImpl.controller;
+    public SurrogateController getController() {
+        return this.controller;
     }
 
     /**
@@ -135,7 +180,7 @@ public class ViewImpl implements View {
      *          Return the player list of the game.
      * 
      */
-    protected List<PlayerInfo> getPlayerList() {
+    public List<PlayerInfo> getPlayerList() {
         return this.playerList;
     }
 
@@ -147,14 +192,13 @@ public class ViewImpl implements View {
      *          Return the state list of the game.
      * 
      */
-    protected Set<StateInfo> getStateList() {
+    public Set<StateInfo> getStateList() {
         return this.stateList;
     }
 
     @Override
-    public void updateLog(String msg) {
+    public void updateLog(final String msg) {
         // TODO Auto-generated method stub
-        
     }
 
 }

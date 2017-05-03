@@ -18,9 +18,12 @@ public final class AimManager {
 
     private static final int MAX_NUM_PLAYER = 6;
     private CircularList<Player> players;
-    private static AimManager instance;
     private boolean initCalled;
     private AimFactory af;
+
+    private static class AimManagerHolder {
+        private static final AimManager SINGLETON = new AimManager();
+    }
 
     private AimManager() {
         this.initCalled = false;
@@ -32,10 +35,7 @@ public final class AimManager {
      * 
      */
     public static AimManager getInstance() {
-        if (instance == null) {
-            instance = new AimManager();
-        }
-        return instance;
+        return AimManagerHolder.SINGLETON;
     }
 
     /**
@@ -68,7 +68,7 @@ public final class AimManager {
         if (!this.initCalled) {
             this.initCalled = true;
             this.players = players;
-            instance.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
+            this.af = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, defaultNumStates,
                     doubleGarrisonNumStates);
             this.af.initializeFactory();
             assignAim();

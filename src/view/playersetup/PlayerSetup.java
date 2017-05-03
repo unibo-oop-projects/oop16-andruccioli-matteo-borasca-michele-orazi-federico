@@ -11,6 +11,7 @@ import com.jfoenix.controls.JFXTreeTableView;
 import com.jfoenix.validation.RequiredFieldValidator;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
@@ -18,6 +19,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TreeItem;
 import javafx.scene.control.TreeTableColumn;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -130,10 +132,10 @@ public class PlayerSetup extends Application {
                 TreeTableColumn.CellDataFeatures<TempPlayer, Circle> param) -> new ReadOnlyObjectWrapper<Circle>(
                         new Circle(4, param.getValue().getValue().getColor())));
 
-        final JFXTreeTableColumn<TempPlayer, String> playerTypeCol = new JFXTreeTableColumn<>("Type");
+        final JFXTreeTableColumn<TempPlayer, ImageView> playerTypeCol = new JFXTreeTableColumn<>("Type");
         playerTypeCol.setCellValueFactory((
-                TreeTableColumn.CellDataFeatures<TempPlayer, String> param) -> new ReadOnlyStringWrapper(
-                param.getValue().getValue().getIsAI().toString()));
+                TreeTableColumn.CellDataFeatures<TempPlayer, ImageView> param) -> new ReadOnlyObjectWrapper<ImageView>(
+                      new ImageView(getClass().getResource(param.getValue().getValue().getIsAI() ? "/images/AI.png" : "/images/Human.png").toExternalForm())));
 
         /* Styling columns */
         playerColorCol.setPrefWidth(COLOR_COLUMN_WIDTH);
@@ -147,7 +149,9 @@ public class PlayerSetup extends Application {
 
         playerView.getStyleClass().add("tree-table-view");
         playerView.setShowRoot(false);
-        playerView.getColumns().addAll(playerNameCol, playerColorCol, playerTypeCol);
+        playerView.getColumns().add(playerNameCol);
+        playerView.getColumns().add(playerColorCol);
+        playerView.getColumns().add(playerTypeCol);
         playerView.setEditable(true);
 
 /* Start Button Row */
@@ -173,7 +177,13 @@ public class PlayerSetup extends Application {
                 final JFXSnackbar sb = new JFXSnackbar(mainPane);
                 sb.show("Please insert one player!", 1000);
             } else {
-                ViewImpl.getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
+                ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
+                Platform.runLater(new Runnable() {
+                    public void run() {
+                        new view.gamescreen.GameScreen().start(new Stage());
+                    }
+                });
+                ((Stage) btn.getScene().getWindow()).close();
             }
         });
     }
