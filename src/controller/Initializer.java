@@ -1,9 +1,11 @@
 package controller;
 
+import java.io.IOException;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Triple;
 
+import model.GameLoader;
 import model.Model;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -43,7 +45,11 @@ public class Initializer extends Thread {
 
     @Override
     public void run() {
-        this.model.initGame(this.playersInfo);
+        try {
+            ControllerFactory.getController().registerModel(GameLoader.getGameLoader().initGame(this.playersInfo, this.mapType));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         this.view.setGameList(this.model.getPlayers(), this.model.getStates());
         this.view.updateStates();
         this.view.updateInfoPlayer();
