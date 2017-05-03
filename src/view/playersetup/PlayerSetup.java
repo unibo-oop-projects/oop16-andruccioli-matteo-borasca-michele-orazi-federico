@@ -3,29 +3,17 @@ package view.playersetup;
 import java.util.stream.Collectors;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXSnackbar;
-import com.jfoenix.controls.JFXTextField;
-import com.jfoenix.controls.JFXTreeTableColumn;
-import com.jfoenix.controls.JFXTreeTableView;
-import com.jfoenix.validation.RequiredFieldValidator;
 
 import javafx.application.Application;
 import javafx.application.Platform;
-import javafx.beans.property.ReadOnlyObjectWrapper;
-import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TreeItem;
-import javafx.scene.control.TreeTableColumn;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Paint;
-import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import utils.enumerations.Color;
 import view.ViewImpl;
@@ -39,131 +27,39 @@ public class PlayerSetup extends Application {
 
     private static final double WIDTH = 900;
     private static final double HEIGHT = 600;
-    private static final double SPACING = 23.0;
-    private static final double PADDING = 25.0;
     private static final double INSETS = 25.0;
-    private static final double COLOR_COLUMN_WIDTH = 100;
-    private static final double TYPE_COLUMN_WIDTH = 110;
+    private static final long SNACKBAR_TIMEOUT = 1000;
 
-    private static final int N_PLAYERS = 6;
+    private static final int MAX_N_PLAYERS = 6;
 
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
-    private final JFXTreeTableView<TempPlayer> playerView = new JFXTreeTableView<>(root); 
+    private final PlayersTable playerView = new PlayersTable(root); 
     private final BorderPane mainPane = new BorderPane();
+
+    private final AddDataPanel addDataPane = new AddDataPanel(mainPane);
+    private final JFXSnackbar snackBar = new JFXSnackbar(mainPane);
+    private final JFXButton startGame = new JFXButton("Start!");
 
     @Override
     public void start(final Stage stage) {
-        final JFXSnackbar snackbar = new JFXSnackbar(mainPane);
         final Scene scene = new Scene(mainPane, PlayerSetup.WIDTH, PlayerSetup.HEIGHT);
         stage.setScene(scene);
         stage.setTitle("Risiko!!");
         scene.getStylesheets().add("/Style.css");
 
-/* First Row */
-        final HBox dataContainer = new HBox(PlayerSetup.SPACING);
-        dataContainer.setPadding(new Insets(PlayerSetup.PADDING));
-        dataContainer.setAlignment(Pos.CENTER_LEFT);
+        /* Add 'addBtn' Button Listener */
+        registerAddBtnListener();
 
-        /* Text Field */
-        final JFXTextField nameField = new JFXTextField("Insert player name");
-        final RequiredFieldValidator validator = new RequiredFieldValidator();
-        validator.setMessage("Name can't be a blank space!");
-        nameField.getValidators().add(validator);
-        nameField.focusedProperty().addListener((o, oldVal, newVal)-> {
-            if (!newVal) {
-                nameField.validate();
-            }
-        });
-
-        /* Color Picker */
-        final ColorPicker colorPicker = new ColorPicker();
-        colorPicker.getStyleClass().add("color-picker");
-
-        /* Player Type Chooser */
-        final JFXCheckBox isAICheckBox = new JFXCheckBox("CPU Controlled");
-
-
-        /* Add Button */
-        final StackPane addBtnContainer = new StackPane();
-        final JFXButton addBtn = new JFXButton("Add");
-        addBtnContainer.getChildren().add(addBtn);
-        addBtnContainer.setAlignment(Pos.CENTER_RIGHT);
-        addBtn.getStyleClass().add("add-button");
-
-        /* Adding add btn listener */
-        addBtn.setOnMouseClicked(e -> {
-            if (!(nameField.getText().isEmpty()) && colorPicker.getColor().isPresent()) {
-                addTempPlayer(nameField.getText(), colorPicker.getColor().get(), isAICheckBox.isSelected(), colorPicker.getValue().get());
-                ColorPicker.getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(colorPicker.getColor().get())).findAny().ifPresent(c -> {
-                    c.setDisable(true);
-                    nameField.setText("");
-                    colorPicker.reset();
-                    isAICheckBox.setSelected(false);
-                    });
-                } else {
-                    if (nameField.getText().isEmpty()) {
-                        snackbar.show("Please insert a valid name!", 1000);
-                    } else 
-                    if (!colorPicker.getColor().isPresent()) {
-                        snackbar.show("Please select a valid color!", 1000);
-                    }
-                }
-            if (this.root.getChildren().size() == (N_PLAYERS)) {
-                addBtn.setDisable(true);
-            }
-        });
-
-        /* Setting up nodes container */
-        dataContainer.getChildren().addAll(nameField, colorPicker, isAICheckBox, addBtnContainer);
-        dataContainer.setAlignment(Pos.CENTER_LEFT);
-        HBox.setHgrow(nameField, Priority.ALWAYS);
-        HBox.setHgrow(colorPicker, Priority.ALWAYS);
-        HBox.setHgrow(isAICheckBox, Priority.ALWAYS);
-        HBox.setHgrow(addBtnContainer, Priority.ALWAYS);
-
-/* Table */
-        final JFXTreeTableColumn<TempPlayer, String> playerNameCol = new JFXTreeTableColumn<>("Name");
-        playerNameCol.setCellValueFactory((
-                TreeTableColumn.CellDataFeatures<TempPlayer, String> param) -> new ReadOnlyStringWrapper(
-                param.getValue().getValue().getName()));
-
-        final JFXTreeTableColumn<TempPlayer, Circle> playerColorCol = new JFXTreeTableColumn<>("Color");
-        playerColorCol.setCellValueFactory((
-                TreeTableColumn.CellDataFeatures<TempPlayer, Circle> param) -> new ReadOnlyObjectWrapper<Circle>(
-                        new Circle(4, param.getValue().getValue().getColor())));
-
-        final JFXTreeTableColumn<TempPlayer, ImageView> playerTypeCol = new JFXTreeTableColumn<>("Type");
-        playerTypeCol.setCellValueFactory((
-                TreeTableColumn.CellDataFeatures<TempPlayer, ImageView> param) -> new ReadOnlyObjectWrapper<ImageView>(
-                      new ImageView(getClass().getResource(param.getValue().getValue().getIsAI() ? "/images/AI.png" : "/images/Human.png").toExternalForm())));
-
-        /* Styling columns */
-        playerColorCol.setPrefWidth(COLOR_COLUMN_WIDTH);
-        playerColorCol.setResizable(false);
-
-        playerTypeCol.setPrefWidth(TYPE_COLUMN_WIDTH);
-        playerTypeCol.setResizable(false);
-
-        playerNameCol.setPrefWidth(WIDTH - (COLOR_COLUMN_WIDTH + TYPE_COLUMN_WIDTH));
-        playerNameCol.setResizable(false);
-
-        playerView.getStyleClass().add("tree-table-view");
-        playerView.setShowRoot(false);
-        playerView.getColumns().add(playerNameCol);
-        playerView.getColumns().add(playerColorCol);
-        playerView.getColumns().add(playerTypeCol);
-        playerView.setEditable(true);
-
-/* Start Button Row */
+        /* Start Button Panel */
         final StackPane startBtnContainer = new StackPane();
-        final JFXButton startGame = new JFXButton("Start!");
         startBtnContainer.setAlignment(Pos.CENTER);
         StackPane.setMargin(startGame, new Insets(INSETS));
         startBtnContainer.getChildren().add(startGame);
-        registerListener(startGame);
+        registerStartBtnListener();
         startGame.getStyleClass().add("startgame-button");
 
-        mainPane.setTop(dataContainer);
+        /* Add nodes to main panel */
+        mainPane.setTop(addDataPane);
         mainPane.setCenter(playerView);
         mainPane.setBottom(startBtnContainer);
 
@@ -171,11 +67,38 @@ public class PlayerSetup extends Application {
         stage.show();
     }
 
-    private void registerListener(final JFXButton btn) {
-        btn.setOnMouseClicked(e -> {
+    private void registerAddBtnListener() {
+        addDataPane.getAddBtn().setOnMouseClicked(e -> {
+            if (!(addDataPane.getTextField().getText().isEmpty()) && addDataPane.getColorPicker().getColor().isPresent()) {
+                if (root.getChildren().stream().anyMatch(p -> p.getValue().getName().equals(addDataPane.getTextField().getText()))) {
+                    snackBar.show("Name already exixsting!", 1000);
+                } else {
+                    addTempPlayer(addDataPane.getTextField().getText(), addDataPane.getColorPicker().getColor().get(), addDataPane.getCheckBox().isSelected(), addDataPane.getColorPicker().getValue().get());
+                    ColorPicker.getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(addDataPane.getColorPicker().getColor().get())).findAny().ifPresent(c -> {
+                        c.setDisable(true);
+                        addDataPane.getTextField().setText("");
+                        addDataPane.getColorPicker().reset();
+                        addDataPane.getCheckBox().setSelected(false);
+                        });
+                }
+            } else {
+                if (addDataPane.getTextField().getText().isEmpty()) {
+                    snackBar.show("Please insert a valid name!", 1000);
+                } else 
+                if (!addDataPane.getColorPicker().getColor().isPresent()) {
+                    snackBar.show("Please select a valid color!", 1000);
+                }
+            }
+        if (root.getChildren().size() == (MAX_N_PLAYERS)) {
+            addDataPane.getAddBtn().setDisable(true);
+        }
+    });
+ }
+
+    private void registerStartBtnListener() {
+        startGame.setOnMouseClicked(e -> {
             if (root.getChildren().isEmpty()) {
-                final JFXSnackbar sb = new JFXSnackbar(mainPane);
-                sb.show("Please insert one player!", 1000);
+                snackBar.show("Please insert one player!", SNACKBAR_TIMEOUT);
             } else {
                 ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
                 Platform.runLater(new Runnable() {
@@ -183,7 +106,7 @@ public class PlayerSetup extends Application {
                         new view.gamescreen.GameScreen().start(new Stage());
                     }
                 });
-                ((Stage) btn.getScene().getWindow()).close();
+                ((Stage) startGame.getScene().getWindow()).close();
             }
         });
     }

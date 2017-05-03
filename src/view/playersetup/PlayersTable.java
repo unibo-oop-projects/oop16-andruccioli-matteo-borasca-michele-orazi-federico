@@ -1,0 +1,78 @@
+package view.playersetup;
+
+import com.jfoenix.controls.JFXTreeTableView;
+import com.jfoenix.controls.JFXTreeTableColumn;
+
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.scene.control.TreeItem;
+import javafx.scene.control.TreeTableColumn;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
+
+/**
+ * 
+ * TODO Javadoc comment.
+ *
+ */
+public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
+
+    private static final double COLOR_COLUMN_WIDTH = 100;
+    private static final double TYPE_COLUMN_WIDTH = 110;
+    private static final double WIDTH = 900;
+
+    private final ImageView aIIcon = new ImageView(getClass().getResource("/images/AI.png").toExternalForm());
+    private final ImageView humanIcon = new ImageView(getClass().getResource("/images/human.png").toExternalForm());
+
+    /**
+     * 
+     * Class constructor.
+     * 
+     * @param root
+     *              Tree item to be displayed.
+     * 
+     */
+    public PlayersTable(final TreeItem<TempPlayer> root) {
+        this.setRoot(root);
+
+        aIIcon.setFitHeight(32);
+        aIIcon.setFitWidth(32);
+        humanIcon.setFitHeight(32);
+        humanIcon.setFitWidth(32);
+
+        /* Defining column content */
+        final JFXTreeTableColumn<TempPlayer, String> playerNameCol = new JFXTreeTableColumn<>("Name");
+        playerNameCol.setCellValueFactory((
+                TreeTableColumn.CellDataFeatures<TempPlayer, String> param) -> new ReadOnlyStringWrapper(
+                param.getValue().getValue().getName()));
+
+        final JFXTreeTableColumn<TempPlayer, Circle> playerColorCol = new JFXTreeTableColumn<>("Color");
+        playerColorCol.setCellValueFactory((
+                TreeTableColumn.CellDataFeatures<TempPlayer, Circle> param) -> new ReadOnlyObjectWrapper<Circle>(
+                    new Circle(4, param.getValue().getValue().getColor())));
+
+        final JFXTreeTableColumn<TempPlayer, ImageView> playerTypeCol = new JFXTreeTableColumn<>("Type");
+        playerTypeCol.setCellValueFactory((
+                TreeTableColumn.CellDataFeatures<TempPlayer, ImageView> param) -> new ReadOnlyObjectWrapper<ImageView>(
+                        new ImageView(param.getValue().getValue().getIsAI() ? aIIcon.snapshot(null, null) : humanIcon.snapshot(null, null))));
+
+        /* Styling columns */
+        playerColorCol.setPrefWidth(COLOR_COLUMN_WIDTH);
+        playerColorCol.setResizable(false);
+
+        playerTypeCol.setPrefWidth(TYPE_COLUMN_WIDTH);
+        playerTypeCol.setResizable(false);
+
+        playerNameCol.setPrefWidth(WIDTH - (COLOR_COLUMN_WIDTH + TYPE_COLUMN_WIDTH));
+        playerNameCol.setResizable(false);
+
+        /* Adding column to the table itself */
+        this.getStyleClass().add("tree-table-view");
+        this.setShowRoot(false);
+        this.getColumns().add(playerNameCol);
+        this.getColumns().add(playerColorCol);
+        this.getColumns().add(playerTypeCol);
+        this.setEditable(false);
+    }
+
+}

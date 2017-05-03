@@ -12,7 +12,7 @@ import utils.enumerations.Color;
  * Class that represent a custom impl of a button.
  *
  */
-public class ColorPickerBtn extends JFXButton {
+public class ColorBtn extends JFXButton {
 
     private Color value;
 
@@ -27,7 +27,7 @@ public class ColorPickerBtn extends JFXButton {
      *                  Button's color value.
      * 
      */
-    public ColorPickerBtn(final Paint bkgColor, final Color value) {
+    public ColorBtn(final Paint bkgColor, final Color value) {
         super();
         this.setBackground(new Background(new BackgroundFill(bkgColor, null, null)));
         this.setValue(value);
