@@ -9,7 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import view.mainmenu.dialogs.CloseGameDiag;
+import view.dialogs.CloseGameDiag;
 
 
 /**
