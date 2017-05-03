@@ -3,15 +3,19 @@ package view.playersetup;
 import java.util.stream.Collectors;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXSnackbar;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.collections.ListChangeListener;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TreeItem;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Paint;
 import javafx.stage.Stage;
@@ -27,18 +31,22 @@ public class PlayerSetup extends Application {
 
     private static final double WIDTH = 900;
     private static final double HEIGHT = 600;
-    private static final double INSETS = 25.0;
+    private static final double INSETS = 15.0;
+    private static final double SPACING = 15.0;
     private static final long SNACKBAR_TIMEOUT = 1000;
 
+    private static final String BATTLE_ICON_PATH = "/images/battle.png";
+    private static final double BATTLE_ICON_SIZE = 32;
+ 
     private static final int MAX_N_PLAYERS = 6;
 
+    private final BorderPane mainPane = new BorderPane();
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
     private final PlayersTable playerView = new PlayersTable(root); 
-    private final BorderPane mainPane = new BorderPane();
-
     private final AddDataPanel addDataPane = new AddDataPanel(mainPane);
     private final JFXSnackbar snackBar = new JFXSnackbar(mainPane);
-    private final JFXButton startGame = new JFXButton("Start!");
+    private final JFXButton startGame = new JFXButton();
+    private final JFXComboBox<Map> mapChooser = new JFXComboBox<>();
 
     @Override
     public void start(final Stage stage) {
@@ -50,18 +58,34 @@ public class PlayerSetup extends Application {
         /* Add 'addBtn' Button Listener */
         registerAddBtnListener();
 
-        /* Start Button Panel */
-        final StackPane startBtnContainer = new StackPane();
-        startBtnContainer.setAlignment(Pos.CENTER);
-        StackPane.setMargin(startGame, new Insets(INSETS));
-        startBtnContainer.getChildren().add(startGame);
-        registerStartBtnListener();
+        /* Add 'remove player' Listener */
+        registerRemovePlayerListener();
+
+        /* Footer Panel */
+        final StackPane footerPanel = new StackPane();
+        final HBox container = new HBox(SPACING);
+        final ImageView startGameIcon = new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm());
+        startGameIcon.setFitHeight(BATTLE_ICON_SIZE);
+        startGameIcon.setFitWidth(BATTLE_ICON_SIZE);
+        startGame.setGraphic(startGameIcon);
+        mapChooser.getItems().add(Map.getClassicMap());
+        mapChooser.setPromptText("Select a map.");
+        mapChooser.getStyleClass().add("combo-box");
+        container.getChildren().addAll(mapChooser, startGame);
+        footerPanel.getChildren().add(container);
+        footerPanel.setAlignment(Pos.CENTER);
+        container.setAlignment(Pos.CENTER);
+        StackPane.setMargin(container, new Insets(INSETS));
+
         startGame.getStyleClass().add("startgame-button");
+
+        /* Add 'startGame' Button Listener */
+        registerStartBtnListener();
 
         /* Add nodes to main panel */
         mainPane.setTop(addDataPane);
         mainPane.setCenter(playerView);
-        mainPane.setBottom(startBtnContainer);
+        mainPane.setBottom(footerPanel);
 
         stage.setResizable(false);
         stage.show();
@@ -114,6 +138,17 @@ public class PlayerSetup extends Application {
     private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
         root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI, value)));
         playerView.refresh();
+    }
+
+    private void registerRemovePlayerListener() {
+        root.getChildren().addListener((ListChangeListener<? super TreeItem<TempPlayer>>) c -> {
+            while (c.next()) {
+                if (c.wasRemoved()) {
+                    addDataPane.getColorPicker().refreshButtonList(c.getRemoved().get(0).getValue().getColorValue());
+                    addDataPane.getAddBtn().setDisable(false);
+                }
+            }
+        });
     }
 
   //To Be Removed...
