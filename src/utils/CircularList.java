@@ -1,6 +1,6 @@
 package utils;
 
-import java.util.List;
+import java.io.Serializable;
 
 /**
  * 
@@ -12,13 +12,20 @@ import java.util.List;
  *      the type of the elements contained in the list.
  * 
  */
-public interface CircularList<E> extends List<E> {
+public interface CircularList<E> extends Serializable, Iterable<E> {
 
     /**
      * Shifts all the list of one position, in case the end of the list is
      * reached the pointer return to the head.
      */
     void shift();
+
+    /**
+     * Method to place the head in a determined position.
+     * @param pos
+     *          The position where to place the head.
+     */
+    void setHead(int pos);
 
     /**
      * @return The next elements of the list without shifting.
