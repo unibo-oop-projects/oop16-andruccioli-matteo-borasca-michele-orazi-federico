@@ -31,4 +31,12 @@ public class DefinedConquerAim extends AbstractRegionAim {
         return checkRegions();
     }
 
+    @Override
+    public String toString() {
+        String s = "Conquer entirely";
+        for (final Region r : super.getRegionList()) {
+            s = s + " " + r.getName() + " ";
+        }
+        return s;
+    }
 }

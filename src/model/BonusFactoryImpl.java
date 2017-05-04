@@ -16,16 +16,25 @@ public class BonusFactoryImpl implements BonusFactory {
 
     @Override
     public StateBonusCard getCavalry(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state can't be null");
+        }
         return new StateBonusCardImpl(Bonus.CAVALRY, state);
     }
 
     @Override
     public StateBonusCard getInfantry(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state can't be null");
+        }
         return new StateBonusCardImpl(Bonus.INFANTRY, state);
     }
 
     @Override
     public StateBonusCard getArtillery(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state can't be null");
+        }
         return new StateBonusCardImpl(Bonus.ARTILLERY, state);
     }
 

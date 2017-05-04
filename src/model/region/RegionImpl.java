@@ -9,7 +9,7 @@ import model.state.StateInfo;
 
 /**
  * 
- * class representing the concept of region.
+ * Class representing the concept of region. A Region is made up of States
  *
  */
 public class RegionImpl implements Region {
@@ -67,4 +67,8 @@ public class RegionImpl implements Region {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return "Name: " + this.name;
+    }
 }

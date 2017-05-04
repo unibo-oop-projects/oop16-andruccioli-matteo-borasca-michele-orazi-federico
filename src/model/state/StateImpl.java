@@ -22,10 +22,11 @@ public class StateImpl implements State {
 
     /**
      * constructor for a state.
+     * 
      * @param name
-     *      name of the state
+     *            name of the state
      * @param associatedRegion
-     *      reference to the region associated with this state
+     *            reference to the region associated with this state
      */
     public StateImpl(final String name, final Region associatedRegion) {
         this.name = name;
@@ -57,6 +58,9 @@ public class StateImpl implements State {
 
     @Override
     public void moveTanks(final State destination, final int nTanks) {
+        if (nTanks > (this.nTanks - MINIMUM_NUM_OF_TANKS)) {
+            throw new IllegalArgumentException("Num of tanks destroyed out of bounds");
+        }
         this.nTanks -= nTanks;
         destination.addTanks(nTanks);
     }
@@ -78,15 +82,13 @@ public class StateImpl implements State {
 
     @Override
     public void setPlayer(final Player player) {
-        this.owner = player; 
+        this.owner = player;
     }
 
     @Override
-    public int availableTanks() { 
+    public int availableTanks() {
         return (this.nTanks - MINIMUM_NUM_OF_TANKS);
     }
-
-
 
     @Override
     public String getName() {
@@ -98,4 +100,8 @@ public class StateImpl implements State {
         return this;
     }
 
+    @Override
+    public String toString() {
+        return "State: " + this.name + "  Owner: " + this.owner.toString() + "  nTanks: " + this.nTanks;
+    }
 }

@@ -1,5 +1,6 @@
 package model.player;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -97,11 +98,17 @@ public class PlayerImpl implements Player {
 
     @Override
     public void setTotalTanksToDeploy(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
         this.totalTanksToDeploy = nTanks;
     }
 
     @Override
     public void decreaseTotalTanksToDeploy(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
         this.totalTanksToDeploy -= nTanks;
     }
 
@@ -117,22 +124,34 @@ public class PlayerImpl implements Player {
 
     @Override
     public void addState(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state must be non null object");
+        }
         this.statesConquered.add(state);
         state.setPlayer(this);
     }
 
     @Override
     public void removeState(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state must be non null object");
+        }
         this.statesConquered.remove(state);
     }
 
     @Override
     public void addRegion(final Region region) {
+        if (region == null) {
+            throw new IllegalArgumentException("region must be non null object");
+        }
         this.regionsConquered.add(region);
     }
 
     @Override
     public void removeRegion(final Region region) {
+        if (region == null) {
+            throw new IllegalArgumentException("region must be non null object");
+        }
         this.regionsConquered.remove(region);
     }
 
@@ -141,30 +160,31 @@ public class PlayerImpl implements Player {
         if (this.aim != null) {
             return this.aim;
         }
-        throw new IllegalStateException();
+        throw new IllegalStateException("Aim field hasn't been set yet");
     }
 
     @Override
     public void setAim(final Aim aim) {
         if (this.aim != null) {
-            throw new IllegalStateException();
-        } else {
-            this.aim = aim;
+            throw new IllegalStateException("Aim already set");
         }
+        if (aim == null) {
+            throw new IllegalArgumentException("Aim field must be non null");
+        }
+        this.aim = aim;
 
     }
 
     @Override
     public Map<Bonus, List<BonusCard>> getBonusCards() {
-        final Map<Bonus, List<BonusCard>> tmp = new HashMap<>();
-        for (final Bonus b : Bonus.values()) {
-            tmp.put(b, new LinkedList<>(this.bonusCards.get(b)));
-        }
-        return tmp;
+        return new HashMap<>(this.bonusCards);
     }
 
     @Override
     public void addBonusCard(final BonusCard bonusCard) {
+        if (bonusCard == null) {
+            throw new IllegalArgumentException("bonusCard must be non null object");
+        }
         this.bonusCards.get(bonusCard.getBonusType()).add(bonusCard);
     }
 
@@ -179,13 +199,25 @@ public class PlayerImpl implements Player {
 
     @Override
     public void removeCombo(final List<BonusCard> combo) {
+        if (combo == null) {
+            throw new IllegalArgumentException("combo must be non null");
+        }
+        if (combo.isEmpty()) {
+            throw new IllegalArgumentException("combo must contain elements");
+        }
         for (final BonusCard bc : combo) {
+            if (!this.bonusCards.get(bc.getBonusType()).contains(bc)) {
+                throw new IllegalArgumentException("Invalid combo");
+            }
             this.bonusCards.get(bc.getBonusType()).remove(bc);
         }
     }
 
     @Override
     public void addTanksToDeploy(final int tanksToDeploy) {
+        if (tanksToDeploy <= 0) {
+            throw new IllegalArgumentException("tanksToDeploy must be positive");
+        }
         this.tanksToDeploy += tanksToDeploy;
 
     }
@@ -196,6 +228,19 @@ public class PlayerImpl implements Player {
             throw new IllegalStateException("player must have been defeated");
         }
         this.bonusCards = null;
+    }
+
+    @Override
+    public String toString() {
+        return "Player: " + this.name + "  Color: " + this.color.toString();
+    }
+
+    @Override
+    public void addBonusCardCollection(final Collection<BonusCard> bonusCardColl) {
+        for (final BonusCard b : bonusCardColl) {
+            this.addBonusCard(b);
+        }
+
     }
 
 }

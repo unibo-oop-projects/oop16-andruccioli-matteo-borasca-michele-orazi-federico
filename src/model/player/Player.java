@@ -1,5 +1,6 @@
 package model.player;
 
+import java.util.Collection;
 import java.util.List;
 
 import model.Aim;
@@ -105,6 +106,15 @@ public interface Player extends PlayerInfo {
      *            bonusCard assigned to the player.
      */
     void addBonusCard(BonusCard bonusCard);
+
+    /**
+     * this method adds a collection of BonusCard to the map of BonusCards owned
+     * by the player.
+     * 
+     * @param bonusCardColl
+     *            Collection of bonusCard assigned to the player.
+     */
+    void addBonusCardCollection(Collection<BonusCard> bonusCardColl);
 
     /**
      * this method removes a BonusCard combo from the map of BonusCards owned by

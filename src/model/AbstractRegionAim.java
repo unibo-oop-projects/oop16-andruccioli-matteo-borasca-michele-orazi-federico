@@ -1,5 +1,7 @@
 package model;
 
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Set;
 
 import model.player.PlayerInfo;
@@ -46,6 +48,11 @@ public abstract class AbstractRegionAim implements Aim {
      */
     public boolean checkRegions() {
         return this.player.getRegions().containsAll(this.regions) ? true : false;
+    }
+    
+    public List<Region> getRegionList(){
+        return new LinkedList<>(this.regions);
+        
     }
 
     @Override

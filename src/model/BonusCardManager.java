@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -64,13 +65,16 @@ public final class BonusCardManager {
 
     /**
      * 
-     * This method initializes the BonusCardManager.
+     * This method initializes the BonusCardManager. This method can be called just once.
      * 
      * @param states
      *            list of all states;
      * 
      */
     public void init(final List<State> states) {
+        if (states.isEmpty()) {
+            throw new IllegalArgumentException("states must have elements");
+        }
         if (!this.initCalled) {
             this.initCalled = true;
             this.states = new ArrayList<>(states);
@@ -78,6 +82,23 @@ public final class BonusCardManager {
             initBasicBonusAssociation();
         }
 
+    }
+
+    /**
+     * 
+     * This method is supposed to be called just once and only when a saved game
+     * is loaded.
+     * 
+     * @param bonusCardDeck
+     *            Collection representing the bonusCardDeck when the game was saved;
+     * 
+     */
+    public void recovery(final Collection<BonusCard> bonusCardDeck) {
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.bonusCardDeck.addAll(bonusCardDeck);
+            initBasicBonusAssociation();
+        }
     }
 
     private void fillDeck() {
@@ -115,6 +136,18 @@ public final class BonusCardManager {
         return this.basicBonusAssociation.keySet().contains(new ArrayList<>(combo));
     }
 
+    /**
+     * This method check if some of those states contained in the BonusCards
+     * (which compose combo) are controlled by the player. In that case the
+     * player gains 2 more tanks for each state which satisfies this condition.
+     * 
+     * @param player
+     *            player trading the combo
+     * @param combo
+     *            combo of BonusCards traded by the player
+     * @return number of additional tanks the player will gain
+     * 
+     */
     private int calculateStateTanks(final Player player, final List<BonusCard> combo) {
         int num = 0;
         for (final BonusCard bc : combo) {
@@ -153,6 +186,9 @@ public final class BonusCardManager {
      * 
      */
     public void addRandomBonusCardTo(final Player player) {
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
         if (!this.bonusCardDeck.isEmpty()) {
             player.addBonusCard(getRandomBonusCard());
         }
@@ -173,6 +209,9 @@ public final class BonusCardManager {
      * 
      */
     public void tradeCombo(final Player player, final List<BonusCard> combo) {
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
         if (combo.size() == COMBO_SIZE) {
             final List<Bonus> tmp = new ArrayList<>();
             for (final BonusCard bc : combo) {
@@ -191,6 +230,19 @@ public final class BonusCardManager {
         }
     }
 
+    /**
+     * Search among the list of Bonuscard a card which has a reference to an
+     * object state contained in the list of states. if the method finds a card
+     * satisfying this condition an optional of this card is returned, otherwise
+     * an optional empty will be returned
+     * 
+     * @param cards
+     *            player's list of Bonuscard of a specified Type
+     * @param states
+     *            player's list of states conquered
+     * 
+     * @return optional of the searched element
+     */
     private Optional<BonusCard> drawWhithState(final List<BonusCard> cards, final Set<State> states) {
         for (final BonusCard c : cards) {
             if (c instanceof StateBonusCard && states.contains(((StateBonusCard) c).getState())) {
@@ -205,6 +257,12 @@ public final class BonusCardManager {
         return cards.remove(0);
     }
 
+    /**
+     * 
+     * This method fill those entries (of the map passed) related to combo containing 
+     * a BonusCard of type Jolly
+     * 
+     */
     private void fillJollyEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
             final Bonus secondType) {
         Optional<BonusCard> opTmp;
@@ -239,6 +297,12 @@ public final class BonusCardManager {
         }
     }
 
+    /**
+     * 
+     * This method fill that entry (of the map passed) related to combo containing 
+     * a BonusCard for each different bonus type except Jolly
+     * 
+     */
     private void fillAllDifferentEntry(final Player player,
             final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp) {
         int numWithState = 0;
@@ -278,6 +342,12 @@ public final class BonusCardManager {
                         toAdd));
     }
 
+    /**
+     * 
+     * This method fill those entries (of the map passed) related to combo containing 
+     * 3 BonusCards for the same bonus type
+     * 
+     */
     private void fillEqualEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
             final Bonus type) {
         Optional<BonusCard> opTmp;
@@ -328,6 +398,9 @@ public final class BonusCardManager {
      * 
      */
     public List<BonusCard> getBestCombo(final Player player) {
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
         if (player.getBonusCardsList().size() < COMBO_SIZE) {
             return new ArrayList<>();
         }
@@ -385,10 +458,11 @@ public final class BonusCardManager {
      * 
      */
     public void acquireBonusCard(final Player conqueror, final Player defeated) {
+        if (!this.initCalled) {
+            throw new IllegalStateException("init method must be called before");
+        }
         if (!defeated.getBonusCards().isEmpty()) {
-            for (final BonusCard bc : defeated.getBonusCardsList()) {
-                conqueror.addBonusCard(bc);
-            }
+            conqueror.addBonusCardCollection(defeated.getBonusCardsList());
             defeated.removeAllBonusCard();
         }
     }

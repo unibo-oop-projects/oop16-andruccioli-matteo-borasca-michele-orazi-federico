@@ -30,7 +30,7 @@ public class UndefinedConquerAim extends AbstractRegionAim {
     }
 
     private boolean checkNumRegion() {
-        return super.getPlayer().getRegions().size() >= TOTAL_NUM_REGION ? true : false; 
+        return super.getPlayer().getRegions().size() >= TOTAL_NUM_REGION ? true : false;
     }
 
     @Override
@@ -38,4 +38,12 @@ public class UndefinedConquerAim extends AbstractRegionAim {
         return (checkNumRegion() && checkRegions());
     }
 
+    @Override
+    public String toString() {
+        String s = "Conquer entirely";
+        for (final Region r : super.getRegionList()) {
+            s = s + " " + r.getName() + ", ";
+        }
+        return s + "a third Region";
+    }
 }
