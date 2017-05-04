@@ -72,6 +72,9 @@ public final class BonusCardManager {
      * 
      */
     public void init(final List<State> states) {
+        if (states == null) {
+            throw new IllegalArgumentException("states must be non null");
+        }
         if (states.isEmpty()) {
             throw new IllegalArgumentException("states must have elements");
         }
@@ -94,6 +97,9 @@ public final class BonusCardManager {
      * 
      */
     public void recovery(final Collection<BonusCard> bonusCardDeck) {
+        if (bonusCardDeck == null) {
+            throw new IllegalArgumentException("bonusCardDeck must be non null");
+        }
         if (!this.initCalled) {
             this.initCalled = true;
             this.bonusCardDeck.addAll(bonusCardDeck);
@@ -186,6 +192,9 @@ public final class BonusCardManager {
      * 
      */
     public void addRandomBonusCardTo(final Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }
@@ -209,25 +218,34 @@ public final class BonusCardManager {
      * 
      */
     public void tradeCombo(final Player player, final List<BonusCard> combo) {
+        if (player == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
+        if (combo == null) {
+            throw new IllegalArgumentException("combo must be a non null object");
+        }
+        if (combo.size() != COMBO_SIZE) {
+            throw new IllegalArgumentException("combo must contain " + COMBO_SIZE + " objects");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }
-        if (combo.size() == COMBO_SIZE) {
-            final List<Bonus> tmp = new ArrayList<>();
-            for (final BonusCard bc : combo) {
-                tmp.add(bc.getBonusType());
-            }
-            Collections.sort(tmp, new Comparator<Bonus>() {
-                public int compare(final Bonus o1, final Bonus o2) {
-                    return o2.getPriority().compareTo(o1.getPriority());
-                }
-            });
-            if (isCombo(tmp) && player.getBonusCardsList().containsAll(combo)) {
-                player.addTanksToDeploy((this.basicBonusAssociation.get(tmp) + calculateStateTanks(player, combo)));
-                player.removeCombo(combo);
-                this.bonusCardDeck.addAll(combo);
-            }
+
+        final List<Bonus> tmp = new ArrayList<>();
+        for (final BonusCard bc : combo) {
+            tmp.add(bc.getBonusType());
         }
+        Collections.sort(tmp, new Comparator<Bonus>() {
+            public int compare(final Bonus o1, final Bonus o2) {
+                return o2.getPriority().compareTo(o1.getPriority());
+            }
+        });
+        if (isCombo(tmp) && player.getBonusCardsList().containsAll(combo)) {
+            player.addTanksToDeploy((this.basicBonusAssociation.get(tmp) + calculateStateTanks(player, combo)));
+            player.removeCombo(combo);
+            this.bonusCardDeck.addAll(combo);
+        }
+
     }
 
     /**
@@ -398,6 +416,9 @@ public final class BonusCardManager {
      * 
      */
     public List<BonusCard> getBestCombo(final Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }
@@ -458,6 +479,12 @@ public final class BonusCardManager {
      * 
      */
     public void acquireBonusCard(final Player conqueror, final Player defeated) {
+        if (conqueror == null) {
+            throw new IllegalArgumentException("conqueror must be a non null object");
+        }
+        if (defeated == null) {
+            throw new IllegalArgumentException("defeated must be a non null object");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }

@@ -65,7 +65,8 @@ public final class AimManager {
      */
     public void init(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
             final int defaultNumStates, final int doubleGarrisonNumStates, final CircularList<Player> players) {
-        if (defaultNumStates == 0 || doubleGarrisonNumStates == 0 || definedAvailableRegion.isEmpty()
+        if (players == null || definedAvailableRegion == null || undefinedAvailableRegion == null
+                || defaultNumStates == 0 || doubleGarrisonNumStates == 0 || definedAvailableRegion.isEmpty()
                 || undefinedAvailableRegion.isEmpty() || players.isEmpty()) {
             throw new IllegalArgumentException("Invalid argument");
         }
@@ -146,7 +147,9 @@ public final class AimManager {
      *
      */
     public boolean checkWin(final Player p) {
-
+        if (p == null) {
+            throw new IllegalArgumentException("p must be a non null object");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }
@@ -175,6 +178,9 @@ public final class AimManager {
      *            the list of players
      */
     public void recovery(final CircularList<Player> players) {
+        if (players == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
         if (players.isEmpty()) {
             throw new IllegalArgumentException("List of players can't be null or empty");
         }

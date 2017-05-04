@@ -113,7 +113,7 @@ public class AimFactoryImpl implements AimFactory {
     @Override
     public Aim assignAim(final PlayerInfo player) {
         if (player == null) {
-            throw new IllegalArgumentException("player must be non null");
+            throw new IllegalArgumentException("player must be a non null object");
         }
         if (!this.initialized) {
             throw new IllegalStateException("init method must be called before");

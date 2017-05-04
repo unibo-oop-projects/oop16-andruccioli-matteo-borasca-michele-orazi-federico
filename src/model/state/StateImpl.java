@@ -48,16 +48,28 @@ public class StateImpl implements State {
 
     @Override
     public void addTanks(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
         this.nTanks += nTanks;
     }
 
     @Override
     public void destroyTanks(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
         this.nTanks -= nTanks;
     }
 
     @Override
     public void moveTanks(final State destination, final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
+        if (destination == null) {
+            throw new IllegalArgumentException("destination must be a non null object");
+        }
         if (nTanks > (this.nTanks - MINIMUM_NUM_OF_TANKS)) {
             throw new IllegalArgumentException("Num of tanks destroyed out of bounds");
         }
@@ -77,11 +89,20 @@ public class StateImpl implements State {
 
     @Override
     public void addNeighbouringState(final Collection<State> states) {
+        if (states == null) {
+            throw new IllegalArgumentException("states must be non null");
+        }
+        if (states.isEmpty()) {
+            throw new IllegalArgumentException("states can't be empty");
+        }
         this.neighbouringStates.addAll(states);
     }
 
     @Override
     public void setPlayer(final Player player) {
+        if (player == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
         this.owner = player;
     }
 
