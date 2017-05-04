@@ -2,6 +2,7 @@ package utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * 
@@ -89,6 +90,11 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
             temp += ", ";
         }
         return temp;
+    }
+
+    @Override
+    public Stream<E> stream() {
+        return super.stream();
     }
 
 }

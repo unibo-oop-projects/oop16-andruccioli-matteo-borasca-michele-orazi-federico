@@ -1,15 +1,16 @@
 package utils;
 
 import java.io.Serializable;
+import java.util.stream.Stream;
 
 /**
  * 
- * An immutable Circular list of elements of type X.
- * A circular list is constructed from a standard list, when the end of the list
- * is reached the pointer returns to the beginning.
+ * An immutable Circular list of elements of type X. A circular list is
+ * constructed from a standard list, when the end of the list is reached the
+ * pointer returns to the beginning.
  * 
  * @param <E>
- *      the type of the elements contained in the list.
+ *            the type of the elements contained in the list.
  * 
  */
 public interface CircularList<E> extends Serializable, Iterable<E> {
@@ -22,8 +23,9 @@ public interface CircularList<E> extends Serializable, Iterable<E> {
 
     /**
      * Method to place the head in a determined position.
+     * 
      * @param pos
-     *          The position where to place the head.
+     *            The position where to place the head.
      */
     void setHead(int pos);
 
@@ -60,4 +62,9 @@ public interface CircularList<E> extends Serializable, Iterable<E> {
      * @return True if the element was effectively removed.
      */
     boolean remove(Object elem);
+
+    /**
+     * @return A stream of this object list.
+     */
+    Stream<E> stream();
 }
