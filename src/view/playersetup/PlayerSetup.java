@@ -39,6 +39,7 @@ public class PlayerSetup extends Application {
     private static final double BATTLE_ICON_SIZE = 32;
  
     private static final int MAX_N_PLAYERS = 6;
+    private static final int MIN_N_PLAYERS = 4;
 
     private final BorderPane mainPane = new BorderPane();
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
@@ -65,10 +66,11 @@ public class PlayerSetup extends Application {
         final StackPane footerPanel = new StackPane();
         final HBox container = new HBox(SPACING);
         final ImageView startGameIcon = new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm());
+        mapChooser.getItems().add(Map.getClassicMap());
+
         startGameIcon.setFitHeight(BATTLE_ICON_SIZE);
         startGameIcon.setFitWidth(BATTLE_ICON_SIZE);
         startGame.setGraphic(startGameIcon);
-        mapChooser.getItems().add(Map.getClassicMap());
         mapChooser.setPromptText("Select a map.");
         mapChooser.getStyleClass().add("combo-box");
         container.getChildren().addAll(mapChooser, startGame);
@@ -121,10 +123,10 @@ public class PlayerSetup extends Application {
 
     private void registerStartBtnListener() {
         startGame.setOnMouseClicked(e -> {
-            if (root.getChildren().isEmpty()) {
-                snackBar.show("Please insert one player!", SNACKBAR_TIMEOUT);
+            if (root.getChildren().size() < MIN_N_PLAYERS) {
+                snackBar.show("Please insert " + MIN_N_PLAYERS +  " players!", SNACKBAR_TIMEOUT);
             } else {
-                ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()));
+                ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()), mapChooser.getValue().getMapType());
                 Platform.runLater(new Runnable() {
                     public void run() {
                         new view.gamescreen.GameScreen().start(new Stage());

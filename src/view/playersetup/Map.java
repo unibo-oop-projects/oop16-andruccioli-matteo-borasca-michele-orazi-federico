@@ -10,13 +10,15 @@ import utils.enumerations.MapType;
  */
 public final class Map extends Label {
 
-    private final String mapType;
+    private final String mapPath;
+    private final MapType mapType;
 
     private static final Map CLASSIC = new Map(MapType.ClassicMap);
 
     private Map(final MapType map) {
        this.setText(map.toString());
-       this.mapType = map.getMapInitFile();
+       this.mapPath = map.getMapInitFile();
+       this.mapType = map;
     }
 
     /**
@@ -28,7 +30,19 @@ public final class Map extends Label {
      * 
      */
     public  String getFilePath() {
-        return mapType;
+        return mapPath;
+    }
+
+    /**
+     * 
+     * Instance method to get MapType object.
+     * 
+     * @return
+     *          MapType linked to the object.
+     * 
+     */
+    public  MapType getMapType() {
+        return this.mapType;
     }
 
     /**
