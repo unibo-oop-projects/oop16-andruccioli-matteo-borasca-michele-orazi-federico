@@ -2,6 +2,7 @@ package utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * 
@@ -34,8 +35,9 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
     public void shift() {
         if (this.head == super.size() - 1) {
             this.head = 0;
+        } else {
+            this.head++;
         }
-        this.head++;
     }
 
     @Override
@@ -52,23 +54,47 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
     }
 
     @Override
-    public int size() {
-        return super.size();
+    public E get(final int index) {
+        if (index < super.size()) {
+            return super.get(index);
+        }
+        return null;
     }
 
     @Override
-    public boolean isEmpty() {
-        return super.isEmpty();
-    }
-
-    @Override
-    public boolean contains(final Object elem) {
-        return super.contains(elem);
+    public void setHead(final int pos) {
+        if (pos < super.size()) {
+            this.head = pos;
+        }
     }
 
     @Override
     public boolean remove(final Object elem) {
-        return super.remove(elem);
+        if (super.contains(elem)) {
+            if (indexOf(elem) <= this.head && this.head != 0) {
+                this.head--;
+            }
+            super.remove(elem);
+        }
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        String temp = "";
+        for (int i = 0; i < super.size(); i++) {
+            if (i == this.head) {
+                temp += "->";
+            } 
+            temp += super.get(i).toString();
+            temp += ", ";
+        }
+        return temp;
+    }
+
+    @Override
+    public Stream<E> stream() {
+        return super.stream();
     }
 
 }

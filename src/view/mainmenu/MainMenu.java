@@ -25,6 +25,7 @@ public final class MainMenu extends Application {
     private static final double HEIGHT = 600;
     private static final double SPACING = 23;
 
+    private static final String MENU_BUTTON_STYLE = "menu-button";
     private static final String GAMERULES_URL = "http://www.wikihow.com/Play-Risk";
 
     @Override
@@ -38,7 +39,7 @@ public final class MainMenu extends Application {
 
         /* Setting up buttons. */
         final JFXButton newGame = new JFXButton("New Game");
-        newGame.getStyleClass().add("menu-button");
+        newGame.getStyleClass().add(MENU_BUTTON_STYLE);
         newGame.setOnMouseClicked(e -> {
             Platform.runLater(new Runnable() {
                 public void run() {
@@ -49,21 +50,21 @@ public final class MainMenu extends Application {
         });
 
         final JFXButton loadGame = new JFXButton("Load Game");
-        loadGame.getStyleClass().add("menu-button");
+        loadGame.getStyleClass().add(MENU_BUTTON_STYLE);
         loadGame.setDisable(true);
 
         final JFXButton gameRules = new JFXButton("Game Rules");
-        gameRules.getStyleClass().add("menu-button");
+        gameRules.getStyleClass().add(MENU_BUTTON_STYLE);
         gameRules.setOnMouseClicked(e -> {
             getHostServices().showDocument(GAMERULES_URL);
         });
 
         final JFXButton options = new JFXButton("Options");
-        options.getStyleClass().add("menu-button");
-        options.setOnMouseClicked(e -> {System.out.println("Click!");});
+        options.getStyleClass().add(MENU_BUTTON_STYLE);
+        options.setOnMouseClicked(e-> { }); //TODO
 
         final JFXButton exit = new JFXButton("Exit");
-        exit.getStyleClass().add("menu-button");
+        exit.getStyleClass().add(MENU_BUTTON_STYLE);
         exit.setOnMouseClicked(e -> {
             final CloseGameDiag exitDiag = new CloseGameDiag(mainPane);
             exitDiag.show();

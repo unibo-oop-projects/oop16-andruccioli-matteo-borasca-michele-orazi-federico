@@ -9,6 +9,7 @@ import model.Model;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
 import utils.enumerations.Status;
 import view.View;
 
@@ -55,8 +56,10 @@ public interface SurrogateController {
      * Starts the {@link Initializer} thread that initializes the game.
      * @param playersInfo
      *               the players to be inserted.
+     * @param mapType
+     *               the chosen map type.
      */
-    void initialization(List<Triple<String, Color, ControlType>> playersInfo);
+    void initialization(List<Triple<String, Color, ControlType>> playersInfo, MapType mapType);
 
     /**
      * Starts the {@link BattleManager} thread that starts the battle.
