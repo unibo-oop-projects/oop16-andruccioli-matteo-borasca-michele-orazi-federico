@@ -65,6 +65,11 @@ public final class AimManager {
      */
     public void init(final List<Set<Region>> definedAvailableRegion, final List<Set<Region>> undefinedAvailableRegion,
             final int defaultNumStates, final int doubleGarrisonNumStates, final CircularList<Player> players) {
+        if (players == null || definedAvailableRegion == null || undefinedAvailableRegion == null
+                || defaultNumStates == 0 || doubleGarrisonNumStates == 0 || definedAvailableRegion.isEmpty()
+                || undefinedAvailableRegion.isEmpty() || players.isEmpty()) {
+            throw new IllegalArgumentException("Invalid argument");
+        }
         if (!this.initCalled) {
             this.initCalled = true;
             this.players = players;
@@ -91,8 +96,8 @@ public final class AimManager {
     /**
      * 
      * This method assigns switches the aim to those player who were assigned a
-     *      "DestroyAim" but should defeat an army which hasn't been assigned to
-     *          anybody .
+     * "DestroyAim" but should defeat an army which hasn't been assigned to
+     * anybody .
      *
      */
     private void fixDestroyAims() {
@@ -102,8 +107,7 @@ public final class AimManager {
                 assigned.add(p.getColor());
             }
             for (final Player p : this.players) {
-                if (p.getAim() instanceof DestroyAim
-                        && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
+                if (p.getAim() instanceof DestroyAim && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
                     ((DestroyAim) p.getAim()).switchAim();
                 }
             }
@@ -143,6 +147,9 @@ public final class AimManager {
      *
      */
     public boolean checkWin(final Player p) {
+        if (p == null) {
+            throw new IllegalArgumentException("p must be a non null object");
+        }
         if (!this.initCalled) {
             throw new IllegalStateException("init method must be called before");
         }
@@ -154,14 +161,38 @@ public final class AimManager {
                 }
             }
             for (final Player other : this.players) {
-                if (other.getAim() instanceof DestroyAim 
-                        && ((DestroyAim) other.getAim()).getEnemy() == p.getColor()) {
+                if (other.getAim() instanceof DestroyAim && ((DestroyAim) other.getAim()).getEnemy() == p.getColor()) {
                     ((DestroyAim) other.getAim()).switchAim();
                 }
             }
         }
 
         return this.players.getHead().getAim().aimAchieved() ? true : false;
+    }
+
+    /**
+     * This method is supposed to be called just once and only when a saved game
+     * is loaded.
+     * 
+     * @param players
+     *            the list of players
+     */
+    public void recovery(final CircularList<Player> players) {
+        if (players == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
+        if (players.isEmpty()) {
+            throw new IllegalArgumentException("List of players can't be null or empty");
+        }
+        for (final Player p : this.players) {
+            if (p.getAim() == null) {
+                throw new IllegalStateException("Aims have never been assigned to players");
+            }
+        }
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.players = players;
+        }
     }
 
 }

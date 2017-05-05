@@ -9,5 +9,23 @@ public enum Color {
     /**
      * List of the possible colors.
      */
-    YELLOW, RED, GREEN, BLUE, PURPLE, BLACK;
+    YELLOW("Yellow"), RED("Red"), GREEN("Green"), BLUE("Blue"), PURPLE("Purple"), BLACK("Black");
+
+    private final String name;
+
+    Color(final String name) {
+        this.name = name;
+    }
+
+    /**
+     * @return a string containing the color name.
+     */
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
+        return this.name();
+    }
 }

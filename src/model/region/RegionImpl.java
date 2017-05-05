@@ -9,7 +9,7 @@ import model.state.StateInfo;
 
 /**
  * 
- * class representing the concept of region.
+ * Class representing the concept of region. A Region is made up of States
  *
  */
 public class RegionImpl implements Region {
@@ -54,11 +54,17 @@ public class RegionImpl implements Region {
 
     @Override
     public void addAssociatedState(final State state) {
+        if (state == null) {
+            throw new IllegalArgumentException("state must be non null object");
+        }
         this.associatedStates.add(state);
     }
 
     @Override
     public boolean checkOwner(final PlayerInfo player) {
+        if (player == null) {
+            throw new IllegalArgumentException("player must be non null object");
+        }
         for (final StateInfo s : this.associatedStates) {
             if (!player.getColor().equals(s.getPlayer().getColor())) {
                 return false;
@@ -67,4 +73,8 @@ public class RegionImpl implements Region {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return "Name: " + this.name;
+    }
 }

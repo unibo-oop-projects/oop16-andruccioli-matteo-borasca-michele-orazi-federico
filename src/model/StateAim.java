@@ -30,4 +30,8 @@ public class StateAim extends AbstractStateAim {
         return checkNumStates();
     }
 
+    @Override
+    public String toString() {
+        return "Conquer " + super.getNumStates() + " states";
+    }
 }

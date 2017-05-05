@@ -29,4 +29,9 @@ public class StateBonusCardImpl extends BonusCardImpl implements StateBonusCard 
         return this.state;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + " State: " + this.state.getName();
+    }
+
 }

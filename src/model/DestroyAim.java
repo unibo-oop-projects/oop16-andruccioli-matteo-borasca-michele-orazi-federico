@@ -81,4 +81,12 @@ public class DestroyAim extends AbstractStateAim {
 
     }
 
+    @Override
+    public String toString() {
+        if (this.secondAimEnabled) {
+            return "Your aim is no more available! New Aim: conquer " + super.getNumStates() + " states";
+        }
+        return "Destroy " + this.enemy.toString() + " army";
+    }
+
 }
