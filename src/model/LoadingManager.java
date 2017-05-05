@@ -6,18 +6,29 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
- * 
- *
+ * Singleton used to save and load a game.
  */
 public final class LoadingManager {
+
+    private static final Path SAVE_DIRECTORY = Paths.get(System.getProperty("user.home"), "//.risk");
 
     private static class LoadingManagerHolder {
         private static final LoadingManager SINGLETON = new LoadingManager();
     }
 
     private LoadingManager() {
+        if (!Files.exists(SAVE_DIRECTORY)) {
+            try {
+                Files.createDirectory(SAVE_DIRECTORY);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
@@ -37,7 +48,7 @@ public final class LoadingManager {
      */
     public void saveGame(final ModelMemento memento, final String fileName) {
         try {
-            final FileOutputStream fileOut = new FileOutputStream(fileName);
+            final FileOutputStream fileOut = new FileOutputStream(SAVE_DIRECTORY.toString() + "\\" + fileName);
             final ObjectOutputStream out = new ObjectOutputStream(fileOut);
             out.writeObject(memento);
             out.close();
@@ -57,7 +68,7 @@ public final class LoadingManager {
     public ModelMemento loadGame(final String pathName) {
         ModelMemento memento = null;
         try {
-            final FileInputStream fileIn = new FileInputStream(new File(pathName));
+            final FileInputStream fileIn = new FileInputStream(new File(SAVE_DIRECTORY + "\\" + pathName));
             final ObjectInputStream in = new ObjectInputStream(fileIn);
             memento = (ModelMemento) in.readObject();
             in.close();
