@@ -89,6 +89,15 @@ public final class BonusCardManager {
 
     /**
      * 
+     * @return List of BonusCard with elements of bonusCardDeck inside
+     * 
+     */
+    public List<BonusCard> getDeck() {
+        return new LinkedList<>(this.bonusCardDeck);
+    }
+
+    /**
+     * 
      * This method is supposed to be called just once and only when a saved game
      * is loaded.
      * 
