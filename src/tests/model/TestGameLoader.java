@@ -45,15 +45,26 @@ public final class TestGameLoader {
         GameLoader.getGameLoader().gameClosed();
         try {
             long time = System.currentTimeMillis();
-            GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+            GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
             System.out.println("initGame() chronometer: " + (System.currentTimeMillis() - time) + "msec");
-            GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap); //Throws the IllegalStateException.
+            GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap); //Throws the IllegalStateException.
             GameLoader.getGameLoader().gameClosed();
-            GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+            GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
         } catch (IOException | IllegalStateException e) {
             System.out.println("Exception catched: " + e.getMessage());
         }
         GameLoader.getGameLoader().gameClosed();
+        try {
+            GameLoader.getGameLoader().initGame(null, MapType.ClassicMap);
+        } catch (NullPointerException | IOException e) {
+            System.out.println("Exception catched: " + e.getMessage());
+        }
+        GameLoader.getGameLoader().gameClosed();
+        try {
+            GameLoader.getGameLoader().initGame(this.playersInfo, null);
+        } catch (NullPointerException | IOException e) {
+            System.out.println("Exception catched: " + e.getMessage());
+        }
     }
 
     /**
@@ -63,10 +74,10 @@ public final class TestGameLoader {
     public void testPlayersList() {
         Model model;
         try {
-            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
-            List<String> playersNames = playersInfo.stream().map(e -> e.getLeft()).collect(Collectors.toList());
-            List<Color> playersColors = playersInfo.stream().map(e -> e.getMiddle()).collect(Collectors.toList());
-            List<ControlType> playersContrType = playersInfo.stream().map(e -> e.getRight()).collect(Collectors.toList());
+            model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
+            List<String> playersNames = this.playersInfo.stream().map(e -> e.getLeft()).collect(Collectors.toList());
+            List<Color> playersColors = this.playersInfo.stream().map(e -> e.getMiddle()).collect(Collectors.toList());
+            List<ControlType> playersContrType = this.playersInfo.stream().map(e -> e.getRight()).collect(Collectors.toList());
             model.getPlayers().forEach(p -> assertTrue("Incorrect creation of players list", playersNames.contains(p.getName())));
             model.getPlayers().forEach(p -> assertTrue("Incorrect creation of players list", playersColors.contains(p.getColor())));
             model.getPlayers().forEach(p -> assertTrue("Incorrect creation of players list", playersContrType.contains(p.playerType())));
@@ -86,7 +97,7 @@ public final class TestGameLoader {
         Set<Integer> regionsBonus = new HashSet<>();
         Model model;
         try {
-            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+            model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
             statesNames.addAll(Arrays.asList("Japan", "India", "Middle east", "Afghanistan", "Ural", "Siberia",
                     "Yakutsk", "Kamchatka", "Mongolia", "Irkutsk", "China", "Siam", "Southern Europe", "Western Europe", "Northern Europe",
                     "Ukraine", "Scandinavia", "Great Britain", "Iceland", "New Guinea", "Western Australia", "Eastern Australia", "Indonesia", 
@@ -113,7 +124,7 @@ public final class TestGameLoader {
         Set<State> statesToCompare = new HashSet<>();
         Model model;
         try {
-            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+            model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
             model.getPlayers().stream().map(p -> p.getStates()).forEach(e -> statesToCompare.addAll(e));
             assertTrue("Incorret assignemtent of states to the players", statesToCompare.equals(model.getStates()));
         } catch (IOException e1) {

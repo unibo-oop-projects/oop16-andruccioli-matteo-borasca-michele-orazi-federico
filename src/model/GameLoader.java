@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
@@ -39,12 +40,18 @@ public final class GameLoader {
     private static final int UNDEFINED_REGION_TO = 6;
     private boolean alreadyCalled = false;
     private Set<State> statesSet;
-    private Set<Region> regionSet;
+    private Set<Region> regionsSet;
     private CircularList<Player> playersList;
 
     private static final GameLoader SINGLETON = new GameLoader();
 
-    private GameLoader() { }
+    private GameLoader() {
+        this.statesSet = new TreeSet<>((State st1, State st2) -> {
+                                                    Random rand = new Random();
+                                                    return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
+                                                });
+        this.regionsSet = new HashSet<>();
+    }
 
     /**
      * @return the singleton object.
@@ -67,6 +74,8 @@ public final class GameLoader {
         if (this.alreadyCalled) {
             throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
         }
+        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         this.alreadyCalled = true;
 
         Set<String> statesNames = new HashSet<>();
@@ -88,22 +97,17 @@ public final class GameLoader {
 
         //Regions creation.
         Map<String, Integer> regionBonus = new HashMap<>();
-        this.regionSet = new HashSet<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getRegionsInitFile())))) {
             regionBonus = reader.lines().map(l -> l.split(":")).collect(Collectors.toMap(e -> e[0], e -> Integer.parseInt(e[1])));
             for (String regionName : regionsNames) {
-                this.regionSet.add(new RegionImpl(regionName, regionBonus.get(regionName)));
+                this.regionsSet.add(new RegionImpl(regionName, regionBonus.get(regionName)));
             }
         }
 
         //States creation.
-        this.statesSet = new TreeSet<>((State st1, State st2) -> {
-                                                            Random rand = new Random();
-                                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
-                                                        });
         for (String state: statesNames) {
             String regionName = stateRegion.get(state);
-            for (Region region : this.regionSet) {
+            for (Region region : this.regionsSet) {
                 if (region.getName().equals(regionName)) {
                     State st = new StateImpl(state, region);
                     st.addTanks(1);
@@ -118,8 +122,8 @@ public final class GameLoader {
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getAimManagerInitFile())))) {
              info = reader.lines().map(l -> l.split(":")).map(in -> {
                              Set<Region> tuple = new HashSet<>();
-                             tuple.add(this.regionSet.stream().filter(e -> e.getName().equals(in[0])).findFirst().get());
-                             tuple.add(this.regionSet.stream().filter(e -> e.getName().equals(in[1])).findFirst().get());
+                             tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[0])).findFirst().get());
+                             tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[1])).findFirst().get());
                              return tuple;
                              }).collect(Collectors.toCollection(ArrayList::new));
         }
@@ -127,18 +131,36 @@ public final class GameLoader {
         this.playersList = this.initializePlayerList(playersInfo);
         this.statesAssignement();
 
-        this.initializeManagers(info, mapType);
+        this.initializeManagers();
+        AimManager.getInstance().init(info.subList(0, DEFINED_REGION_TO), info.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
+                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList);
+        BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
  
-        return new ModelImpl(this.playersList, this.statesSet);
+        return new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
     }
 
-//    public Model loadGame(File f) {
-//       if (this.alreadyCalled) {
-//          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
-//       }
-//       this.alreadyCalled=true;
-//       return new ModelImpl();
-//    }
+    /**
+     * Loads a game previously saved.
+     * @param path
+     *            the path for the file to load.
+     * @return a {@link Model} already initialized.
+     */
+    public Model loadGame(final String path) {
+       if (this.alreadyCalled) {
+          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+       }
+       Objects.requireNonNull(path);
+       this.alreadyCalled = true;
+
+       ModelMemento memento = LoadingManager.getInstance().loadGame(path);
+       this.playersList = memento.getPlayers();
+       this.statesSet = memento.getStates();
+       this.regionsSet = memento.getRegions();
+       this.initializeManagers();
+       AimManager.getInstance().recovery(this.playersList);
+       BonusCardManager.getInstance().recovery(memento.getCards());
+       return new ModelImpl(this.playersList, this.statesSet, memento.getRegions());
+    }
 
     /**
      * Restores the flag to the initial state. This method can be called if a player decides 
@@ -146,14 +168,16 @@ public final class GameLoader {
      */
     public void gameClosed() {
         this.alreadyCalled = false;
+        this.statesSet = new TreeSet<>((State st1, State st2) -> {
+                                            Random rand = new Random();
+                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
+                                        });
+        this.regionsSet = new HashSet<>();
     }
 
-    private void initializeManagers(final List<Set<Region>> aimManagerInfo, final MapType mapType) {
+    private void initializeManagers() {
         AttackManager.getInstance().init(this.playersList);
         DeployManager.getInstance().init(this.playersList);
-        AimManager.getInstance().init(aimManagerInfo.subList(0, DEFINED_REGION_TO), aimManagerInfo.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
-                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList);
-        BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
     }
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
