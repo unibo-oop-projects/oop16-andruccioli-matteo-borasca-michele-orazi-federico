@@ -7,6 +7,7 @@ import model.player.Player;
 import model.region.Region;
 import model.state.State;
 import utils.CircularList;
+import utils.Log;
 
 /**
  * 
@@ -68,9 +69,12 @@ public final class DeployManager {
                 throw new IllegalArgumentException("Invalid states.");
             }
         }
+        String temp = this.players.getHead().getName() + " added: ";
         for (final Pair<State, Integer> p : choice) {
             p.getKey().addTanks(p.getValue());
+            temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
         }
+        Log.getLog().send(temp.substring(0, temp.lastIndexOf(',')));
         if (AimManager.getInstance().checkWin()) {
             throw new GameOverException(this.players.getHead().getName());
         }
@@ -118,6 +122,8 @@ public final class DeployManager {
         } else {
             throw new IllegalArgumentException("Invalid arguments");
         }
+        Log.getLog().send(this.players.getHead().getName() + " has moved " + nTanks 
+                          + " tanks from " + from.getName() + " to " + to.getName() + ".");
     }
 
     /**
@@ -139,6 +145,8 @@ public final class DeployManager {
         } else {
             evaluateTanks();
         }
+        Log.getLog().send(this.players.getHead().getName() + " has " + this.players.getHead().getTanksToDeploy() 
+                          + " tanks to deploy this turn.");
     }
 
     private void evaluateTanks() {
