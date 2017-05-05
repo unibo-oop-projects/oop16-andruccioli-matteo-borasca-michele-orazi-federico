@@ -59,6 +59,9 @@ public class StateImpl implements State {
         if (nTanks <= 0) {
             throw new IllegalArgumentException("nTank must be positive");
         }
+        if (nTanks > this.nTanks) {
+            throw new IllegalArgumentException("can't destroy more tanks than num of tanks on this state");
+        }
         this.nTanks -= nTanks;
     }
 
