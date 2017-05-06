@@ -40,11 +40,13 @@ public class ModelImpl implements Model {
     @Override
     public void reorganize() {
         this.players.setHead(0);
+        this.actualPlayer = this.players.getHead();
     }
 
     @Override
     public void shiftPlayer() {
         this.players.shift();
+        this.actualPlayer = this.players.getHead();
     }
 
     @Override
