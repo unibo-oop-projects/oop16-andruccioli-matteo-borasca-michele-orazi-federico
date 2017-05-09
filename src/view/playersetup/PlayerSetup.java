@@ -24,8 +24,16 @@ import view.ViewImpl;
 
 /**
  * 
- * This class is responsible of the creation of player list (on user interaction).
- *
+ * PlayerSetup is a class containing start() method that start the player selection view.
+ * This class includes all components of GUI, such as:
+ * <ul>
+ * <li>The HBox containing all nodes responsible of defining all player properties (name, color, type), 
+ * <li>The players table in which are displayed all players that will actually play the game
+ * <li>The StackPane containing map chooser and @see #startGame button
+ * </ul>
+ * <p>
+ *  @see AddDataPanel
+ *  @see PlayersTable
  */
 public class PlayerSetup extends Application {
 
@@ -93,6 +101,12 @@ public class PlayerSetup extends Application {
         stage.show();
     }
 
+
+    private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
+        root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI, value)));
+        playerView.refresh();
+    }
+
     private void registerAddBtnListener() {
         addDataPane.getAddBtn().setOnMouseClicked(e -> {
             if (!(addDataPane.getTextField().getText().isEmpty()) && addDataPane.getColorPicker().getColor().isPresent()) {
@@ -137,11 +151,6 @@ public class PlayerSetup extends Application {
         });
     }
 
-    private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
-        root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI, value)));
-        playerView.refresh();
-    }
-
     private void registerRemovePlayerListener() {
         root.getChildren().addListener((ListChangeListener<? super TreeItem<TempPlayer>>) c -> {
             while (c.next()) {
@@ -151,11 +160,5 @@ public class PlayerSetup extends Application {
                 }
             }
         });
-    }
-
-  //To Be Removed...
-    public static void main(String[] args) {
-        Application.launch(args);
-
     }
 }

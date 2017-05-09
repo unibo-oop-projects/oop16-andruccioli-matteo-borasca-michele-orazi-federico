@@ -12,10 +12,19 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
+
 /**
  * 
- * TODO Javadoc comment.
- *
+ * Class container for all controls that permit a user to choose player properties. It contains:
+ * <ul>
+ * <li>A {@link #nameField}.
+ * <li>A {@link #colorPicker}.
+ * <li>A {@link #isAICheckBox}.
+ * <li>And {@link #addBtn}.
+ * </ul>
+ * <p>
+ * Extends HBox. 
+ * 
  */
 public class AddDataPanel extends HBox {
 

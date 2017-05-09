@@ -9,7 +9,7 @@ import utils.enumerations.Color;
 
 /**
  * 
- * Class that represent a custom impl of a button.
+ * It's a rounded button that make user choose a color. It's used in {@link ColorPicker} popup.
  *
  */
 public class ColorBtn extends JFXButton {
@@ -21,14 +21,13 @@ public class ColorBtn extends JFXButton {
      * Class constructor.
      * 
      * @param bkgColor
-     *                  Button's backgroud color.
+     *                  Button's background color.
      * 
      * @param value
      *                  Button's color value.
      * 
      */
     public ColorBtn(final Paint bkgColor, final Color value) {
-        super();
         this.setBackground(new Background(new BackgroundFill(bkgColor, null, null)));
         this.setValue(value);
     }

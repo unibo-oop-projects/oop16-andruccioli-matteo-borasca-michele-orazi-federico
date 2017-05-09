@@ -5,7 +5,10 @@ import utils.enumerations.MapType;
 
 /**
  * 
- * Custom label with linked a MapType value.
+ * Custom label that display in map chooser a map.
+ * Each map is linked with his specified {@link MapType}.
+ * <p>
+ * @see MapType
  *
  */
 public final class Map extends Label {
@@ -47,7 +50,7 @@ public final class Map extends Label {
 
     /**
      * 
-     * Static method taht returns classic map.
+     * Static method that returns classic map.
      * 
      * @return
      *          Risk classic map.

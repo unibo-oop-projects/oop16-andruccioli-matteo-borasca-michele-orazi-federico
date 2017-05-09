@@ -17,12 +17,17 @@ import javafx.scene.layout.TilePane;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
-import javafx.util.Pair;
 import utils.enumerations.Color;
 
 /**
  * 
- * Javadoc comment.
+ * This class displays the button responsible of picking a color to be assigned to a player. 
+ * It has controls that its impossible choose the same color twice.
+ * <p>
+ * It is used in AddDataPanel. Extends a HBox.
+ * <p>
+ * @see HBox
+ * @see AddDataPanel
  *
  */
 public class ColorPicker extends HBox {
@@ -37,17 +42,12 @@ public class ColorPicker extends HBox {
     private static final int INSETS = 7;
     private static final int SPACING = 15;
     private static final int RECT_ARC_SIZE = 8;
-    private static final List<Pair<Paint, Color>> COLOR_LIST = new ArrayList<>(Arrays.asList(new Pair<>(Paint.valueOf("#303F9F"), Color.BLUE),
-                                                                                             new Pair<>(Paint.valueOf("#C2185B"), Color.PURPLE), 
-                                                                                             new Pair<>(Paint.valueOf("#FDD835"), Color.YELLOW),
-                                                                                             new Pair<>(Paint.valueOf("#388E3C"), Color.GREEN),
-                                                                                             new Pair<>(Paint.valueOf("#000000"), Color.BLACK),
-                                                                                             new Pair<>(Paint.valueOf("#D32F2F"), Color.RED)));
+    private static final List<Color> COLOR_LIST = new ArrayList<>(Arrays.asList(Color.BLUE, Color.PURPLE, Color.YELLOW, Color.GREEN, Color.BLACK, Color.RED));
     private static final List<ColorBtn> BUTTON_LIST = new ArrayList<>();
 
     /**
      * 
-     * CLass constructor.
+     * Class constructor.
      * 
      */
     public ColorPicker() {
@@ -69,7 +69,7 @@ public class ColorPicker extends HBox {
         colorPickerBtn.setOnAction((e)-> popup.show(this, PopupVPosition.TOP, PopupHPosition.LEFT));
 
         for (int i = 0; i < N_COLOR; i++) {
-            final ColorBtn bt = new ColorBtn(COLOR_LIST.get(i).getKey(), COLOR_LIST.get(i).getValue());
+            final ColorBtn bt = new ColorBtn(COLOR_LIST.get(i).getPaint(), COLOR_LIST.get(i));
             BUTTON_LIST.add(bt);
             bt.setShape(new Circle(4));
             bt.setOnAction(e -> {
@@ -130,21 +130,21 @@ public class ColorPicker extends HBox {
         BUTTON_LIST.stream().filter(p -> p.getValue().equals(color)).findFirst().ifPresent(o ->o.setDisable(false));
     }
 
-    private void setColor(final Optional<Paint> color) {
-        ColorPicker.color = color;
-        this.colorViewer.setFill(color.isPresent() ? color.get() : javafx.scene.paint.Color.TRANSPARENT);
-    }
-
     /**
      * 
      * Getter of color value.
      * 
      * @return
-     *          Return button's color value.
+     *          Return button's Color value.
      * 
      */
     public Optional<Color> getValue() {
         return value;
+    }
+
+    private void setColor(final Optional<Paint> color) {
+        ColorPicker.color = color;
+        this.colorViewer.setFill(color.isPresent() ? color.get() : javafx.scene.paint.Color.TRANSPARENT);
     }
 
     private void setValue(final Optional<Color> value) {
