@@ -2,6 +2,7 @@ package controller;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
@@ -48,6 +49,7 @@ public final class ControllerImpl implements Controller {
     public void endTurn() {
         this.model.get().shiftPlayer();
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
+        this.model.get().autoSave();
         this.view.get().updateInfoPlayer();
         this.initBattle();
     }
@@ -59,6 +61,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initialization(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
+        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         try {
             this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
         } catch (IOException e) {
@@ -77,11 +81,13 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void registerModel(final Model model) {
+        Objects.requireNonNull(model, "ERROR: NullPointerException, model required non-null.");
         this.model = Optional.of(model);
     }
 
     @Override
     public void registerView(final View view) {
+        Objects.requireNonNull(view, "ERROR: NullPointerException, view required non-null.");
         this.view = Optional.of(view);
     }
 
@@ -96,17 +102,33 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void tanksToMove(final StateInfo source, final StateInfo destination, final int tanksNumber) {
+        Objects.requireNonNull(source, "ERROR: NullPointerException, source required non-null.");
+        Objects.requireNonNull(destination, "ERROR: NullPointerException, destination required non-null.");
         StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
         this.checkStates(source, destination, tanksNumber);
     }
-    
+
+    @Override
+    public void saveOnFile(final String fileName) {
+        this.model.get().saveOnFile(fileName);
+    }
+
+    @Override
+    public void loadGameFromFile(final String fileName) {
+        Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
+        GameLoader.getGameLoader().loadGame(fileName);
+    }
+
     @Override
     public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
+        Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
         new TanksAnalyst(this.model.get(), this.view.get(), choice).start();
     }
 
     @Override
     public void checkStates(final StateInfo source, final StateInfo destination, final int tanksNumber) {
+        Objects.requireNonNull(source, "ERROR: NullPointerException, source required non-null.");
+        Objects.requireNonNull(destination, "ERROR: NullPointerException, destination required non-null.");
         new StatesAnalyst(this.model.get(), this.view.get(), source, destination, tanksNumber).start();
     }
 

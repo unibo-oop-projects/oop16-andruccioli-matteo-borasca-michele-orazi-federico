@@ -104,4 +104,18 @@ public interface SurrogateController {
      */
     void tanksToMove(StateInfo from, StateInfo where, int tanksNumber);
 
+    /**
+     * Saves the current game info on a file with the specified name.
+     * @param fileName
+     *                the name of the file. If null or empty the system will give it an automatic name.
+     */
+    void saveOnFile(String fileName);
+
+    /**
+     * Loads a game previously saved.
+     * @param fileName
+     *                the name of the file.
+     */
+    void loadGameFromFile(String fileName);
+
 }
