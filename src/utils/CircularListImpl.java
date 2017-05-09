@@ -24,7 +24,7 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
      * The constructor of the circular list.
      * 
      * @param list
-     *          The list to convert to circular list.
+     *            The list to convert to circular list.
      */
     public CircularListImpl(final List<E> list) {
         super(list);

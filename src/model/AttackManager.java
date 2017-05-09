@@ -29,6 +29,7 @@ public final class AttackManager {
     private int defenderTanks;
     private boolean conquered;
     private boolean initialized;
+    private boolean getCard;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
 
@@ -40,6 +41,7 @@ public final class AttackManager {
         this.lastDiceRoll = new ArrayList<>();
         this.conquered = false;
         this.initialized = false;
+        this.getCard = false;
     }
 
     /**
@@ -98,11 +100,15 @@ public final class AttackManager {
             || attacker.availableTanks() == 0) {
                 throw new IllegalArgumentException("Invalid arguments.");
         } else {
-            reset();
-            if (!this.attackingPlayer.equals(attacker.getPlayer())) {
+            if (this.attacker != null) {
+                if (!this.attackingPlayer.equals(attacker.getPlayer())) {
+                    this.attackingPlayer = attacker.getPlayer();
+                    this.getCard = false;
+                }
+            } else {
                 this.attackingPlayer = attacker.getPlayer();
-                this.conquered = false;
             }
+            reset();
             this.defendingPlayer = defender.getPlayer();
             this.attacker = attacker;
             this.defender = defender;
@@ -130,7 +136,6 @@ public final class AttackManager {
             throw new IllegalArgumentException("Not enough tanks.");
         } else {
             this.attacker.moveTanks(this.defender, nTanks);
-            this.conquered = false;
         }
         Log.getLog().send(getCurrentPlayer().getName() + " moved after the attack " + nTanks 
                           + " tanks from " + this.attacker.getName() + " to " + this.defender.getName());
@@ -227,12 +232,13 @@ public final class AttackManager {
         this.defender.getPlayer().removeState(this.defender);
         this.attackingPlayer.addState(this.defender);
         this.attacker.moveTanks(this.defender, this.attackerTanks);
-        if (defender.getRegion().checkOwner(getCurrentPlayer())) {
-            getCurrentPlayer().getRegions().add(this.defender.getRegion());
+        if (this.defender.getRegion().checkOwner(getCurrentPlayer())) {
+            getCurrentPlayer().addRegion(this.defender.getRegion());
         }
-        if (!this.conquered) {
+        this.conquered = true;
+        if (!this.getCard) {
             BonusCardManager.getInstance().addRandomBonusCardTo(getCurrentPlayer());
-            this.conquered = true;
+            this.getCard = true;
         }
         if (this.defendingPlayer.getStates().isEmpty()) {
             playerConquered();
@@ -243,6 +249,7 @@ public final class AttackManager {
     }
 
     private void reset() {
+        this.conquered = false;
         this.lastDiceRoll.clear();
         this.attacker = null;
         this.defender = null;

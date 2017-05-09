@@ -67,4 +67,5 @@ public interface CircularList<E> extends Serializable, Iterable<E> {
      * @return A stream of this object list.
      */
     Stream<E> stream();
+
 }
