@@ -80,14 +80,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void registerModel(final Model model) {
-        Objects.requireNonNull(model, "ERROR: NullPointerException, model required non-null.");
-        this.model = Optional.of(model);
-    }
-
-    @Override
     public void registerView(final View view) {
-        Objects.requireNonNull(view, "ERROR: NullPointerException, view required non-null.");
         this.view = Optional.of(view);
     }
 
@@ -116,7 +109,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadGameFromFile(final String fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
-        GameLoader.getGameLoader().loadGame(fileName);
+        this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
     }
 
     @Override
@@ -148,6 +141,10 @@ public final class ControllerImpl implements Controller {
 
     private void startBeginingTurnDeployment() {
         new TanksDealer(this.model.get(), this.view.get()).start();
+    }
+
+    private void registerModel(final Model model) {
+        this.model = Optional.of(model);
     }
 
 }

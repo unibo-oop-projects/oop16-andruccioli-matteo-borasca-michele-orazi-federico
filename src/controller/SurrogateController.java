@@ -5,7 +5,6 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.Model;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -65,15 +64,6 @@ public interface SurrogateController {
      * Starts the {@link BattleManager} thread that starts the battle.
      */
     void initBattle();
-
-    /**
-     * Registers a new model to be controlled.
-     * If a new model is recorded while another model already exits, the second model will overwrite the first.
-     * 
-     * @param model
-     *             represents the model to be registered.
-     */
-    void registerModel(Model model);
 
     /**
      * Registers a new view to be controlled (pattern Observer).
