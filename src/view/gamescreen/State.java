@@ -9,7 +9,7 @@ import view.ViewImpl;
 
 /**
  * 
- * Class representation of a state.
+ * Class representation of a state. It has packed an Icon and a Tooltip.
  * Extends SVGPath
  *
  */
@@ -48,6 +48,7 @@ public class State extends SVGPath {
     private void setStateRef(final String stateName) {
         this.stateRef = ViewImpl.getIstance().getStateList().stream().filter(state -> state.getName().equalsIgnoreCase(stateName)).findFirst().get();
     }
+
     /**
      * 
      * Color getter.
@@ -86,10 +87,10 @@ public class State extends SVGPath {
 
     /**
      * 
-     * Owner getter.
+     * Tanks getter.
      * 
      * @return
-     *          Return the owner of current state.
+     *          Return the number of tanks in the current state.
      * 
      */
     public int getTanks() {
@@ -98,7 +99,7 @@ public class State extends SVGPath {
 
     /**
      * 
-     * Stateinfo reference getter.
+     * StateInfo reference getter.
      * 
      * @return
      *          StateInfo reference from model.
@@ -122,7 +123,7 @@ public class State extends SVGPath {
 
     /**
      * 
-     * tank icon setter.
+     * Tank icon setter.
      * 
      * @param icon
      *              Object to be set as icon.
@@ -130,14 +131,24 @@ public class State extends SVGPath {
     public void setIcon(final TankIcon icon) {
         this.icon = icon;
     }
-
+ 
     /**
      * 
-     * Update tanks to be displayed inside TankIcon.
+     * Update tanks (number and color) displayed inside TankIcon.
      * 
      */
     public void updateTankIcon() {
-        getIcon().setTanks(stateRef.getTanks());
+        getIcon().setTanks(getStateRef().getTanks());
+        getIcon().setColor(getStateRef().getPlayer().getColor().getPaint());
+    }
+
+    /**
+     * 
+     * Updates badge icon value.
+     * 
+     */
+    public void updateBadge() {
+        getIcon().getBadge().setText(String.valueOf(Integer.parseInt(getIcon().getBadge().getText())));
     }
 
 }
