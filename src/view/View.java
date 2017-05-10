@@ -6,6 +6,7 @@ import java.util.Set;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
+import utils.CircularList;
 
 /**
  * 
@@ -25,14 +26,14 @@ public interface View {
      * 
      * Set the reference to playerList and stateList.
      * 
-     * @param playerList
+     * @param circularList
      *                      List of players of the current game.
      *
-     *@param stateList
+     *@param set
      *                      List of all states.
      * 
      */
-    void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList);
+    void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set);
 
     /**
      * 
@@ -71,7 +72,7 @@ public interface View {
      *                   List of pair with State selected by AI linked with the number of tanks to add in it.
      * 
      */
-    void updateStates(final List<Pair<StateInfo, Integer>> assignment);
+    void updateStates(final List<StateInfo> assignment);
 
     /**
      * 
