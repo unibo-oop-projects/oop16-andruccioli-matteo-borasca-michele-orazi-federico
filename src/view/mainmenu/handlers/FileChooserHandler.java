@@ -21,14 +21,14 @@ import view.ViewImpl;
  */
 public class FileChooserHandler implements EventHandler<MouseEvent> {
 
-    private static final String DEFAULT_PATH = System.getProperty("user.home") + "/.risk";
+    private static final String DEFAULT_PATH = System.getProperty("user.home") + File.separator + ".risk";
 
     @Override
     public void handle(final MouseEvent e) {
         final FileChooser  fileChooser = new FileChooser();
 
         fileChooser.setTitle("Load a game:");
-        fileChooser.setInitialDirectory(Files.notExists(Paths.get(DEFAULT_PATH), LinkOption.NOFOLLOW_LINKS) ? new File(System.getProperty("user.home")) : new File(System.getProperty(DEFAULT_PATH)));
+        fileChooser.setInitialDirectory(Files.notExists(Paths.get(DEFAULT_PATH), LinkOption.NOFOLLOW_LINKS) ? new File(System.getProperty("user.home")) : new File(DEFAULT_PATH));
 
         /* Defining files type restriction */
         final FileChooser.ExtensionFilter extFilterRSK = new ExtensionFilter("RSK files (*.rsk)", "*.RSK");
