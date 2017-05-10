@@ -69,7 +69,7 @@ public class ColorPicker extends HBox {
         colorPickerBtn.setOnAction((e)-> popup.show(this, PopupVPosition.TOP, PopupHPosition.LEFT));
 
         for (int i = 0; i < N_COLOR; i++) {
-            final ColorBtn bt = new ColorBtn(COLOR_LIST.get(i).getPaint(), COLOR_LIST.get(i));
+            final ColorBtn bt = new ColorBtn(COLOR_LIST.get(i));
             BUTTON_LIST.add(bt);
             bt.setShape(new Circle(4));
             bt.setOnAction(e -> {

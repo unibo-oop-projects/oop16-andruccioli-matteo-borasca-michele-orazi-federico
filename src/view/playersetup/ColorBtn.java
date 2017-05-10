@@ -2,9 +2,10 @@ package view.playersetup;
 
 import com.jfoenix.controls.JFXButton;
 
+import javafx.geometry.Insets;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
-import javafx.scene.paint.Paint;
+import javafx.scene.layout.CornerRadii;
 import utils.enumerations.Color;
 
 /**
@@ -20,16 +21,13 @@ public class ColorBtn extends JFXButton {
      * 
      * Class constructor.
      * 
-     * @param bkgColor
-     *                  Button's background color.
-     * 
-     * @param value
-     *                  Button's color value.
+     * @param color
+     *              Button color value.
      * 
      */
-    public ColorBtn(final Paint bkgColor, final Color value) {
-        this.setBackground(new Background(new BackgroundFill(bkgColor, null, null)));
-        this.setValue(value);
+    public ColorBtn(final Color color) {
+        this.setBackground(new Background(new BackgroundFill(color.getPaint(), CornerRadii.EMPTY, Insets.EMPTY)));
+        this.setValue(color);
     }
 
     private void setValue(final Color value) {
