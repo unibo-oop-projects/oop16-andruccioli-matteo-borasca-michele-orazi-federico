@@ -1,0 +1,153 @@
+package tests.model;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.junit.Test;
+
+import model.CareMementoTaker;
+import model.LoadingManager;
+import model.Model;
+import model.ModelImpl;
+import model.ModelMemento;
+import model.player.Player;
+import model.player.PlayerImpl;
+import model.region.Region;
+import model.region.RegionImpl;
+import model.state.State;
+import model.state.StateImpl;
+import utils.CircularList;
+import utils.CircularListImpl;
+import utils.enumerations.Color;
+import utils.enumerations.ControlType;
+
+/**
+ * Tests {@link model.Model}.
+ */
+public class TestModelImpl {
+
+    private static final int ASIA_BONUS = 7;
+    private static final int EUROPE_NAMERICAS_BONUS = 5;
+    private static final int AFRICA_BONUS = 3;
+    private static final int SAMERICA_OCEANIA_BONUS = 2;
+
+    private CircularList<Player> playersList = new CircularListImpl<>(new ArrayList<>(Arrays.asList(new PlayerImpl("Tom Cruise", Color.RED, ControlType.HUMAN, 0),
+            new PlayerImpl("Nicolas Cage", Color.RED, ControlType.HUMAN, 0),
+            new PlayerImpl("Scarlett Johansson", Color.RED, ControlType.HUMAN, 0),
+            new PlayerImpl("Ian McKellen", Color.RED, ControlType.HUMAN, 0),
+            new PlayerImpl("Emma Watson", Color.RED, ControlType.HUMAN, 0))));
+    private Set<Region> regionsSet = new HashSet<>(Arrays.asList(new RegionImpl("Asia", ASIA_BONUS),
+            new RegionImpl("North America", EUROPE_NAMERICAS_BONUS),
+            new RegionImpl("Europe", EUROPE_NAMERICAS_BONUS),
+            new RegionImpl("Africa", AFRICA_BONUS),
+            new RegionImpl("South America", SAMERICA_OCEANIA_BONUS),
+            new RegionImpl("Oceania", SAMERICA_OCEANIA_BONUS)));
+    private Set<State> statesSet = new HashSet<>(Arrays.asList(new StateImpl("Nottingham", this.regionsSet.stream().filter(e -> e.getName() == "Oceania").findFirst().get()),
+            new StateImpl("Gotham city", this.regionsSet.stream().filter(e -> e.getName() == "North America").findFirst().get()),
+            new StateImpl("Cloud City", this.regionsSet.stream().filter(e -> e.getName() == "Africa").findFirst().get()),
+            new StateImpl("Zootropolis", this.regionsSet.stream().filter(e -> e.getName() == "South America").findFirst().get()),
+            new StateImpl("Hill Valley", this.regionsSet.stream().filter(e -> e.getName() == "North America").findFirst().get()),
+            new StateImpl("Hogsmeade", this.regionsSet.stream().filter(e -> e.getName() == "Europe").findFirst().get()),
+            new StateImpl("Toontown", this.regionsSet.stream().filter(e -> e.getName() == "Asia").findFirst().get()),
+            new StateImpl("Springfield", this.regionsSet.stream().filter(e -> e.getName() == "North America").findFirst().get())));
+
+    /**
+     * Tests {@link model.Model#getPlayers()} and {@link model.Model#getStates()} methods.
+     * Checks that the arguments passed in input are maintained the same in the output.
+     */
+    @Test
+    public void testArgumentsConsistency() {
+        Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+        assertTrue("Incoherence with players lists", this.playersList.equals(model.getPlayers()));
+        assertTrue("Incoherence with states sets", this.statesSet.equals(model.getStates()));
+        Set<Region> regionsToCompare = model.getStates().stream().map(e -> e.getRegion()).collect(Collectors.toSet());
+        assertTrue("Incoherence with regions sets", regionsToCompare.equals(this.regionsSet));
+    }
+
+    /**
+     * Tests {@link model.Model#shiftPlayer()}, {@link model.Model#reorganize()} and {@link model.Model#getActualPlayer()} methods.
+     */
+    @Test
+    public void testOperationsOnPlayersList() {
+        List<Player> playersListClone = new ArrayList<>();
+        this.playersList.forEach(e -> playersListClone.add(e));
+        Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+
+        model.shiftPlayer();
+        assertFalse("Shift of players list doesn't work", playersListClone.get(0).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(1).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(1).equals(model.getActualPlayer()));
+        model.shiftPlayer();
+        assertFalse("Shift of players list doesn't work", playersListClone.get(1).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(2).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(2).equals(model.getActualPlayer()));
+        model.shiftPlayer();
+        model.shiftPlayer();
+        model.shiftPlayer();
+        assertFalse("Shift of players list doesn't work", playersListClone.get(4).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(0).equals(model.getPlayers().getHead()));
+        assertTrue("Shift of players list doesn't work", playersListClone.get(0).equals(model.getActualPlayer()));
+
+        model.shiftPlayer();
+        model.shiftPlayer();
+        model.reorganize();
+        assertFalse("Reorganization of players list doesn't work", playersListClone.get(2).equals(model.getPlayers().getHead()));
+        assertTrue("Reorganization of players list doesn't work", playersListClone.get(0).equals(model.getPlayers().getHead()));
+        assertTrue("Reorganization of players list doesn't work", playersListClone.get(0).equals(model.getActualPlayer()));
+    }
+
+    /**
+     * Tests {@link model.Model#autoSave()} and {@link model.Model#saveOnFile(String)} methods.
+     */
+    @Test
+    public void testSavingGame() {
+        Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+
+        model.shiftPlayer();
+        model.shiftPlayer();
+        model.autoSave();
+        ModelMemento memento = CareMementoTaker.getInstance().getMemento();
+        CircularList<Player> playersListToCompare = memento.getPlayers();
+        Set<Region> regionsSetToCompare = memento.getRegions();
+        Set<State> statesSetToCompare = memento.getStates();
+        assertTrue("There is no match between the players lists", model.getPlayers().equals(playersListToCompare));
+        assertTrue("There is no match between the regions sets", this.regionsSet.equals(regionsSetToCompare));
+        assertTrue("There is no match between the states sets", model.getStates().equals(statesSetToCompare));
+
+        model.shiftPlayer();
+        //These checks must be true because the real save of the list has not been make yet.
+        assertTrue("There is no match between the first players of the players lists", model.getPlayers().getHead().equals(playersListToCompare.getHead()));
+        model.reorganize();
+        assertTrue("There is no match between the first players of the players lists", model.getPlayers().getHead().equals(playersListToCompare.getHead()));
+
+        model.shiftPlayer();
+        model.shiftPlayer();
+        model.saveOnFile("pippo");
+        ModelMemento mementoLoaded = LoadingManager.getInstance().loadGame("pippo");
+        List<String> playersNames = model.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toList());
+        List<Color> playersColors = model.getPlayers().stream().map(e -> e.getColor()).collect(Collectors.toList());
+        List<ControlType> playersControlType = model.getPlayers().stream().map(e -> e.playerType()).collect(Collectors.toList());
+        List<Integer> playersTanksToDeploy = model.getPlayers().stream().map(e -> e.getTotalTanksToDeploy()).collect(Collectors.toList());
+        Set<String> statesNames = model.getStates().stream().map(e -> e.getName()).collect(Collectors.toSet());
+        Set<String> regionsNames = this.regionsSet.stream().map(e -> e.getName()).collect(Collectors.toSet());
+        //In these checks the list is loaded thus the objects where the information is placed are different but
+        //the content of those objects is the same.
+        assertFalse("Wrong correspondence between players lists", model.getPlayers().equals(mementoLoaded.getPlayers()));
+        assertFalse("Wrong correspondence between states sets", model.getStates().equals(mementoLoaded.getStates()));
+        assertFalse("Wrong correspondence between regions sets", this.regionsSet.equals(mementoLoaded.getRegions()));
+        mementoLoaded.getPlayers().forEach(e -> assertTrue("Wrong correspondence between players name lists", playersNames.contains(e.getName())));
+        mementoLoaded.getPlayers().forEach(e -> assertTrue("Wrong correspondence between players color lists", playersColors.contains(e.getColor())));
+        mementoLoaded.getPlayers().forEach(e -> assertTrue("Wrong correspondence between players control type lists", playersControlType.contains(e.playerType())));
+        mementoLoaded.getPlayers().forEach(e -> assertTrue("Wrong correspondence between players tanks to deploy lists", playersTanksToDeploy.contains(e.getTotalTanksToDeploy())));
+        mementoLoaded.getStates().forEach(e -> assertTrue("Wrong correspondence between states name lists", statesNames.contains(e.getName())));
+        mementoLoaded.getRegions().forEach(e -> assertTrue("Wrong correspondence between regions name lists", regionsNames.contains(e.getName())));
+    }
+
+}

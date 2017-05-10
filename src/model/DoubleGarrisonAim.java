@@ -48,4 +48,9 @@ public class DoubleGarrisonAim extends AbstractStateAim {
         return checkNumTanksOnStates();
     }
 
+    @Override
+    public String toString() {
+        return "Conquer " + super.getNumStates() + "states and defend those with " + TANKS_ON_EACH_STATE + " tanks";
+    }
+
 }

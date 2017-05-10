@@ -84,6 +84,8 @@ public class AimFactoryImpl implements AimFactory {
                 this.aimList.add(AimLabel.SA);
             }
             this.initialized = true;
+        } else {
+            throw new IllegalStateException("AimFactory already initialized");
         }
 
     }
@@ -111,10 +113,10 @@ public class AimFactoryImpl implements AimFactory {
     @Override
     public Aim assignAim(final PlayerInfo player) {
         if (player == null) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("player must be a non null object");
         }
         if (!this.initialized) {
-            throw new IllegalStateException();
+            throw new IllegalStateException("init method must be called before");
         }
 
         final AimLabel label = drawAimType();

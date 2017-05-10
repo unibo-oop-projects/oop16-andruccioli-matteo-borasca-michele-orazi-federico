@@ -22,10 +22,11 @@ public class StateImpl implements State {
 
     /**
      * constructor for a state.
+     * 
      * @param name
-     *      name of the state
+     *            name of the state
      * @param associatedRegion
-     *      reference to the region associated with this state
+     *            reference to the region associated with this state
      */
     public StateImpl(final String name, final Region associatedRegion) {
         this.name = name;
@@ -47,16 +48,34 @@ public class StateImpl implements State {
 
     @Override
     public void addTanks(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
         this.nTanks += nTanks;
     }
 
     @Override
     public void destroyTanks(final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
+        if (nTanks > this.nTanks) {
+            throw new IllegalArgumentException("can't destroy more tanks than num of tanks on this state");
+        }
         this.nTanks -= nTanks;
     }
 
     @Override
     public void moveTanks(final State destination, final int nTanks) {
+        if (nTanks <= 0) {
+            throw new IllegalArgumentException("nTank must be positive");
+        }
+        if (destination == null) {
+            throw new IllegalArgumentException("destination must be a non null object");
+        }
+        if (nTanks > (this.nTanks - MINIMUM_NUM_OF_TANKS)) {
+            throw new IllegalArgumentException("Num of tanks destroyed out of bounds");
+        }
         this.nTanks -= nTanks;
         destination.addTanks(nTanks);
     }
@@ -73,20 +92,27 @@ public class StateImpl implements State {
 
     @Override
     public void addNeighbouringState(final Collection<State> states) {
+        if (states == null) {
+            throw new IllegalArgumentException("states must be non null");
+        }
+        if (states.isEmpty()) {
+            throw new IllegalArgumentException("states can't be empty");
+        }
         this.neighbouringStates.addAll(states);
     }
 
     @Override
     public void setPlayer(final Player player) {
-        this.owner = player; 
+        if (player == null) {
+            throw new IllegalArgumentException("player must be a non null object");
+        }
+        this.owner = player;
     }
 
     @Override
-    public int availableTanks() { 
+    public int availableTanks() {
         return (this.nTanks - MINIMUM_NUM_OF_TANKS);
     }
-
-
 
     @Override
     public String getName() {
@@ -98,4 +124,8 @@ public class StateImpl implements State {
         return this;
     }
 
+    @Override
+    public String toString() {
+        return "State: " + this.name + "  Owner: " + this.owner.toString() + "  nTanks: " + this.nTanks;
+    }
 }

@@ -1,4 +1,5 @@
 package model;
+
 /**
  * 
  * Class implementing the concept of BonusCard.
@@ -12,7 +13,7 @@ public class BonusCardImpl implements BonusCard {
     /**
      * 
      * @param type
-     *          type of bonus of this card.
+     *            type of bonus of this card.
      *
      */
     public BonusCardImpl(final Bonus type) {
@@ -26,4 +27,8 @@ public class BonusCardImpl implements BonusCard {
         return this.type;
     }
 
+    @Override
+    public String toString() {
+        return "Type: " + this.type.toString();
+    }
 }
