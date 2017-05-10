@@ -19,6 +19,8 @@ import view.dialogs.CloseGameDiag;
 /**
  * 
  * Gamescreen toolbar. Contains hamburger to open sidebar and a button to close the game.
+ * <p>
+ * @see PlayerInfoSidebar
  *
  */
 public class Toolbar extends HBox {

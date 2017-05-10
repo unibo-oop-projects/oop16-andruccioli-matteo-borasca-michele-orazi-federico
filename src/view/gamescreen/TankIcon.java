@@ -1,20 +1,24 @@
 package view.gamescreen;
 
+import com.jfoenix.controls.JFXBadge;
 import com.jfoenix.controls.JFXButton;
 
 import javafx.scene.control.ContentDisplay;
-import javafx.scene.image.ImageView;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Circle;
 
 /**
  * 
- * Tank icon that gives info about the number of available tanks in a state.
+ * Tank icon that gives info about the number of available tanks in a state and its owner.
  *
  */
 public class TankIcon extends JFXButton {
 
     private int tanks;
     private static final double SIZE = 64;
-    private static final String LOGO_PATH = "/images/logo.png";
+    private final Circle icon = new Circle(24);
+
+    private final JFXBadge badge = new JFXBadge(this);
 
     /**
      * 
@@ -26,10 +30,12 @@ public class TankIcon extends JFXButton {
      */
     public TankIcon(final State container) {
         this.setPrefSize(SIZE, SIZE);
-        this.setGraphic(new ImageView(getClass().getResource(LOGO_PATH).toExternalForm()));
+        this.setGraphic(icon);
         this.setContentDisplay(ContentDisplay.CENTER);
         this.setLayoutX(container.getLayoutBounds().getMinX() + container.getLayoutBounds().getWidth() / 2 - this.getPrefWidth() / 2);
         this.setLayoutY(container.getLayoutBounds().getMinY() + container.getLayoutBounds().getHeight() / 2 - this.getPrefHeight() / 2);
+ 
+        badge.setText(String.valueOf(0));
 
         container.setIcon(this);
         this.setText(String.valueOf(tanks));
@@ -46,5 +52,28 @@ public class TankIcon extends JFXButton {
     public void setTanks(final int tanks) {
         this.tanks = tanks;
         this.setText(String.valueOf(tanks));
+    }
+
+    /**
+     * 
+     * Update the color of the icon.
+     * 
+     * @param fill
+     *              Paint value.
+     * 
+     */
+    public void setColor(final Paint fill) {
+        icon.setFill(fill);
+    }
+
+    /**
+     * 
+     * Badge icon getter.
+     * 
+     * @return
+     *          State badge.
+     */
+    public JFXBadge getBadge() {
+        return badge;
     }
 }

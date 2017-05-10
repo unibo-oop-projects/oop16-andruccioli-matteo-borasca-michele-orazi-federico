@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
@@ -41,7 +42,7 @@ public final class GameLoader {
     private boolean alreadyCalled = false;
     private Set<State> statesSet;
     private Set<Region> regionsSet;
-    private CircularList<Player> playersList;
+    private Optional<CircularList<Player>> playersList;
 
     private static final GameLoader SINGLETON = new GameLoader();
 
@@ -51,6 +52,7 @@ public final class GameLoader {
                                                     return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
                                                 });
         this.regionsSet = new HashSet<>();
+        this.playersList = Optional.empty();
     }
 
     /**
@@ -128,15 +130,15 @@ public final class GameLoader {
                              }).collect(Collectors.toCollection(ArrayList::new));
         }
 
-        this.playersList = this.initializePlayerList(playersInfo);
+        this.playersList = Optional.of(this.initializePlayerList(playersInfo));
         this.statesAssignement();
 
         this.initializeManagers();
         AimManager.getInstance().init(info.subList(0, DEFINED_REGION_TO), info.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
-                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList);
+                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
         BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
  
-        return new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+        return new ModelImpl(this.playersList.get(), this.statesSet, this.regionsSet);
     }
 
     /**
@@ -153,13 +155,13 @@ public final class GameLoader {
        this.alreadyCalled = true;
 
        ModelMemento memento = LoadingManager.getInstance().loadGame(path);
-       this.playersList = memento.getPlayers();
+       this.playersList = Optional.of(memento.getPlayers());
        this.statesSet = memento.getStates();
        this.regionsSet = memento.getRegions();
        this.initializeManagers();
-       AimManager.getInstance().recovery(this.playersList);
+       AimManager.getInstance().recovery(this.playersList.get());
        BonusCardManager.getInstance().recovery(memento.getCards());
-       return new ModelImpl(this.playersList, this.statesSet, memento.getRegions());
+       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions());
     }
 
     /**
@@ -176,8 +178,8 @@ public final class GameLoader {
     }
 
     private void initializeManagers() {
-        AttackManager.getInstance().init(this.playersList);
-        DeployManager.getInstance().init(this.playersList);
+        AttackManager.getInstance().init(this.playersList.get());
+        DeployManager.getInstance().init(this.playersList.get());
     }
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
@@ -197,10 +199,10 @@ public final class GameLoader {
  
     private void statesAssignement() {
         for (State state : this.statesSet) {
-            this.playersList.getHead().addState(state);
-            this.playersList.shift();
+            this.playersList.get().getHead().addState(state);
+            this.playersList.get().shift();
         }
-        this.playersList.setHead(0);
+        this.playersList.get().setHead(0);
     }
 
 }

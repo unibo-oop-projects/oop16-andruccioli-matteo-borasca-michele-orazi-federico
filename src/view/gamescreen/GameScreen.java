@@ -5,25 +5,39 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import view.ViewImpl;
 
 /**
  * 
- * Class representation of the main program's View. 
+ * Class representation of the main program's View. It's the gameplay view, responsible of all user interaction 
+ * on world map or related view components. It contains:
+ * <ul>
+ * <li> {@link WorldMap}, displays the map
+ * <li> {@link Toolbar}, sideBar with info about players and states
+ * <li> {@link FooterInfoBox}, footer that contains all info regarding a battle
+ * </ul>
+ * <p>
  *
  */
 public class GameScreen extends Application {
 
+    private final WorldMap worldMap = new WorldMap();
+    private final Toolbar toolbar = new Toolbar();
+    private final FooterInfoBox footer = new FooterInfoBox();
+
     @Override
     public void start(final Stage stage) {
+        /* Register GameScreen in ViewImpl */
+        ViewImpl.getIstance().registerGameScreen(this);
+
         final BorderPane mainPane = new BorderPane();
         final Scene scene = new Scene(mainPane);
         scene.getStylesheets().add("/Style.css");
 
-        final WorldMap worldMap = new WorldMap();
-        final Toolbar toolbar = new Toolbar();
-        final FooterInfoBox footer = new FooterInfoBox();
+
         toolbar.registerComponents(worldMap);
         worldMap.registerStateListener(toolbar.getSideBar(), footer);
+        footer.registerBattlebtnListenr(worldMap.getSlider());
 
         mainPane.setCenter(worldMap);
         mainPane.setTop(toolbar);
@@ -31,15 +45,45 @@ public class GameScreen extends Application {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setFullScreen(true);
-        stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
+        //stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
         stage.show();
 
         mainPane.requestFocus();
     }
 
-    //To Be Removed
-    public static void main(String[] args) {
-        Application.launch(args);
+    /**
+     * 
+     * WorldMap getter.
+     * 
+     * @return
+     *          The object worldMap.
+     * 
+     */
+    public WorldMap getWorldMap() {
+        return worldMap;
     }
 
+    /**
+     * 
+     * Toolbar getter.
+     * 
+     * @return
+     *          The object toolbar.
+     * 
+     */
+    public Toolbar getToolbar() {
+        return toolbar;
+    }
+
+    /**
+     * 
+     * Footer getter.
+     * 
+     * @return
+     *          The object FooterInfoBox.
+     * 
+     */
+    public FooterInfoBox getFooter() {
+        return footer;
+    }
 }

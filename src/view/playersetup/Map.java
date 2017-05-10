@@ -5,18 +5,23 @@ import utils.enumerations.MapType;
 
 /**
  * 
- * Custom label with linked a MapType value.
+ * Custom label that display in map chooser a map.
+ * Each map is linked with his specified {@link MapType}.
+ * <p>
+ * @see MapType
  *
  */
 public final class Map extends Label {
 
-    private final String mapType;
+    private final String mapPath;
+    private final MapType mapType;
 
     private static final Map CLASSIC = new Map(MapType.ClassicMap);
 
     private Map(final MapType map) {
        this.setText(map.toString());
-       this.mapType = map.getMapInitFile();
+       this.mapPath = map.getMapInitFile();
+       this.mapType = map;
     }
 
     /**
@@ -28,12 +33,24 @@ public final class Map extends Label {
      * 
      */
     public  String getFilePath() {
-        return mapType;
+        return mapPath;
     }
 
     /**
      * 
-     * Static method taht returns classic map.
+     * Instance method to get MapType object.
+     * 
+     * @return
+     *          MapType linked to the object.
+     * 
+     */
+    public  MapType getMapType() {
+        return this.mapType;
+    }
+
+    /**
+     * 
+     * Static method that returns classic map.
      * 
      * @return
      *          Risk classic map.

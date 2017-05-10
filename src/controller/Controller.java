@@ -16,11 +16,6 @@ public interface Controller extends SurrogateController {
     Semaphore getSemaphore();
 
     /**
-     * Starts the initial deployment phase for all player by starting {@link StatesArmer} thread.
-     */
-    void startInitialDeploymentPhase();
-
-    /**
      * Starts the battle phase for a single player by starting {@link BattleManager} thread.
      */
     void startBattlePhase();

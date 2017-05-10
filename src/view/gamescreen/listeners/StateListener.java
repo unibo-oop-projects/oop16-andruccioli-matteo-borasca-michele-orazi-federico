@@ -1,11 +1,12 @@
 package view.gamescreen.listeners;
 
-import java.util.Optional;
-
 import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
+import javafx.util.Pair;
 import model.player.PlayerInfo;
+import model.state.StateInfo;
+import utils.enumerations.Status;
 import view.ViewImpl;
 import view.gamescreen.FooterInfoBox;
 import view.gamescreen.PlayerInfoSidebar;
@@ -14,15 +15,13 @@ import view.gamescreen.events.StateUpdatedEvent;
 
 /**
  * 
- * Lister of a state object.
+ * Composite listener for a (view) State object; it's triggered every mouse click or whenever a {@link StateUpdatedEvent} is fired.
  *
  */
 public class StateListener implements EventHandler<Event> {
 
     private final PlayerInfoSidebar sideBar;
     private final FooterInfoBox footer;
-
-    private Optional<State> selectedCountry = Optional.empty();
 
     /**
      * 
@@ -48,18 +47,36 @@ public class StateListener implements EventHandler<Event> {
      *              The mouse event (click).
      * 
      */
-    public void handleActionEvent(final MouseEvent evt) {
-        setSelectedCountry(((State) evt.getSource()));
-
+    private void handleMouseEvent(final MouseEvent evt) {
         this.sideBar.updateStateName(((State) evt.getSource()).getName());
         this.sideBar.updateOwnerName(((State) evt.getSource()).getOwner());
         this.sideBar.updateTanksNumber(((State) evt.getSource()).getTanks());
 
-        if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
-            this.footer.updateAtkStateName(((State) evt.getSource()).getName());
-        } else {
-            this.footer.updateDefStateName(((State) evt.getSource()).getName());
-        }
+        if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
+            if (ViewImpl.getIstance().getTanksToDeploy() <= 0) {
+                ViewImpl.getIstance().disableAllStates(true);
+            } else {
+                ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
+                ((State) evt.getSource()).updateBadge();
+                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
+            }
+        } else 
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
+                if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
+                    this.footer.updateAtkStateName(((State) evt.getSource()).getName());
+                    ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
+                } else {
+                    this.footer.updateDefStateName(((State) evt.getSource()).getName());
+                    ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
+                }
+            } else 
+                if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
+                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
+                        ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
+                    } else {
+                        ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
+                    }
+                }
     }
 
     /**
@@ -76,23 +93,17 @@ public class StateListener implements EventHandler<Event> {
 
     @Override
     public void handle(final Event event) {
-        // TODO Auto-generated method stub
+        if (event instanceof MouseEvent) {
+            handleMouseEvent((MouseEvent) event); 
+        }
+        if (event instanceof StateUpdatedEvent) {
+            handleActionEvent((StateUpdatedEvent) event);
+        }
     }
 
 
     private PlayerInfo getActualPlayer() {
-        return ViewImpl.getIstance().getPlayerList().get(0);
-    }
-
-    private void resetStyle(final State country) {
-        country.setId(null);
-    }
-
-    private void setSelectedCountry(final State country) {
-        this.selectedCountry.ifPresent(o -> resetStyle(o));
-
-        country.setId("selected");
-        this.selectedCountry = Optional.of(country);
+        return ViewImpl.getIstance().getPlayerList().getHead();
     }
 
 }
