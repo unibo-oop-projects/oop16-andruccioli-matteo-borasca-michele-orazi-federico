@@ -10,6 +10,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import view.dialogs.CloseGameDiag;
+import view.mainmenu.handlers.FileChooserHandler;
 
 
 /**
@@ -51,7 +52,7 @@ public final class MainMenu extends Application {
 
         final JFXButton loadGame = new JFXButton("Load Game");
         loadGame.getStyleClass().add(MENU_BUTTON_STYLE);
-        loadGame.setDisable(true);
+        loadGame.setOnMouseClicked(new FileChooserHandler());
 
         final JFXButton gameRules = new JFXButton("Game Rules");
         gameRules.getStyleClass().add(MENU_BUTTON_STYLE);
@@ -83,12 +84,6 @@ public final class MainMenu extends Application {
 
         stage.setResizable(false);
         stage.show();
-    }
-
-//To Be Removed...
-    public static void main(String[] args) {
-        Application.launch(args);
-
     }
 
 }
