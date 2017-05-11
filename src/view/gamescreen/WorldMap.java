@@ -96,7 +96,7 @@ public class WorldMap extends StackPane {
 
         addMoveTanksDiag(this);
 
-        this.getChildren().addAll(gameStateBtnContainer, worldMapContainer, tankSlider);
+        this.getChildren().addAll(gameStateBtnContainer, tankSlider, worldMapContainer);
         WorldMap.setAlignment(tankSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(gameStateBtnContainer, Pos.TOP_CENTER);
     }
