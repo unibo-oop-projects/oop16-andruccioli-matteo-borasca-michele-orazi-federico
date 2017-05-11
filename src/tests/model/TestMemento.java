@@ -8,6 +8,7 @@ import model.state.State;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -28,11 +29,11 @@ public class TestMemento {
         ModelMemento memento;
         memento = new ModelMemento(tf.getPlayers(), new HashSet<State>(tf.getStatesMap().values()), tf.getRegions(), new ArrayList<BonusCard>());
         CareMementoTaker.getInstance().addMemento(memento);
-        LoadingManager.getInstance().saveGame(memento, "testMemento");
+        LoadingManager.getInstance().saveGame(memento, "testMem");
         memento = null;
 
         memento = LoadingManager.getInstance()
-                .loadGame(LoadingManager.getInstance().getSaveDirectory() + "//testMemento.rsk");
+                .loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\testMem.rsk"));
 
         assertEquals(memento.getCards(), Collections.EMPTY_LIST);
         assertEquals(memento.getPlayers().size(), 3);

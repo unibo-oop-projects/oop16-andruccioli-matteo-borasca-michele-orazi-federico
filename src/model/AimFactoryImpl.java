@@ -1,6 +1,7 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -136,6 +137,34 @@ public class AimFactoryImpl implements AimFactory {
         default:
             throw new IllegalStateException();
         }
+    }
+
+    /**
+     * @return copy of list definedAvailableRegion.
+     */
+    public List<Set<Region>> getDefinedAvailableRegion() {
+        return new LinkedList<Set<Region>>(this.definedAvailableRegion);
+    }
+
+    /**
+     * @return copy of list undefinedAvailableRegion.
+     */
+    public List<Set<Region>> getUndefinedAvailableRegion() {
+        return new LinkedList<>(this.undefinedAvailableRegion);
+    }
+
+    /**
+     * @return copy of list availableEnemies.
+     */
+    public List<Color> getAvailableEnemies() {
+        return new LinkedList<>(this.availableEnemies);
+    }
+
+    /**
+     * @return copy of list aimList.
+     */
+    public List<AimLabel> getAimList() {
+        return new LinkedList<>(this.aimList);
     }
 
 }
