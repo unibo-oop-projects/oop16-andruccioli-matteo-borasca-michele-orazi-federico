@@ -39,6 +39,7 @@ public class TanksAnalyst extends Thread {
 
     @Override
     public void run() {
+        this.setName("TanksAnalyst");
         try {
             this.model.getDeployManager().assignmentCheck(this.choice.stream()
                                                           .map(e -> new Pair<model.state.State, Integer>(e.getKey().forwarder(), e.getValue()))

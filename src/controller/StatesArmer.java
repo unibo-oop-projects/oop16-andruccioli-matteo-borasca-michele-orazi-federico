@@ -28,8 +28,9 @@ public class StatesArmer extends Thread {
 
     @Override
     public void run() {
-        while (!this.model.getDeployManager().isDeploymentPhaseFinished()) {
-            this.model.getDeployManager().setTanksToDeploy();
+        this.setName("StatesArmer");
+        this.model.getDeployManager().setTanksToDeploy();
+        do {
             switch (this.model.getActualPlayer().playerType()) {
                 case AI:
                     try {
@@ -47,7 +48,8 @@ public class StatesArmer extends Thread {
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
-        }
+            this.model.getDeployManager().setTanksToDeploy();
+        } while (!this.model.getDeployManager().isDeploymentPhaseFinished());
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
         this.view.deployPhaseFinished();
