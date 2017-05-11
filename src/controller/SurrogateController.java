@@ -31,9 +31,9 @@ public interface SurrogateController {
      * Starts the {@link StateAnalyst} thread that checks correctness of the choice.
      * 
      * @param striker
-     *               the {@link State} owned by the striker.
+     *               the {@link model.State} owned by the striker.
      * @param defender
-     *               the {@link State} owned by the defender.
+     *               the {@link model.State} owned by the defender.
      * @param tanksNumber
      *               the number of tanks used for the attack.
      */
@@ -45,20 +45,27 @@ public interface SurrogateController {
     void endTurn();
 
     /**
-     * Gets the current {@link Status} of the game.
-     * @return the current {@link Status} of the game.
+     * Gets the current {@link utils.Status} of the game.
+     * @return the current {@link utils.Status} of the game.
      * 
      */
     Status getGameStatus();
 
     /**
-     * Starts the {@link Initializer} thread that initializes the game.
+     * Initializes the game by saying to {@link model.GameLoader#initGame(List, MapType)} to build the basic structures of the game.
+     * The Model returned by that method is registered as the current model. 
      * @param playersInfo
      *               the players to be inserted.
      * @param mapType
      *               the chosen map type.
      */
     void initialization(List<Triple<String, Color, ControlType>> playersInfo, MapType mapType);
+
+    /**
+     * Initializes the map in the view. This method must be called after a call to {@link #initialization(List, MapType)} method,
+     * because it uses the basic structures built by it.
+     */
+    void initializeMap();
 
     /**
      * Starts the {@link BattleManager} thread that starts the battle.

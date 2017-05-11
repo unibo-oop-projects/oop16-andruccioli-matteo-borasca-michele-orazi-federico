@@ -69,6 +69,13 @@ public final class ControllerImpl implements Controller {
             e.printStackTrace();
         }
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+    }
+
+    @Override
+    public void initializeMap() {
+        if (!this.model.isPresent()) {
+            throw new IllegalStateException();
+        }
         this.view.get().updateStates();
         this.view.get().updateInfoPlayer();
         this.startInitialDeploymentPhase();
@@ -110,6 +117,7 @@ public final class ControllerImpl implements Controller {
     public void loadGameFromFile(final String fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
+        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
     }
 
     @Override
