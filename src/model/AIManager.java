@@ -37,7 +37,7 @@ public final class AIManager {
      * 
      * @return The combination of State-Amount of tanks that player made.
      */
-    public List<Pair<StateInfo, Integer>> deployTanks() throws GameOverException {
+    public List<StateInfo> deployTanks() throws GameOverException {
         return null;
     }
 
