@@ -182,9 +182,9 @@ public final class AimManager {
             throw new IllegalArgumentException("player must be a non null object");
         }
         if (players.isEmpty()) {
-            throw new IllegalArgumentException("List of players can't be null or empty");
+            throw new IllegalArgumentException("List of players can't be empty");
         }
-        for (final Player p : this.players) {
+        for (final Player p : players) {
             if (p.getAim() == null) {
                 throw new IllegalStateException("Aims have never been assigned to players");
             }
@@ -193,6 +193,21 @@ public final class AimManager {
             this.initCalled = true;
             this.players = players;
         }
+    }
+
+    /**
+     * 
+     * @return true if AimManager has been initialized
+     */
+    public boolean isInitCalled() {
+        return initCalled;
+    }
+
+    /**
+     * method called in test to reset initCalled field.
+     */
+    public void resetInitCalled() {
+        this.initCalled = false;
     }
 
 }

@@ -20,7 +20,7 @@ import model.state.State;
 /**
  * 
  * This class manages the assignment of bonusCards to players and trading of
- * bonusCArd combo for Tanks.
+ * bonusCard combo for Tanks.
  *
  */
 public final class BonusCardManager {
@@ -36,7 +36,7 @@ public final class BonusCardManager {
     private static final int NUM_JOLLY = 2;
     private static final int NUM_STATEBONUSCARD = 3;
     private List<State> states;
-    private final List<BonusCard> bonusCardDeck;
+    private List<BonusCard> bonusCardDeck;
     private final Map<List<Bonus>, Integer> basicBonusAssociation;
     private boolean initCalled;
     private final BonusFactory bf;
@@ -65,7 +65,8 @@ public final class BonusCardManager {
 
     /**
      * 
-     * This method initializes the BonusCardManager. This method can be called just once.
+     * This method initializes the BonusCardManager. This method can be called
+     * just once.
      * 
      * @param states
      *            list of all states;
@@ -102,7 +103,8 @@ public final class BonusCardManager {
      * is loaded.
      * 
      * @param bonusCardDeck
-     *            Collection representing the bonusCardDeck when the game was saved;
+     *            Collection representing the bonusCardDeck when the game was
+     *            saved;
      * 
      */
     public void recovery(final Collection<BonusCard> bonusCardDeck) {
@@ -120,9 +122,6 @@ public final class BonusCardManager {
         int num = 0;
         final int fraction = this.states.size() / NUM_STATEBONUSCARD;
         int end = fraction;
-        for (int i = 0; i < NUM_JOLLY; i++) {
-            this.bonusCardDeck.add(this.bf.getJolly());
-        }
 
         for (; num < end; num++) {
             this.bonusCardDeck.add(this.bf.getArtillery(getRandomState()));
@@ -133,6 +132,10 @@ public final class BonusCardManager {
         }
         while (!this.states.isEmpty()) {
             this.bonusCardDeck.add(this.bf.getCavalry(getRandomState()));
+        }
+
+        for (int i = 0; i < NUM_JOLLY; i++) {
+            this.bonusCardDeck.add(this.bf.getJolly());
         }
 
     }
@@ -288,8 +291,8 @@ public final class BonusCardManager {
 
     /**
      * 
-     * This method fill those entries (of the map passed) related to combo containing 
-     * a BonusCard of type Jolly
+     * This method fill those entries (of the map passed) related to combo
+     * containing a BonusCard of type Jolly
      * 
      */
     private void fillJollyEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
@@ -328,8 +331,8 @@ public final class BonusCardManager {
 
     /**
      * 
-     * This method fill that entry (of the map passed) related to combo containing 
-     * a BonusCard for each different bonus type except Jolly
+     * This method fill that entry (of the map passed) related to combo
+     * containing a BonusCard for each different bonus type except Jolly
      * 
      */
     private void fillAllDifferentEntry(final Player player,
@@ -373,8 +376,8 @@ public final class BonusCardManager {
 
     /**
      * 
-     * This method fill those entries (of the map passed) related to combo containing 
-     * 3 BonusCards for the same bonus type
+     * This method fill those entries (of the map passed) related to combo
+     * containing 3 BonusCards for the same bonus type
      * 
      */
     private void fillEqualEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
@@ -499,5 +502,12 @@ public final class BonusCardManager {
             conqueror.addBonusCardCollection(defeated.getBonusCardsList());
             defeated.removeAllBonusCard();
         }
+    }
+    /**
+     * bring BonusCardMAnager back to default settings.
+     */
+    public void resetInitCalled() {
+        this.initCalled = false;
+        this.bonusCardDeck = new LinkedList<>();
     }
 }

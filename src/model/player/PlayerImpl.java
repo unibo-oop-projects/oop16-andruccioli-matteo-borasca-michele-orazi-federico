@@ -127,6 +127,9 @@ public class PlayerImpl implements Player {
         if (state == null) {
             throw new IllegalArgumentException("state must be non null object");
         }
+        if (this.statesConquered.contains(state)) {
+            throw new IllegalArgumentException("state shouldnm't be contained in player's statesConquered");
+        }
         this.statesConquered.add(state);
         state.setPlayer(this);
     }
@@ -136,6 +139,9 @@ public class PlayerImpl implements Player {
         if (state == null) {
             throw new IllegalArgumentException("state must be non null object");
         }
+        if (!this.statesConquered.contains(state)) {
+            throw new IllegalArgumentException("state must be contained in player's statesConquered");
+        }
         this.statesConquered.remove(state);
     }
 
@@ -144,6 +150,9 @@ public class PlayerImpl implements Player {
         if (region == null) {
             throw new IllegalArgumentException("region must be non null object");
         }
+        if (this.regionsConquered.contains(region)) {
+            throw new IllegalArgumentException("region shouldn't be already contained in player's regionsConquered");
+        }
         this.regionsConquered.add(region);
     }
 
@@ -151,6 +160,9 @@ public class PlayerImpl implements Player {
     public void removeRegion(final Region region) {
         if (region == null) {
             throw new IllegalArgumentException("region must be non null object");
+        }
+        if (!this.regionsConquered.contains(region)) {
+            throw new IllegalArgumentException("region must be contained in player's regionsConquered");
         }
         this.regionsConquered.remove(region);
     }
@@ -227,7 +239,10 @@ public class PlayerImpl implements Player {
         if (!this.statesConquered.isEmpty()) {
             throw new IllegalStateException("player must have been defeated");
         }
-        this.bonusCards = null;
+        this.bonusCards = new HashMap<>();
+        for (final Bonus b : Bonus.values()) {
+            this.bonusCards.put(b, new LinkedList<>());
+        }
     }
 
     @Override
@@ -237,9 +252,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void addBonusCardCollection(final Collection<BonusCard> bonusCardColl) {
-        for (final BonusCard b : bonusCardColl) {
-            this.addBonusCard(b);
-        }
+        bonusCardColl.stream().forEach(bc -> this.addBonusCard(bc));
 
     }
 

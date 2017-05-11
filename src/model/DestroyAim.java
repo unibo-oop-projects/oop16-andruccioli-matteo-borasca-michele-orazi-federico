@@ -89,4 +89,12 @@ public class DestroyAim extends AbstractStateAim {
         return "Destroy " + this.enemy.toString() + " army";
     }
 
+    /**
+     * 
+     * @return true if switchAim has been called
+     */
+    public boolean isSecondAimEnabled() {
+        return secondAimEnabled;
+    }
+
 }
