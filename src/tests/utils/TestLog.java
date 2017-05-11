@@ -8,6 +8,7 @@ import org.junit.Test;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
+import utils.CircularList;
 import utils.Log;
 import view.View;
 
@@ -58,9 +59,6 @@ public class TestLog {
         public void startView() { }
 
         @Override
-        public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) { }
-
-        @Override
         public void updateStates() { }
 
         @Override
@@ -71,9 +69,6 @@ public class TestLog {
 
         @Override
         public void revertAction() { }
-
-        @Override
-        public void updateStates(final List<Pair<StateInfo, Integer>> assignment) { }
 
         @Override
         public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
@@ -94,6 +89,15 @@ public class TestLog {
         public void updateLog(final String msg) {
             System.out.println(msg);
         }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) { }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void drawMap() { }
 
     };
 }

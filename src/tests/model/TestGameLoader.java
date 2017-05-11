@@ -75,6 +75,7 @@ public final class TestGameLoader {
         } catch (NullPointerException | IOException e) {
             System.out.println("Exception catched: " + e.getMessage());
         }
+        GameLoader.getGameLoader().gameClosed();
     }
 
     /**
@@ -178,7 +179,7 @@ public final class TestGameLoader {
 
         Model m = new ModelImpl(playersList, statesSet, regionsSet);
         m.saveOnFile("pippo");
-        Model m2 = GameLoader.getGameLoader().loadGame("pippo");
+        Model m2 = GameLoader.getGameLoader().loadGame(System.getProperty("user.home") + "\\.risk\\pippo.rsk");
 
         Set<String> playersNames1 = m.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
         Set<String> playersNames2 = m2.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
