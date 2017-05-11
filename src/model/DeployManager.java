@@ -150,6 +150,14 @@ public final class DeployManager {
                           + " tanks to deploy this turn.");
     }
 
+    /**
+     * Method used to reset the Singleton when exit a game.
+     */
+    public void clear() {
+        this.players = null;
+        this.initialized = false;
+    }
+
     private void evaluateTanks() {
         this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
         for (final Region r : this.players.getHead().getRegions()) {

@@ -15,16 +15,16 @@ import java.nio.file.Paths;
  */
 public final class LoadingManager {
 
-    private final Path SAVE_DIRECTORY = Paths.get(System.getProperty("user.home"), "//.risk");
+    private final Path saveDirectory = Paths.get(System.getProperty("user.home"), "//.risk");
 
     private static class LoadingManagerHolder {
         private static final LoadingManager SINGLETON = new LoadingManager();
     }
 
     private LoadingManager() {
-        if (!Files.exists(SAVE_DIRECTORY)) {
+        if (!Files.exists(this.saveDirectory)) {
             try {
-                Files.createDirectory(SAVE_DIRECTORY);
+                Files.createDirectory(this.saveDirectory);
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -48,7 +48,7 @@ public final class LoadingManager {
      */
     public void saveGame(final ModelMemento memento, final String fileName) {
         try {
-            final FileOutputStream fileOut = new FileOutputStream(SAVE_DIRECTORY.toString() + "\\" + fileName + ".rsk");
+            final FileOutputStream fileOut = new FileOutputStream(this.saveDirectory.toString() + "\\" + fileName + ".rsk");
             final ObjectOutputStream out = new ObjectOutputStream(fileOut);
             out.writeObject(memento);
             out.close();
@@ -65,10 +65,10 @@ public final class LoadingManager {
      * @return
      *          The ModelMemento saved in that file.
      */
-    public ModelMemento loadGame(final String pathName) {
+    public ModelMemento loadGame(final File file) {
         ModelMemento memento = null;
         try {
-            final FileInputStream fileIn = new FileInputStream(new File(pathName));
+            final FileInputStream fileIn = new FileInputStream(file);
             final ObjectInputStream in = new ObjectInputStream(fileIn);
             memento = (ModelMemento) in.readObject();
             in.close();
@@ -86,6 +86,6 @@ public final class LoadingManager {
      *          The path of the saving directory as a string.
      */
     public String getSaveDirectory() {
-        return this.SAVE_DIRECTORY.toString();
+        return this.saveDirectory.toString();
     }
 }

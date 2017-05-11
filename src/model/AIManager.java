@@ -2,7 +2,6 @@ package model;
 
 import java.util.List;
 
-import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import model.state.StateInfo;
 

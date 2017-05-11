@@ -118,53 +118,6 @@ public final class AttackManager {
     }
 
     /**
-     * Method used to let the current player move some of his tanks from the
-     * attacking state to another state.
-     * 
-     * @param nTanks
-     *            number of thanks the attacker wants to move
-     * 
-     * @throws IllegalArgumentException
-     *             if nTanks is not appropriate
-     */
-
-    public void moveTanks(final int nTanks) throws IllegalArgumentException {
-        if (!this.initialized) {
-            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
-        }
-        if (nTanks >= attacker.getTanks()) {
-            throw new IllegalArgumentException("Not enough tanks.");
-        } else {
-            this.attacker.moveTanks(this.defender, nTanks);
-        }
-        Log.getLog().send(getCurrentPlayer().getName() + " moved after the attack " + nTanks 
-                          + " tanks from " + this.attacker.getName() + " to " + this.defender.getName());
-    }
-
-    /**
-     * 
-     * @return The last attack dice rolled.
-     */
-    public List<Pair<Integer, Integer>> getDice() {
-        if (!this.initialized) {
-            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
-        }
-        return this.lastDiceRoll;
-    }
-
-    /**
-     * 
-     * @return
-     *          true if in the last attack there was a conquer.
-     */
-    public boolean hasConquered() {
-        if (!this.initialized) {
-            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
-        }
-        return this.conquered;
-    }
-
-    /**
      * Method that evalutes the result of the attack between the states checked before.
      * 
      * @throws GameOverException
@@ -202,6 +155,64 @@ public final class AttackManager {
             conquerState();
             Log.getLog().send(this.attackingPlayer.getName() + " conquered " + this.defender.getName());
         }
+    }
+
+    /**
+     * 
+     * @return The last attack dice rolled.
+     */
+    public List<Pair<Integer, Integer>> getDice() {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
+        return this.lastDiceRoll;
+    }
+
+    /**
+     * 
+     * @return
+     *          true if in the last attack there was a conquer.
+     */
+    public boolean hasConquered() {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
+        return this.conquered;
+    }
+
+    /**
+     * Method used to let the current player move some of his tanks from the
+     * attacking state to another state.
+     * 
+     * @param nTanks
+     *            number of thanks the attacker wants to move
+     * 
+     * @throws IllegalArgumentException
+     *             if nTanks is not appropriate
+     */
+
+    public void moveTanks(final int nTanks) throws IllegalArgumentException {
+        if (!this.initialized) {
+            throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
+        }
+        if (nTanks >= attacker.getTanks()) {
+            throw new IllegalArgumentException("Not enough tanks.");
+        } else {
+            this.attacker.moveTanks(this.defender, nTanks);
+        }
+        Log.getLog().send(getCurrentPlayer().getName() + " moved after the attack " + nTanks 
+                          + " tanks from " + this.attacker.getName() + " to " + this.defender.getName());
+    }
+
+    /**
+     * Method used to reset the Singleton when exit a game.
+     */
+    public void clear() {
+        reset();
+        this.attackingPlayer = null;
+        this.getCard = false;
+        this.initialized = false;
+        this.players = null;
     }
 
     private int rollDice() {
