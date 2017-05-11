@@ -36,7 +36,7 @@ public class FileChooserHandler implements EventHandler<MouseEvent> {
 
         final File f = fileChooser.showOpenDialog(((JFXButton) e.getSource()).getScene().getWindow());
         if (f != null) {
-            ViewImpl.getIstance().getController().loadGameFromFile(f.getAbsolutePath());
+            ViewImpl.getIstance().getController().loadGameFromFile(f);
         }
     }
 }
