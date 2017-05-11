@@ -1,5 +1,8 @@
 package tests.model;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -9,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.junit.Test;
-import static org.junit.Assert.*;
+
 import javafx.util.Pair;
 import model.AimManager;
 import model.AttackManager;
@@ -35,6 +38,9 @@ import view.View;
  */
 public class TestAttackManager {
 
+    private static final int ITALY_INITIAL_TANKS = 6;
+    private static final int SPAIN_INITIAL_TANKS = 5;
+    private static final int DOUBLE_GARRISON_AIM = 5;
     private final Log log = Log.getLog();
     private final BonusCardManager bcm = BonusCardManager.getInstance();
     private final AimManager aimMgr = AimManager.getInstance();
@@ -68,7 +74,7 @@ public class TestAttackManager {
             am.moveTanks(2);
             assertTrue(am.hasConquered());
             players.getHead().getStates().contains(states.get("Germany"));
-            assertEquals(states.get("Germany").getTanks(), 5);
+            assertEquals(states.get("Germany").getTanks(), SPAIN_INITIAL_TANKS);
             assertEquals(players.getHead().getRegions().size(), 1);
             assertTrue(players.getHead().getRegions().contains(states.get("Italy").getRegion()));
             assertEquals(players.getHead().getBonusCardsList().size(), 1);
@@ -93,7 +99,7 @@ public class TestAttackManager {
                 assertTrue(states.get("Japan").getPlayer().equals(players.getHead()));
                 assertEquals(players.getHead().getBonusCardsList().size(), 1);
             } else {
-                assertTrue(states.get("Cina").getTanks() == 5);
+                assertTrue(states.get("Cina").getTanks() == SPAIN_INITIAL_TANKS);
             }
         }
     }
@@ -107,14 +113,14 @@ public class TestAttackManager {
         regions.add(asia);
         this.regions = regions;
         final State italy = new StateImpl("Italy", europe);
-        italy.addTanks(6);
+        italy.addTanks(ITALY_INITIAL_TANKS);
         final State germany = new StateImpl("Germany", europe);
         germany.addTanks(1);
         final State spain = new StateImpl("Spain", europe);
-        spain.addTanks(5);
+        spain.addTanks(SPAIN_INITIAL_TANKS);
 
         final State cina = new StateImpl("Cina", asia);
-        cina.addTanks(6);
+        cina.addTanks(ITALY_INITIAL_TANKS);
         final State japan = new StateImpl("Japan", asia);
         japan.addTanks(1);
 
@@ -163,12 +169,8 @@ public class TestAttackManager {
         defined.add(this.regions);
         List<Set<Region>> undefined = new ArrayList<>();
         undefined.add(this.regions);
-        this.aimMgr.init(defined, undefined, 3, 5, players);
+        this.aimMgr.init(defined, undefined, 3, DOUBLE_GARRISON_AIM, players);
         this.log.registerView(new View() {
-
-            @Override
-            public void updateStates(final List<Pair<StateInfo, Integer>> assignment) {
-            }
 
             @Override
             public void updateStates() {
@@ -195,10 +197,6 @@ public class TestAttackManager {
             }
 
             @Override
-            public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) {
-            }
-
-            @Override
             public void revertAction() {
             }
 
@@ -216,6 +214,14 @@ public class TestAttackManager {
 
             @Override
             public void aIAttackPhaseFinished() {
+            }
+
+            @Override
+            public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) {
+            }
+
+            @Override
+            public void updateStates(final List<StateInfo> assignment) {
             }
         });
     }

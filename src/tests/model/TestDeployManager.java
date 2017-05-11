@@ -36,6 +36,13 @@ import view.View;
  */
 public class TestDeployManager {
 
+    private static final int NUMBER_OF_TANKS_AFTER_DEPLOYMENT = 26;
+    private static final int NUMBER_OF_TANKS_AFTER_MOVEMENT = 13;
+    private static final int NUMBER_OF_TANKS_GERMANY = 21;
+    private static final int NUMBER_OF_TANKS_SPAIN = 18;
+    private static final int ITALY_INITIAL_TANKS = 6;
+    private static final int SPAIN_INITIAL_TANKS = 5;
+    private static final int DOUBLE_GARRISON_AIM = 5;
     private CircularList<Player> players;
     private Map<String, State> states;
     private Set<Region> regions;
@@ -85,17 +92,17 @@ public class TestDeployManager {
             assertEquals(p.getTanksToDeploy(), 0);
             assertEquals(p.getTotalTanksToDeploy(), 0);
         }
-        assertEquals(states.get("Italy").getTanks(), 26);
-        assertEquals(states.get("Germany").getTanks(), 21);
-        assertEquals(states.get("Cina").getTanks(), 26);
-        
+        assertEquals(states.get("Italy").getTanks(), NUMBER_OF_TANKS_AFTER_DEPLOYMENT);
+        assertEquals(states.get("Germany").getTanks(), NUMBER_OF_TANKS_GERMANY);
+        assertEquals(states.get("Cina").getTanks(), NUMBER_OF_TANKS_AFTER_DEPLOYMENT);
+
         try {
-            dm.movementStateCheck(states.get("Italy"), states.get("Spain"), 13);
+            dm.movementStateCheck(states.get("Italy"), states.get("Spain"), NUMBER_OF_TANKS_AFTER_MOVEMENT);
         } catch (IllegalArgumentException | GameOverException e) {
             e.printStackTrace();
         }
-        assertEquals(states.get("Italy").getTanks(), 13);
-        assertEquals(states.get("Spain").getTanks(), 18);
+        assertEquals(states.get("Italy").getTanks(), NUMBER_OF_TANKS_AFTER_MOVEMENT);
+        assertEquals(states.get("Spain").getTanks(), NUMBER_OF_TANKS_SPAIN);
 
     }
 
@@ -108,14 +115,14 @@ public class TestDeployManager {
         regions.add(asia);
         this.regions = regions;
         final State italy = new StateImpl("Italy", europe);
-        italy.addTanks(6);
+        italy.addTanks(ITALY_INITIAL_TANKS);
         final State germany = new StateImpl("Germany", europe);
         germany.addTanks(1);
         final State spain = new StateImpl("Spain", europe);
-        spain.addTanks(5);
+        spain.addTanks(SPAIN_INITIAL_TANKS);
 
         final State cina = new StateImpl("Cina", asia);
-        cina.addTanks(6);
+        cina.addTanks(ITALY_INITIAL_TANKS);
         final State japan = new StateImpl("Japan", asia);
         japan.addTanks(1);
 
@@ -164,12 +171,8 @@ public class TestDeployManager {
         defined.add(this.regions);
         final List<Set<Region>> undefined = new ArrayList<>();
         undefined.add(this.regions);
-        this.aimMgr.init(defined, undefined, 3, 5, players);
+        this.aimMgr.init(defined, undefined, 3, DOUBLE_GARRISON_AIM, players);
         this.log.registerView(new View() {
-
-            @Override
-            public void updateStates(final List<Pair<StateInfo, Integer>> assignment) {
-            }
 
             @Override
             public void updateStates() {
@@ -196,10 +199,6 @@ public class TestDeployManager {
             }
 
             @Override
-            public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) {
-            }
-
-            @Override
             public void revertAction() {
             }
 
@@ -217,6 +216,14 @@ public class TestDeployManager {
 
             @Override
             public void aIAttackPhaseFinished() {
+            }
+
+            @Override
+            public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) {
+            }
+
+            @Override
+            public void updateStates(final List<StateInfo> assignment) {
             }
         });
     }
