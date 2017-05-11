@@ -21,7 +21,7 @@ import view.ViewImpl;
  */
 public class GameScreen extends Application {
 
-    private final WorldMap worldMap = new WorldMap();
+    private final WorldMap worldMap = new WorldMap(ViewImpl.getIstance().getGameMap().getFilePath());
     private final Toolbar toolbar = new Toolbar();
     private final FooterInfoBox footer = new FooterInfoBox();
 
@@ -47,6 +47,9 @@ public class GameScreen extends Application {
         stage.setFullScreen(true);
         //stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
         stage.show();
+
+        /* Start game! */
+        ViewImpl.getIstance().getController().initializeMap();
 
         mainPane.requestFocus();
     }

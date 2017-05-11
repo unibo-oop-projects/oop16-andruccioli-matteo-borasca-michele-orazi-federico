@@ -19,7 +19,6 @@ import javafx.scene.shape.SVGPath;
  */
 public class LogoContainer extends StackPane {
 
-    private final JFXRippler rippler;
     private final SVGPath logoSVG;
 
     /**
@@ -29,9 +28,10 @@ public class LogoContainer extends StackPane {
      * 
      */
     public LogoContainer() {
+        final JFXRippler rippler;
         logoSVG = new SVGPath();
-        this.rippler = new JFXRippler(logoSVG);
-        this.rippler.setRipplerFill(Paint.valueOf("#696969"));
+        rippler = new JFXRippler(logoSVG);
+        rippler.setRipplerFill(Paint.valueOf("#696969"));
         logoSVG.getStyleClass().add("logo-image");
         getChildren().addAll(rippler);
     }

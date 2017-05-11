@@ -7,7 +7,6 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXSnackbar;
 
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.collections.ListChangeListener;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -140,13 +139,9 @@ public class PlayerSetup extends Application {
             if (root.getChildren().size() < MIN_N_PLAYERS) {
                 snackBar.show("Please insert " + MIN_N_PLAYERS +  " players!", SNACKBAR_TIMEOUT);
             } else {
+                ViewImpl.getIstance().setGameMap(mapChooser.getValue());
                 ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()), mapChooser.getValue().getMapType());
-                Platform.runLater(new Runnable() {
-                    public void run() {
-                        new view.gamescreen.GameScreen().start(new Stage());
-                    }
-                });
-                ((Stage) startGame.getScene().getWindow()).close();
+                ((Stage) ((JFXButton) e.getSource()).getScene().getWindow()).close();
             }
         });
     }

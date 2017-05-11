@@ -37,6 +37,13 @@ public interface View {
 
     /**
      * 
+     * Draw game map and all gameplay components.
+     * 
+     */
+    void drawMap();
+
+    /**
+     * 
      * Checks for changes in states and update the current view.
      * 
      */

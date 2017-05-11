@@ -9,6 +9,7 @@ import controller.SurrogateController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.Event;
+import javafx.stage.Stage;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
@@ -99,6 +100,15 @@ public final class ViewImpl implements View {
         this.stateList = stateList;
     }
 
+    @Override
+    public void drawMap() {
+        Platform.runLater(new Runnable() {
+            public void run() {
+                new view.gamescreen.GameScreen().start(new Stage());
+            }
+        });
+    }
+ 
     @Override
     public void updateStates() {
         final Event updateStateEvt = new StateUpdatedEvent();
