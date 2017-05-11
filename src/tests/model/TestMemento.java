@@ -1,0 +1,47 @@
+package tests.model;
+
+import model.BonusCard;
+import model.CareMementoTaker;
+import model.LoadingManager;
+import model.ModelMemento;
+import model.state.State;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import org.junit.Test;
+
+/**
+ * A class for testing {@link model.ModelMemento}, {@link model.CareMementoTaker} and {@link LoadingManager}.
+ */
+public class TestMemento {
+
+    private static final int STATES_NUMBER = 5;
+    /**
+     * 
+     */
+    @Test
+    public void mementoTest() {
+        final TestFactory tf = new TestFactory();
+        ModelMemento memento;
+        memento = new ModelMemento(tf.getPlayers(), new HashSet<State>(tf.getStatesMap().values()), tf.getRegions(), new ArrayList<BonusCard>());
+        CareMementoTaker.getInstance().addMemento(memento);
+        LoadingManager.getInstance().saveGame(memento, "testMemento");
+        memento = null;
+
+        memento = LoadingManager.getInstance()
+                .loadGame(LoadingManager.getInstance().getSaveDirectory() + "//testMemento.rsk");
+
+        assertEquals(memento.getCards(), Collections.EMPTY_LIST);
+        assertEquals(memento.getPlayers().size(), 3);
+        assertEquals(memento.getPlayers().getHead().getName(), tf.getPlayers().getHead().getName());
+        assertEquals(memento.getPlayers().getNext().getName(), tf.getPlayers().getNext().getName());
+        assertEquals(memento.getStates().size(), STATES_NUMBER);
+        for (final State s : memento.getStates()) {
+            assertTrue(tf.getStatesMap().containsKey(s.getName()));
+        }
+        assertEquals(memento.getRegions().size(), 2);
+    }
+}
