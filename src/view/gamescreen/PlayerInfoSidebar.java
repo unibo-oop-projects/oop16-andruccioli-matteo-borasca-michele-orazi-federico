@@ -1,19 +1,23 @@
 package view.gamescreen;
 
 
+import javafx.geometry.Orientation;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 
 /**
  * 
- * Sidebar pane that displays all info about player.
+ * Sidebar pane that displays all info about player and about a state (when clicked).
+ * It is composed of three parts, the first displays all player's info, the second displays
+ * state info and the last shows all player's bonus card.
  *
  */
 public class PlayerInfoSidebar extends StackPane {
 
-    private static final double SIDEBAR_WIDTH = 50;
+    private static final double SIDEBAR_WIDTH = Screen.getPrimary().getBounds().getWidth() / 6;
 
     private final Label playerName = new Label("");
     private final Label playerAim = new Label("");
@@ -30,8 +34,7 @@ public class PlayerInfoSidebar extends StackPane {
     public PlayerInfoSidebar() {
         final VBox labelContainer = new VBox();
 
-        final TilePane playerInfoContainer = new TilePane(15, 15);
-        playerInfoContainer.setPrefColumns(2);
+        final TilePane playerInfoContainer = new TilePane(Orientation.VERTICAL, 15, 15);
         playerInfoContainer.setPrefRows(3);
         playerInfoContainer.setMaxWidth(SIDEBAR_WIDTH);
         final Label name = new Label("Name: ");
@@ -80,7 +83,7 @@ public class PlayerInfoSidebar extends StackPane {
 
     /**
      * 
-     * Update player states text with a given string.
+     * Update player states text with a given int.
      * 
      * @param states
      *              Text to be added to the Label.

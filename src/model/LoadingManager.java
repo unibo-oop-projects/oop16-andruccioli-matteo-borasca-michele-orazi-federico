@@ -6,18 +6,29 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 /**
- * 
- *
+ * Singleton used to save and load a game.
  */
 public final class LoadingManager {
+
+    private final Path saveDirectory = Paths.get(System.getProperty("user.home"), "//.risk");
 
     private static class LoadingManagerHolder {
         private static final LoadingManager SINGLETON = new LoadingManager();
     }
 
     private LoadingManager() {
+        if (!Files.exists(this.saveDirectory)) {
+            try {
+                Files.createDirectory(this.saveDirectory);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
@@ -37,7 +48,7 @@ public final class LoadingManager {
      */
     public void saveGame(final ModelMemento memento, final String fileName) {
         try {
-            final FileOutputStream fileOut = new FileOutputStream(fileName);
+            final FileOutputStream fileOut = new FileOutputStream(this.saveDirectory.toString() + "\\" + fileName + ".rsk");
             final ObjectOutputStream out = new ObjectOutputStream(fileOut);
             out.writeObject(memento);
             out.close();
@@ -54,10 +65,10 @@ public final class LoadingManager {
      * @return
      *          The ModelMemento saved in that file.
      */
-    public ModelMemento loadGame(final String pathName) {
+    public ModelMemento loadGame(final File file) {
         ModelMemento memento = null;
         try {
-            final FileInputStream fileIn = new FileInputStream(new File(pathName));
+            final FileInputStream fileIn = new FileInputStream(file);
             final ObjectInputStream in = new ObjectInputStream(fileIn);
             memento = (ModelMemento) in.readObject();
             in.close();
@@ -68,5 +79,13 @@ public final class LoadingManager {
             c.printStackTrace();
         }
         return memento;
+    }
+
+    /**
+     * @return 
+     *          The path of the saving directory as a string.
+     */
+    public String getSaveDirectory() {
+        return this.saveDirectory.toString();
     }
 }

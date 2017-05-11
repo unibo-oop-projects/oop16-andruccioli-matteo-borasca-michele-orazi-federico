@@ -2,7 +2,6 @@ package model;
 
 import java.util.List;
 
-import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import model.state.StateInfo;
 
@@ -37,7 +36,7 @@ public final class AIManager {
      * 
      * @return The combination of State-Amount of tanks that player made.
      */
-    public List<Pair<StateInfo, Integer>> deployTanks() throws GameOverException {
+    public List<StateInfo> deployTanks() throws GameOverException {
         return null;
     }
 

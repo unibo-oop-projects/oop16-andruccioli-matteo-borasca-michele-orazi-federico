@@ -5,7 +5,6 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.Model;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -67,15 +66,6 @@ public interface SurrogateController {
     void initBattle();
 
     /**
-     * Registers a new model to be controlled.
-     * If a new model is recorded while another model already exits, the second model will overwrite the first.
-     * 
-     * @param model
-     *             represents the model to be registered.
-     */
-    void registerModel(Model model);
-
-    /**
      * Registers a new view to be controlled (pattern Observer).
      * If a new view is recorded while another view already exits, the second view will overwrite the first.
      * 
@@ -103,5 +93,19 @@ public interface SurrogateController {
      *            represents the number of tanks to be moved.
      */
     void tanksToMove(StateInfo from, StateInfo where, int tanksNumber);
+
+    /**
+     * Saves the current game info on a file with the specified name.
+     * @param fileName
+     *                the name of the file. If null or empty the system will give it an automatic name.
+     */
+    void saveOnFile(String fileName);
+
+    /**
+     * Loads a game previously saved.
+     * @param fileName
+     *                the name of the file.
+     */
+    void loadGameFromFile(String fileName);
 
 }

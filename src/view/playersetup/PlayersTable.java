@@ -18,7 +18,9 @@ import javafx.util.Callback;
 
 /**
  * 
- * TODO Javadoc comment.
+ * This class displays a {@link JFXTreeTableView} containing all {@link TempPlayer} that will play the game.
+ * It has a context menu that allows user to remove a player.
+ * 
  *
  */
 public class PlayersTable extends  JFXTreeTableView<TempPlayer> {

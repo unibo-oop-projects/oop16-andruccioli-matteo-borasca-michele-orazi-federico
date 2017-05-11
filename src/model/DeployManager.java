@@ -7,6 +7,7 @@ import model.player.Player;
 import model.region.Region;
 import model.state.State;
 import utils.CircularList;
+import utils.Log;
 
 /**
  * 
@@ -68,9 +69,13 @@ public final class DeployManager {
                 throw new IllegalArgumentException("Invalid states.");
             }
         }
+        String temp = this.players.getHead().getName() + " added: ";
         for (final Pair<State, Integer> p : choice) {
             p.getKey().addTanks(p.getValue());
+            temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
         }
+        Log.getLog().send(temp.substring(0, temp.lastIndexOf(',')));
+        this.players.getHead().resetTanksToDeploy();
         if (AimManager.getInstance().checkWin()) {
             throw new GameOverException(this.players.getHead().getName());
         }
@@ -85,7 +90,7 @@ public final class DeployManager {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        return this.players.getNext().getTanksToDeploy() == 0;
+        return this.players.getHead().getTotalTanksToDeploy() == 0;
     }
 
     /**
@@ -118,6 +123,8 @@ public final class DeployManager {
         } else {
             throw new IllegalArgumentException("Invalid arguments");
         }
+        Log.getLog().send(this.players.getHead().getName() + " has moved " + nTanks 
+                          + " tanks from " + from.getName() + " to " + to.getName() + ".");
     }
 
     /**
@@ -133,12 +140,22 @@ public final class DeployManager {
                 this.players.getHead().addTanksToDeploy(3);
                 this.players.getHead().decreaseTotalTanksToDeploy(3);
             } else {
-                this.players.getHead().setTotalTanksToDeploy(this.players.getHead().getTotalTanksToDeploy());
+                this.players.getHead().addTanksToDeploy(this.players.getHead().getTotalTanksToDeploy());
                 this.players.getHead().decreaseTotalTanksToDeploy(this.players.getHead().getTotalTanksToDeploy());
             }
         } else {
             evaluateTanks();
         }
+        Log.getLog().send(this.players.getHead().getName() + " has " + this.players.getHead().getTanksToDeploy() 
+                          + " tanks to deploy this turn.");
+    }
+
+    /**
+     * Method used to reset the Singleton when exit a game.
+     */
+    public void clear() {
+        this.players = null;
+        this.initialized = false;
     }
 
     private void evaluateTanks() {

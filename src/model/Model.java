@@ -1,10 +1,10 @@
 package model;
 
-import java.util.List;
 import java.util.Set;
 
 import model.player.PlayerInfo;
 import model.state.StateInfo;
+import utils.CircularList;
 
 /**
  * Interface for a Model. It manages the logic of the game.
@@ -13,43 +13,56 @@ import model.state.StateInfo;
 public interface Model {
 
     /**
-     * orders the list of players.
+     * Restructures the players' list in order to place the players at their initial positions.
      */
     void reorganize();
 
     /**
-     * shifts all players left of one position in players' list.
+     * Shifts all players left of one position in players' list.
      */
     void shiftPlayer();
 
     /**
-     * @return the players' list
+     * @return the players' list.
      */
-    List<PlayerInfo> getPlayers();
+    CircularList<? extends PlayerInfo> getPlayers();
 
     /**
-     * @return a set of States
+     * @return the set of states.
      */
-    Set<StateInfo> getStates();
+    Set<? extends StateInfo> getStates();
 
     /**
-     * @return the singleton AttackManager
+     * @return the singleton {@link AttackManager}.
      */
     AttackManager getAttackManager();
 
     /**
-     * @return the singleton AIManager
+     * @return the singleton {@link AIManager}.
      */
     AIManager getAIManager();
 
     /**
-     * @return the singleton DeployManager
+     * @return the singleton {@link DeployManager}.
      */
     DeployManager getDeployManager();
 
     /**
-     * @return the player who is currently playing 
+     * @return the player who is currently playing .
      */
     PlayerInfo getActualPlayer();
+
+    /**
+     * Called at the end of each turn. It takes the actual basic structures of the game and saves them
+     * in a {@link ModelMemento} object. It saves that object in {@link CareMementoTaker}.
+     */
+    void autoSave();
+
+    /**
+     * It takes the most recent {@link ModelMemento} in {@link CareMementoTaker} and save it on file.
+     * @param fileName
+     *                the file name. If null or empty, the name will be composed by the current date.
+     */
+    void saveOnFile(String fileName);
 
 }

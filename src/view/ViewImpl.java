@@ -2,18 +2,23 @@ package view;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import controller.SurrogateController;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.event.Event;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
+import utils.CircularList;
 import view.gamescreen.FooterInfoBox;
+import view.gamescreen.GameScreen;
 import view.gamescreen.events.InfoPlayerEvent;
 import view.gamescreen.events.StateUpdatedEvent;
 import view.mainmenu.MainMenu;
+import view.playersetup.Map;
 
 /**
  * 
@@ -24,8 +29,21 @@ import view.mainmenu.MainMenu;
 public final class ViewImpl implements View {
 
     private SurrogateController controller;
-    private List<PlayerInfo> playerList;
-    private Set<StateInfo> stateList;
+    private CircularList<? extends PlayerInfo> playerList;
+    private Set<? extends StateInfo> stateList;
+    private GameScreen gameScreen;
+
+    private Map gameMap;
+
+    private boolean deployPhaseCheck;
+
+    private int tanksToDeploy;
+
+    private static final String DEPLOY_ERR = "Incorrect number of tanks! Please retry. ";
+
+    private final List<Pair<StateInfo, Integer>> deployStateList = new ArrayList<>();
+    private Optional<StateInfo> atkState;
+    private Optional<StateInfo> defState;
 
     private static ViewImpl istance;
 
@@ -76,7 +94,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void setGameList(final List<PlayerInfo> playerList, final Set<StateInfo> stateList) {
+    public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList) {
         this.playerList = playerList;
         this.stateList = stateList;
     }
@@ -84,32 +102,32 @@ public final class ViewImpl implements View {
     @Override
     public void updateStates() {
         final Event updateStateEvt = new StateUpdatedEvent();
-        Event.fireEvent(Event.NULL_SOURCE_TARGET, updateStateEvt);
+        Platform.runLater(() -> gameScreen.getWorldMap().getStatelist().forEach(s -> Event.fireEvent(s, updateStateEvt)));
     }
 
     @Override
     public void updateInfoPlayer() {
         final Event updatePlayerInfoEvt = new InfoPlayerEvent();
-        Event.fireEvent(Event.NULL_SOURCE_TARGET, updatePlayerInfoEvt);
+        Platform.runLater(() -> Event.fireEvent(gameScreen.getToolbar().getSideBar(), updatePlayerInfoEvt));
 
     }
 
     @Override
     public void deployTanks() {
-        // TODO Auto-generated method stub
-
+        gameScreen.getWorldMap().enablesActivePlayerStates();
+        setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTotalTanksToDeploy());
     }
 
     @Override
     public void revertAction() {
-        // TODO Auto-generated method stub
+        gameScreen.getWorldMap().printMessageonScreen(DEPLOY_ERR);
 
     }
 
     @Override
-    public void updateStates(final List<Pair<StateInfo, Integer>> assignment) {
-        // TODO Auto-generated method stub
-
+    public void updateStates(final List<StateInfo> assignment) {
+        final Event updateStateEvt = new StateUpdatedEvent();
+        assignment.forEach(s -> Event.fireEvent(gameScreen.getWorldMap().getStatelist().stream().filter(vs -> s.getName().equals(vs.getName())).findFirst().get(), updateStateEvt));
     }
 
     @Override
@@ -128,20 +146,21 @@ public final class ViewImpl implements View {
 
     @Override
     public void printError(final String error) {
-        // TODO Auto-generated method stub
-
+        gameScreen.getWorldMap().printMessageonScreen(error);
     }
 
     @Override
     public void showVictory() {
-        // TODO Auto-generated method stub
-
+        try {
+            gameScreen.stop();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void deployPhaseFinished() {
-        // TODO Auto-generated method stub
-
+        this.deployPhaseCheck = true;
     }
 
     @Override
@@ -180,7 +199,7 @@ public final class ViewImpl implements View {
      *          Return the player list of the game.
      * 
      */
-    public List<PlayerInfo> getPlayerList() {
+    public CircularList<? extends PlayerInfo> getPlayerList() {
         return this.playerList;
     }
 
@@ -192,13 +211,165 @@ public final class ViewImpl implements View {
      *          Return the state list of the game.
      * 
      */
-    public Set<StateInfo> getStateList() {
+    public Set<? extends StateInfo> getStateList() {
         return this.stateList;
     }
 
     @Override
     public void updateLog(final String msg) {
         // TODO Auto-generated method stub
+    }
+
+    /**
+     * 
+     * Set active GameScreen inside viewImpl.
+     * 
+     *  @param gs
+     *              Active GameScreen.
+     * 
+     */
+    public void registerGameScreen(final GameScreen gs) {
+        this.gameScreen = gs;
+    }
+
+    /**
+     * 
+     * Return the list of states in which there will be added one tank.
+     * 
+     * @return
+     *          The list of state.
+     * 
+     */
+    public List<Pair<StateInfo, Integer>> getDeployStateList() {
+        return this.deployStateList;
+    }
+
+    /**
+     * 
+     * Return the check on the status of initial deployment phase.
+     * 
+     * @return
+     *          The check value.
+     */
+    public boolean isDeploymentFinished() {
+        return this.deployPhaseCheck;
+    }
+
+    /**
+     * 
+     * Show a message dialog. It asks the player if he wants to move or not tanks after his attack phase.
+     * 
+     */
+    public void showTanksMovementDiag() {
+        gameScreen.getWorldMap().showMoveTanksDiag();
+    }
+
+    /**
+     * 
+     * Attacking state getter.
+     * 
+     * @return
+     *          Attacker's state.
+     * 
+     */
+    public Optional<StateInfo> getAtkState() {
+        return atkState;
+    }
+
+    /**
+     * 
+     * Attacking state setter.
+     * 
+     * @param atkState
+     *                  Attacker's state.
+     * 
+     */
+    public void setAtkState(final StateInfo atkState) {
+        this.atkState = Optional.of(atkState);
+    }
+
+    /**
+     * 
+     * Defending state getter.
+     * 
+     * @return
+     *          Defender's state.
+     * 
+     */
+    public Optional<StateInfo> getDefState() {
+        return defState;
+    }
+
+    /**
+     * 
+     * Defending state setter.
+     * 
+     * @param defState
+     *                  Defender's state.
+     * 
+     */
+    public void setDefState(final StateInfo defState) {
+        this.defState = Optional.of(defState);
+    }
+
+    /**
+     * 
+     * Tankstodeploy getter.
+     * 
+     * @return
+     *          Number of tanks to be deployed.
+     * 
+     */
+    public int getTanksToDeploy() {
+        return tanksToDeploy;
+    }
+
+    /**
+     * 
+     * Set tanks to deploy.
+     * 
+     * @param tanksToDeploy
+     *                      Number of tanks to be deployed.
+     *
+     */
+    public void setTanksToDeploy(final int tanksToDeploy) {
+        this.tanksToDeploy = tanksToDeploy;
+    }
+
+    /**
+     * 
+     * Toggle all view states.
+     * 
+     * @param bool
+     *              The condition by which all states disables or enables. If true it disables.
+     * 
+     */
+    public void disableAllStates(final boolean bool) {
+       gameScreen.getWorldMap().toggleStates(bool);
+    }
+
+    /**
+     * 
+     * Getter for map choosen.
+     * 
+     * @return
+     *          Return the state list of the game.
+     * 
+     */
+    public Map getGameMap() {
+        return gameMap;
+    }
+
+    /**
+     * 
+     * Setter to set the map chosen by user.
+     * 
+     * @param gameMap
+     *                  Game map selected by user.
+     * 
+     */
+    public void setGameMap(final Map gameMap) {
+        this.gameMap = gameMap;
     }
 
 }

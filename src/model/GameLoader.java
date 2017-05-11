@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeSet;
@@ -38,10 +40,20 @@ public final class GameLoader {
     private static final int DEFINED_REGION_TO = 4;
     private static final int UNDEFINED_REGION_TO = 6;
     private boolean alreadyCalled = false;
+    private Set<State> statesSet;
+    private Set<Region> regionsSet;
+    private Optional<CircularList<Player>> playersList;
 
     private static final GameLoader SINGLETON = new GameLoader();
 
-    private GameLoader() { }
+    private GameLoader() {
+        this.statesSet = new TreeSet<>((State st1, State st2) -> {
+                                                    Random rand = new Random();
+                                                    return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
+                                                });
+        this.regionsSet = new HashSet<>();
+        this.playersList = Optional.empty();
+    }
 
     /**
      * @return the singleton object.
@@ -49,7 +61,6 @@ public final class GameLoader {
     public static GameLoader getGameLoader() {
         return SINGLETON;
     }
-
     /**
      * Initializes the game creating the basic structures for {@linkplain Model} work.
      * @param playersInfo
@@ -65,6 +76,8 @@ public final class GameLoader {
         if (this.alreadyCalled) {
             throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
         }
+        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         this.alreadyCalled = true;
 
         Set<String> statesNames = new HashSet<>();
@@ -86,58 +99,70 @@ public final class GameLoader {
 
         //Regions creation.
         Map<String, Integer> regionBonus = new HashMap<>();
-        Set<Region> regionSet = new HashSet<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getRegionsInitFile())))) {
             regionBonus = reader.lines().map(l -> l.split(":")).collect(Collectors.toMap(e -> e[0], e -> Integer.parseInt(e[1])));
             for (String regionName : regionsNames) {
-                regionSet.add(new RegionImpl(regionName, regionBonus.get(regionName)));
+                this.regionsSet.add(new RegionImpl(regionName, regionBonus.get(regionName)));
             }
         }
 
         //States creation.
-        Set<State> statesSet = new TreeSet<>((State st1, State st2) -> {
-                                                            Random rand = new Random();
-                                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
-                                                        });
         for (String state: statesNames) {
             String regionName = stateRegion.get(state);
-            for (Region region : regionSet) {
+            for (Region region : this.regionsSet) {
                 if (region.getName().equals(regionName)) {
                     State st = new StateImpl(state, region);
                     st.addTanks(1);
-                    statesSet.add(st);
+                    this.statesSet.add(st);
                     region.addAssociatedState(st);
                 }
             }
         }
-        this.addNeighborStates(statesSet, stateNeighbor);
+        this.addNeighborStates(stateNeighbor);
 
         List<Set<Region>> info = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getAimManagerInitFile())))) {
              info = reader.lines().map(l -> l.split(":")).map(in -> {
                              Set<Region> tuple = new HashSet<>();
-                             tuple.add(regionSet.stream().filter(e -> e.getName().equals(in[0])).findFirst().get());
-                             tuple.add(regionSet.stream().filter(e -> e.getName().equals(in[1])).findFirst().get());
+                             tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[0])).findFirst().get());
+                             tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[1])).findFirst().get());
                              return tuple;
                              }).collect(Collectors.toCollection(ArrayList::new));
         }
 
-        CircularList<Player> playersList = this.initializePlayerList(playersInfo);
-        this.statesAssignement(playersList, statesSet);
-        //Add a call to circularList for reset the initial head pointer (method not implemented yet).
+        this.playersList = Optional.of(this.initializePlayerList(playersInfo));
+        this.statesAssignement();
 
-        this.initializeManagers(info, mapType, playersList);
+        this.initializeManagers();
+        AimManager.getInstance().init(info.subList(0, DEFINED_REGION_TO), info.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
+                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
+        BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
  
-        return new ModelImpl(playersList, statesSet);
+        return new ModelImpl(this.playersList.get(), this.statesSet, this.regionsSet);
     }
 
-//    public Model loadGame(File f) {
-//       if (this.alreadyCalled) {
-//          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
-//       }
-//       this.alreadyCalled=true;
-//       return new ModelImpl();
-//    }
+    /**
+     * Loads a game previously saved.
+     * @param path
+     *            the path for the file to load.
+     * @return a {@link Model} already initialized.
+     */
+    public Model loadGame(final String path) {
+       if (this.alreadyCalled) {
+          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+       }
+       Objects.requireNonNull(path);
+       this.alreadyCalled = true;
+
+       ModelMemento memento = LoadingManager.getInstance().loadGame(path);
+       this.playersList = Optional.of(memento.getPlayers());
+       this.statesSet = memento.getStates();
+       this.regionsSet = memento.getRegions();
+       this.initializeManagers();
+       AimManager.getInstance().recovery(this.playersList.get());
+       BonusCardManager.getInstance().recovery(memento.getCards());
+       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions());
+    }
 
     /**
      * Restores the flag to the initial state. This method can be called if a player decides 
@@ -145,34 +170,39 @@ public final class GameLoader {
      */
     public void gameClosed() {
         this.alreadyCalled = false;
+        this.statesSet = new TreeSet<>((State st1, State st2) -> {
+                                            Random rand = new Random();
+                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
+                                        });
+        this.regionsSet = new HashSet<>();
     }
 
-    private void initializeManagers(final List<Set<Region>> aimManagerInfo, final MapType mapType, final CircularList<Player> players) {
-        AttackManager.getInstance().init(players);
-        DeployManager.getInstance().init(players);
-        AimManager.getInstance().init(aimManagerInfo.subList(0, DEFINED_REGION_TO), aimManagerInfo.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
-                mapType.getDefTargetNum(), mapType.getUndefTargetNum(), players);
+    private void initializeManagers() {
+        AttackManager.getInstance().init(this.playersList.get());
+        DeployManager.getInstance().init(this.playersList.get());
     }
 
-    private void addNeighborStates(final Set<State> stateSet, final Map<String, List<String>> stateNeighbor) {
-        for (State state : stateSet) {
+    private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
+        for (State state : this.statesSet) {
             List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey() == state.getName()).map(e -> e.getValue()).findFirst().get();
-            Set<State> realNeighbors = stateSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
+            Set<State> realNeighbors = this.statesSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
             state.addNeighbouringState(realNeighbors);
         }
     }
 
     private CircularList<Player> initializePlayerList(final List<Triple<String, Color, ControlType>> playersInfo) {
-        CircularList<Player> playersList = new CircularListImpl<>(new ArrayList<>());
+        List<Player> playersList = new ArrayList<>();
         playersInfo.stream().forEach(e -> playersList.add(new PlayerImpl(e.getLeft(), e.getMiddle(), e.getRight(), 0)));
         Collections.shuffle(playersList);
-        return playersList;
+        return new CircularListImpl<>(playersList);
     }
  
-    private void statesAssignement(final CircularList<Player> players, final Set<State> statesSet) {
-        for (State state : statesSet) {
-            players.getHead().addState(state);
-            players.shift();
+    private void statesAssignement() {
+        for (State state : this.statesSet) {
+            this.playersList.get().getHead().addState(state);
+            this.playersList.get().shift();
         }
+        this.playersList.get().setHead(0);
     }
+
 }

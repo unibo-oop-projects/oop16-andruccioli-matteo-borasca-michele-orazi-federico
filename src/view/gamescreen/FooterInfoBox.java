@@ -12,12 +12,18 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Screen;
+import view.ViewImpl;
 
 /**
  * 
- * This class represent bottom row with info about:
- * Attacking/Defending state, attacking/defending dice and a button to start the battle.
- * 
+ * This class represent bottom row of gameScreen view. It contains:
+ * <ul>
+ * <li>Attacking state
+ * <li>Attacking dice
+ * <li>Battle confirmation button
+ * <li>Attacking dice
+ * <li>Defending state
+ * </ul>
  */
 public class FooterInfoBox extends HBox {
 
@@ -30,7 +36,7 @@ public class FooterInfoBox extends HBox {
     private final Label defStateName = new Label("");
     private static final TilePane ATK_DICE = new TilePane();
     private static final TilePane DEF_DICE = new TilePane();
-    private static final JFXButton BATTLE = new JFXButton();
+    private final JFXButton battle = new JFXButton();
 
     /**
      * 
@@ -41,7 +47,7 @@ public class FooterInfoBox extends HBox {
         ATK_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
         DEF_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
 
-        BATTLE.setGraphic(new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm()));
+        battle.setGraphic(new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm()));
 
         atkStateName.setPrefSize(WIDTH / 3, HEIGHT);
         defStateName.setPrefSize(WIDTH / 3, HEIGHT);
@@ -51,15 +57,15 @@ public class FooterInfoBox extends HBox {
         DEF_DICE.setPrefHeight(HEIGHT);
         DEF_DICE.setAlignment(Pos.CENTER);
         DEF_DICE.setHgap(10);
-        BATTLE.setPrefSize(BATTLE.getWidth(), HEIGHT);
+        battle.setPrefSize(battle.getWidth(), HEIGHT);
 
         HBox.setHgrow(atkStateName, Priority.ALWAYS);
         HBox.setHgrow(ATK_DICE, Priority.ALWAYS);
-        HBox.setHgrow(BATTLE, Priority.ALWAYS);
+        HBox.setHgrow(battle, Priority.ALWAYS);
         HBox.setHgrow(DEF_DICE, Priority.ALWAYS);
         HBox.setHgrow(defStateName, Priority.ALWAYS);
 
-        this.getChildren().addAll(atkStateName, ATK_DICE, BATTLE, DEF_DICE, defStateName);
+        this.getChildren().addAll(atkStateName, ATK_DICE, battle, DEF_DICE, defStateName);
     }
 
     /**
@@ -110,5 +116,21 @@ public class FooterInfoBox extends HBox {
      */
     public void updateDefStateName(final String name) {
         this.defStateName.setText(name);
+    }
+
+    /**
+     * 
+     * Register battle button listener.
+     * 
+     * @param slider
+     *              Slider from which take the tank number. //TEST
+     * 
+     */
+    public void registerBattlebtnListenr(final TankChooserSlider slider) {
+        battle.setOnMouseClicked(e -> {
+            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent()) {
+                ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), slider.getValue());
+            }
+        });
     }
 }
