@@ -65,4 +65,9 @@ public interface Model {
      */
     void saveOnFile(String fileName);
 
+    /**
+     * Called when the player want to close the current game, resets all managers to their initial conditions.
+     */
+    void resetGame();
+
 }

@@ -97,4 +97,13 @@ public class ModelImpl implements Model {
         LoadingManager.getInstance().saveGame(CareMementoTaker.getInstance().getMemento(), fileName);
     }
 
+    @Override
+    public void resetGame() {
+        GameLoader.getGameLoader().gameClosed();
+        AimManager.getInstance().resetInitCalled();
+        BonusCardManager.getInstance().resetInitCalled();
+        AttackManager.getInstance().clear();
+        DeployManager.getInstance().clear();
+    }
+
 }
