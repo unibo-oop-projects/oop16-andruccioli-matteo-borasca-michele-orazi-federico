@@ -3,12 +3,14 @@ package tests.model;
 import org.junit.Test;
 import static org.junit.Assert.assertTrue;
 
+import model.AimManager;
+import model.AttackManager;
 import model.BonusCardManager;
-import model.CareMementoTaker;
+import model.DeployManager;
 import model.GameLoader;
+import model.LoadingManager;
 import model.Model;
 import model.ModelImpl;
-import model.ModelMemento;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.region.Region;
@@ -21,6 +23,7 @@ import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -41,6 +44,9 @@ public final class TestGameLoader {
     private static final int EUROPE_NAMERICAS_BONUS = 5;
     private static final int AFRICA_BONUS = 3;
     private static final int SAMERICA_OCEANIA_BONUS = 2;
+    private static final int UNDEFINED_AVAILEABLE_REGIONS = 18;
+    private static final int DEFINED_AVAILEABLE_REGIONS = 24;
+
     private List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
             new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
             new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.AI),
@@ -53,29 +59,30 @@ public final class TestGameLoader {
      */
     @Test
     public void testPerformanceAndExceptionsLaunch() {
+        this.resetGame();
         try {
             long time = System.currentTimeMillis();
             GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
             System.out.println("initGame() chronometer: " + (System.currentTimeMillis() - time) + "msec");
             GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap); //Throws the IllegalStateException.
-            GameLoader.getGameLoader().gameClosed();
+            this.resetGame();
             GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
         } catch (IOException | IllegalStateException e) {
             System.out.println("Exception catched: " + e.getMessage());
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
         try {
             GameLoader.getGameLoader().initGame(null, MapType.ClassicMap);
         } catch (NullPointerException | IOException e) {
             System.out.println("Exception catched: " + e.getMessage());
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
         try {
             GameLoader.getGameLoader().initGame(this.playersInfo, null);
         } catch (NullPointerException | IOException e) {
             System.out.println("Exception catched: " + e.getMessage());
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
     }
 
     /**
@@ -83,6 +90,7 @@ public final class TestGameLoader {
      */
     @Test
     public void testPlayersList() {
+        this.resetGame();
         try {
             Model model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
             List<String> playersNames = this.playersInfo.stream().map(e -> e.getLeft()).collect(Collectors.toList());
@@ -94,7 +102,7 @@ public final class TestGameLoader {
         } catch (IOException e1) {
             e1.printStackTrace();
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
     }
 
     /**
@@ -102,6 +110,7 @@ public final class TestGameLoader {
      */
     @Test
     public void testRegionsAndStates() {
+        this.resetGame();
         List<String> statesNames = new ArrayList<>();
         Set<String> regionsNames = new HashSet<>();
         Set<Integer> regionsBonus = new HashSet<>();
@@ -122,7 +131,7 @@ public final class TestGameLoader {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
     }
 
     /**
@@ -130,6 +139,7 @@ public final class TestGameLoader {
      */
     @Test
     public void testAssignmentStatesToPlayers() {
+        this.resetGame();
         Set<State> statesToCompare = new HashSet<>();
         try {
             Model model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
@@ -138,7 +148,7 @@ public final class TestGameLoader {
         } catch (IOException e1) {
             e1.printStackTrace();
         }
-        GameLoader.getGameLoader().gameClosed();
+        this.resetGame();
     }
 
     /**
@@ -175,11 +185,12 @@ public final class TestGameLoader {
         }
         playersList.setHead(0);
 
-        CareMementoTaker.getInstance().addMemento(new ModelMemento(playersList, statesSet, regionsSet, BonusCardManager.getInstance().getDeck()));
-
         Model m = new ModelImpl(playersList, statesSet, regionsSet);
+        List<Set<Region>> l = new ArrayList<>();
+        l.add(regionsSet);
+        AimManager.getInstance().init(l, l, DEFINED_AVAILEABLE_REGIONS, UNDEFINED_AVAILEABLE_REGIONS, playersList);
         m.saveOnFile("pippo");
-        Model m2 = GameLoader.getGameLoader().loadGame(System.getProperty("user.home") + "\\.risk\\pippo.rsk");
+        Model m2 = GameLoader.getGameLoader().loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\pippo.rsk"));
 
         Set<String> playersNames1 = m.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
         Set<String> playersNames2 = m2.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
@@ -203,8 +214,15 @@ public final class TestGameLoader {
         Set<Region> regions2 = m2.getStates().stream().map(e -> e.getRegion()).collect(Collectors.toSet());
         Set<String> regionsNames = regionsSet.stream().map(e -> e.getName()).collect(Collectors.toSet());
         regions2.forEach(e -> assertTrue("Incorrect loading of States list: incoherence with states' regions names", regionsNames.contains(e.getName())));
+        this.resetGame();
+    }
 
+    private void resetGame() {
         GameLoader.getGameLoader().gameClosed();
+        AimManager.getInstance().resetInitCalled();
+        BonusCardManager.getInstance().resetInitCalled();
+        AttackManager.getInstance().clear();
+        DeployManager.getInstance().clear();
     }
 
 }

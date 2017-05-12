@@ -1,6 +1,7 @@
 package model;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -147,7 +148,7 @@ public final class GameLoader {
      *            the path for the file to load.
      * @return a {@link Model} already initialized.
      */
-    public Model loadGame(final String path) {
+    public Model loadGame(final File path) {
        if (this.alreadyCalled) {
           throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
        }
@@ -175,6 +176,7 @@ public final class GameLoader {
                                             return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
                                         });
         this.regionsSet = new HashSet<>();
+        this.playersList = Optional.empty();
     }
 
     private void initializeManagers() {

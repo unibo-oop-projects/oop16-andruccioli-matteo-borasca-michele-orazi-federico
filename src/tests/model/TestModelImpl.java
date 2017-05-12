@@ -3,6 +3,7 @@ package tests.model;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -130,7 +131,7 @@ public class TestModelImpl {
         model.shiftPlayer();
         model.shiftPlayer();
         model.saveOnFile("pippo");
-        ModelMemento mementoLoaded = LoadingManager.getInstance().loadGame("pippo");
+        ModelMemento mementoLoaded = LoadingManager.getInstance().loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\pippo.rsk"));
         List<String> playersNames = model.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toList());
         List<Color> playersColors = model.getPlayers().stream().map(e -> e.getColor()).collect(Collectors.toList());
         List<ControlType> playersControlType = model.getPlayers().stream().map(e -> e.playerType()).collect(Collectors.toList());
