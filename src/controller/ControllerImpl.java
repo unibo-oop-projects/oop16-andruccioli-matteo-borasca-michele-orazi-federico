@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
@@ -69,6 +70,7 @@ public final class ControllerImpl implements Controller {
             e.printStackTrace();
         }
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        this.view.get().drawMap();
     }
 
     @Override
@@ -114,10 +116,11 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void loadGameFromFile(final String fileName) {
+    public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        this.view.get().drawMap();
     }
 
     @Override
@@ -131,6 +134,11 @@ public final class ControllerImpl implements Controller {
         Objects.requireNonNull(source, "ERROR: NullPointerException, source required non-null.");
         Objects.requireNonNull(destination, "ERROR: NullPointerException, destination required non-null.");
         new StatesAnalyst(this.model.get(), this.view.get(), source, destination, tanksNumber).start();
+    }
+
+    @Override
+    public void resetGame() {
+        this.model.get().resetGame();
     }
 
     @Override

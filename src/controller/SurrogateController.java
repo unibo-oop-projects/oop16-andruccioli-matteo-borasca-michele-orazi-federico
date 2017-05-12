@@ -1,5 +1,6 @@
 package controller;
 
+import java.io.File;
 import java.util.List;
 
 import org.apache.commons.lang3.tuple.Triple;
@@ -111,8 +112,13 @@ public interface SurrogateController {
     /**
      * Loads a game previously saved.
      * @param fileName
-     *                the name of the file.
+     *                the file to read.
      */
-    void loadGameFromFile(String fileName);
+    void loadGameFromFile(File fileName);
 
+    /**
+     * Called when the player want to close the current game, it warns the model of that choice in order to reset 
+     * managers and to permit the return to the initial menu.
+     */
+    void resetGame();
 }
