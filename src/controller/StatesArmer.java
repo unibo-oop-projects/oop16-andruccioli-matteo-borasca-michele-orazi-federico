@@ -11,8 +11,8 @@ import view.View;
  */
 public class StatesArmer extends Thread {
 
-    private Model model;
-    private View view;
+    private final Model model;
+    private final View view;
 
     /**
      * Creates a new StatesArmer.
@@ -24,13 +24,13 @@ public class StatesArmer extends Thread {
     public StatesArmer(final Model m, final View v) {
         this.model = m;
         this.view = v;
+        this.setName("StatesArmer");
     }
 
     @Override
     public void run() {
-        this.setName("StatesArmer");
-        this.model.getDeployManager().setTanksToDeploy();
         do {
+            this.model.getDeployManager().setTanksToDeploy();
             switch (this.model.getActualPlayer().playerType()) {
                 case AI:
                     try {
@@ -48,7 +48,6 @@ public class StatesArmer extends Thread {
             }
             this.model.shiftPlayer();
             this.view.updateInfoPlayer();
-            this.model.getDeployManager().setTanksToDeploy();
         } while (!this.model.getDeployManager().isDeploymentPhaseFinished());
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();

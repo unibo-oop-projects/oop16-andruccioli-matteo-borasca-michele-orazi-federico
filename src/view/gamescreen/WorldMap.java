@@ -38,6 +38,7 @@ public class WorldMap extends StackPane {
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.2;
 
     private final TanksMovementDiag tanksMovDiag = new TanksMovementDiag();
+    private final JFXButton gameStateBtn = new JFXButton("End deploy phase");
 
     private final List<State> viewStateList = new ArrayList<>();
     private final TankChooserSlider tankSlider = new TankChooserSlider(WIDTH / 8);
@@ -89,14 +90,13 @@ public class WorldMap extends StackPane {
         worldMapContainer.resize(WIDTH, HEIGHT);
 
         final HBox gameStateBtnContainer = new HBox();
-        final JFXButton gameStateBtn = new JFXButton("End deploy phase");
         gameStateBtn.setOnMouseClicked(new GameStateButtonListener());
         gameStateBtnContainer.getChildren().add(gameStateBtn);
         gameStateBtnContainer.setAlignment(Pos.TOP_CENTER);
 
         addMoveTanksDiag(this);
 
-        this.getChildren().addAll(gameStateBtnContainer, tankSlider, worldMapContainer);
+        this.getChildren().addAll(tankSlider, gameStateBtnContainer, worldMapContainer);
         WorldMap.setAlignment(tankSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(gameStateBtnContainer, Pos.TOP_CENTER);
     }
@@ -193,6 +193,7 @@ public class WorldMap extends StackPane {
      */
     public void showMoveTanksDiag() {
         tanksMovDiag.show();
+        tanksMovDiag.toFront();
     }
 
     /**
@@ -205,6 +206,16 @@ public class WorldMap extends StackPane {
      */
     public TankChooserSlider getSlider() {
         return this.tankSlider;
+    }
+
+    /**
+     * Button GameStateBtn getter.
+     * 
+     * @return
+     *          GameStateBtn button.
+     */
+    public JFXButton getGameStateBtn() {
+        return gameStateBtn;
     }
 
 }

@@ -25,7 +25,7 @@ public class TestLog {
      */
     @Test
     public void test1() {
-        Model m = new Model(2, 3);
+        final Model m = new Model(2, 3);
         try {
             m.modify(MODIFIED_A, MODIFIED_B);
         } catch (IllegalStateException e) {

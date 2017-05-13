@@ -1,5 +1,7 @@
 package view.gamescreen.listeners;
 
+import java.util.ArrayList;
+
 import com.jfoenix.controls.JFXButton;
 
 import javafx.event.Event;
@@ -17,10 +19,11 @@ public class GameStateButtonListener implements EventHandler<Event> {
     @Override
     public void handle(final Event evt) {
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
-            ViewImpl.getIstance().getController().checkDeployment(ViewImpl.getIstance().getDeployStateList());
+            ViewImpl.getIstance().getController().checkDeployment(new ArrayList<>(ViewImpl.getIstance().getDeployStateList()));
             ViewImpl.getIstance().getDeployStateList().clear();
-            if (ViewImpl.getIstance().isDeploymentFinished()) {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
                 ((JFXButton) evt.getSource()).setText("End Attack Phase");
+                ViewImpl.getIstance().disableAllStates(false);
             }
         } else if ((ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK))) {
             ViewImpl.getIstance().showTanksMovementDiag();

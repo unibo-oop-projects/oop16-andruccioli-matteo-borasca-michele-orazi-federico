@@ -53,12 +53,11 @@ public class StateListener implements EventHandler<Event> {
         this.sideBar.updateTanksNumber(((State) evt.getSource()).getTanks());
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
-            if (ViewImpl.getIstance().getTanksToDeploy() <= 0) {
+            ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
+            ((State) evt.getSource()).updateBadge();
+            ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
+            if (ViewImpl.getIstance().getTanksToDeploy() < 1) {
                 ViewImpl.getIstance().disableAllStates(true);
-            } else {
-                ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
-                ((State) evt.getSource()).updateBadge();
-                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
             }
         } else 
             if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {

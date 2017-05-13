@@ -65,11 +65,20 @@ public class TankChooserSlider extends HBox {
      * 
      * Set max value on slider.
      * 
-     * @param value
-     *              Actual max value.
-     * 
      */
-    public void setMax(final double value) {
-        slider.setMax(value);
+    public void setMax() {
+        switch(ViewImpl.getIstance().getAtkState().get().getTanks()) {
+        case 3:
+            slider.setMax(2);
+            break;
+        case 2:
+            slider.setMax(1);
+            break;
+        case 1:
+            slider.setMax(0);
+            break;
+        default:
+            slider.setMax(3);
+        }
     }
 }

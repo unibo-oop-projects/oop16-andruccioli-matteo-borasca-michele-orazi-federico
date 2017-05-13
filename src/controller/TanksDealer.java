@@ -13,8 +13,8 @@ import view.View;
  */
 public class TanksDealer extends Thread {
 
-    private Model model;
-    private View view;
+    private final Model model;
+    private final View view;
 
     /**
      * Creates a new TanksDealer.

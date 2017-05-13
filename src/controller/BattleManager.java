@@ -12,8 +12,8 @@ import view.View;
  */
 public class BattleManager extends Thread {
 
-    private Model model;
-    private View view;
+    private final Model model;
+    private final View view;
     private static final int WAITING_TIME = 2000;
 
     /**

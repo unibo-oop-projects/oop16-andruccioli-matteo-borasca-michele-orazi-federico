@@ -7,7 +7,7 @@ import view.View;
  */
 public final class Log {
 
-    private View view = null;
+    private View view;
 
     private static class LazyHolder {
         private static final Log SINGLETON = new Log();

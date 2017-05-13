@@ -40,7 +40,10 @@ public final class GameLoader {
 
     private static final int DEFINED_REGION_TO = 4;
     private static final int UNDEFINED_REGION_TO = 6;
-    private boolean alreadyCalled = false;
+    private static final int BASIC_TANKS_NUMBER = 35;
+    private static final int MIN_PLAYER_NUMBER = 3;
+    private static final int TANKS_TO_DECREASE = 5;
+    private boolean alreadyCalled;
     private Set<State> statesSet;
     private Set<Region> regionsSet;
     private Optional<CircularList<Player>> playersList;
@@ -49,11 +52,12 @@ public final class GameLoader {
 
     private GameLoader() {
         this.statesSet = new TreeSet<>((State st1, State st2) -> {
-                                                    Random rand = new Random();
+                                                    final Random rand = new Random();
                                                     return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
                                                 });
         this.regionsSet = new HashSet<>();
         this.playersList = Optional.empty();
+        this.alreadyCalled = false;
     }
 
     /**
@@ -81,15 +85,15 @@ public final class GameLoader {
         Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         this.alreadyCalled = true;
 
-        Set<String> statesNames = new HashSet<>();
-        Set<String> regionsNames = new HashSet<>();
-        Map<String, List<String>> stateNeighbor = new HashMap<>();
-        Map<String, String> stateRegion = new HashMap<>();
+        final Set<String> statesNames = new HashSet<>();
+        final Set<String> regionsNames = new HashSet<>();
+        final Map<String, List<String>> stateNeighbor = new HashMap<>();
+        final Map<String, String> stateRegion = new HashMap<>();
 
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getStatesInitFile())))) {
             String line = reader.readLine();
             while (line != null) {
-                String[] info = line.split(":");
+                final String[] info = line.split(":");
                 statesNames.add(info[0]);
                 regionsNames.add(info[1]);
                 stateRegion.put(info[0], info[1]);
@@ -102,17 +106,17 @@ public final class GameLoader {
         Map<String, Integer> regionBonus = new HashMap<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getRegionsInitFile())))) {
             regionBonus = reader.lines().map(l -> l.split(":")).collect(Collectors.toMap(e -> e[0], e -> Integer.parseInt(e[1])));
-            for (String regionName : regionsNames) {
+            for (final String regionName : regionsNames) {
                 this.regionsSet.add(new RegionImpl(regionName, regionBonus.get(regionName)));
             }
         }
 
         //States creation.
-        for (String state: statesNames) {
-            String regionName = stateRegion.get(state);
-            for (Region region : this.regionsSet) {
+        for (final String state: statesNames) {
+            final String regionName = stateRegion.get(state);
+            for (final Region region : this.regionsSet) {
                 if (region.getName().equals(regionName)) {
-                    State st = new StateImpl(state, region);
+                    final State st = new StateImpl(state, region);
                     st.addTanks(1);
                     this.statesSet.add(st);
                     region.addAssociatedState(st);
@@ -124,7 +128,7 @@ public final class GameLoader {
         List<Set<Region>> info = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(GameLoader.class.getResourceAsStream(mapType.getAimManagerInitFile())))) {
              info = reader.lines().map(l -> l.split(":")).map(in -> {
-                             Set<Region> tuple = new HashSet<>();
+                             final Set<Region> tuple = new HashSet<>();
                              tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[0])).findFirst().get());
                              tuple.add(this.regionsSet.stream().filter(e -> e.getName().equals(in[1])).findFirst().get());
                              return tuple;
@@ -133,7 +137,8 @@ public final class GameLoader {
 
         this.playersList = Optional.of(this.initializePlayerList(playersInfo));
         this.statesAssignement();
-
+        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(BASIC_TANKS_NUMBER - (this.playersList.get().size() - MIN_PLAYER_NUMBER) * TANKS_TO_DECREASE));
+//        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(1));
         this.initializeManagers();
         AimManager.getInstance().init(info.subList(0, DEFINED_REGION_TO), info.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
                 mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
@@ -155,7 +160,7 @@ public final class GameLoader {
        Objects.requireNonNull(path);
        this.alreadyCalled = true;
 
-       ModelMemento memento = LoadingManager.getInstance().loadGame(path);
+       final ModelMemento memento = LoadingManager.getInstance().loadGame(path);
        this.playersList = Optional.of(memento.getPlayers());
        this.statesSet = memento.getStates();
        this.regionsSet = memento.getRegions();
@@ -172,7 +177,7 @@ public final class GameLoader {
     public void gameClosed() {
         this.alreadyCalled = false;
         this.statesSet = new TreeSet<>((State st1, State st2) -> {
-                                            Random rand = new Random();
+                                            final Random rand = new Random();
                                             return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
                                         });
         this.regionsSet = new HashSet<>();
@@ -185,22 +190,22 @@ public final class GameLoader {
     }
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
-        for (State state : this.statesSet) {
-            List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey() == state.getName()).map(e -> e.getValue()).findFirst().get();
-            Set<State> realNeighbors = this.statesSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
+        for (final State state : this.statesSet) {
+            final List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey() == state.getName()).map(e -> e.getValue()).findFirst().get();
+            final Set<State> realNeighbors = this.statesSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
             state.addNeighbouringState(realNeighbors);
         }
     }
 
     private CircularList<Player> initializePlayerList(final List<Triple<String, Color, ControlType>> playersInfo) {
-        List<Player> playersList = new ArrayList<>();
+        final List<Player> playersList = new ArrayList<>();
         playersInfo.stream().forEach(e -> playersList.add(new PlayerImpl(e.getLeft(), e.getMiddle(), e.getRight(), 0)));
         Collections.shuffle(playersList);
         return new CircularListImpl<>(playersList);
     }
  
     private void statesAssignement() {
-        for (State state : this.statesSet) {
+        for (final State state : this.statesSet) {
             this.playersList.get().getHead().addState(state);
             this.playersList.get().shift();
         }
