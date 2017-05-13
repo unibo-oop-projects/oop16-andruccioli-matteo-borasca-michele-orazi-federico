@@ -7,6 +7,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
+import view.gamescreen.events.InfoPlayerEvent;
+import view.gamescreen.listeners.GameStateButtonListener;
 
 /**
  * 
@@ -55,6 +57,8 @@ public class PlayerInfoSidebar extends StackPane {
 
         labelContainer.getChildren().addAll(playerInfoContainer, stateInfoContainer, cardsContainer);
         this.getChildren().add(labelContainer);
+
+        this.addEventHandler(InfoPlayerEvent.PLAYER_INFO_UPDATE, new GameStateButtonListener());
     }
 
     /**
