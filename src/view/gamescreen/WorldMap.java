@@ -146,7 +146,7 @@ public class WorldMap extends StackPane {
     public void enablesActivePlayerStates() {
         getStatelist().forEach(s -> {
             if (s.getOwner().equals(ViewImpl.getIstance().getPlayerList().getHead().getName())) {
-                s.setDisable(true);
+                s.setDisable(false);
             }
         });
     }

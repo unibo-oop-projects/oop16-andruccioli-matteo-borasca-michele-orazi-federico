@@ -36,6 +36,7 @@ public class State extends SVGPath {
         setContent(info[1]);
         this.getStyleClass().add("state-svg");
         this.setHover(true);
+        this.setDisable(true);
     }
 
 
@@ -148,7 +149,7 @@ public class State extends SVGPath {
      * 
      */
     public void updateBadge() {
-        getIcon().getBadge().setText(String.valueOf(Integer.parseInt(getIcon().getBadge().getText())));
+        getIcon().getBadge().setText(String.valueOf(Integer.parseInt(getIcon().getBadge().getText()) + 1));
     }
 
 }

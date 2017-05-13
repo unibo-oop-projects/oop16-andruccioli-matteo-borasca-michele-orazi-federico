@@ -125,7 +125,7 @@ public final class ViewImpl implements View {
     @Override
     public void deployTanks() {
         gameScreen.getWorldMap().enablesActivePlayerStates();
-        setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTotalTanksToDeploy());
+        setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
     }
 
     @Override

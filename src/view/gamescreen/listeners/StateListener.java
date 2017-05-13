@@ -93,8 +93,8 @@ public class StateListener implements EventHandler<Event> {
 
     @Override
     public void handle(final Event event) {
-        if (event instanceof MouseEvent) {
-            handleMouseEvent((MouseEvent) event); 
+        if (event instanceof MouseEvent && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            handleMouseEvent((MouseEvent) event);
         }
         if (event instanceof StateUpdatedEvent) {
             handleActionEvent((StateUpdatedEvent) event);
