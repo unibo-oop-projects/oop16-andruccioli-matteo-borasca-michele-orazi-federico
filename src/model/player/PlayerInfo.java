@@ -53,6 +53,11 @@ public interface PlayerInfo extends Serializable {
     int getTotalTanksToDeploy();
 
     /**
+     * @return amount of tanks which can be deployed this turn
+     */
+    int getTanksToDeploy();
+
+    /**
      * @return The Aim associated to this Player.
      */
     Aim getAim();
