@@ -44,11 +44,6 @@ public interface Player extends PlayerInfo {
     void decreaseTotalTanksToDeploy(int nTanks);
 
     /**
-     * @return amount of tanks which can be deployed this turn
-     */
-    int getTanksToDeploy();
-
-    /**
      * this method sets amount of tanks player must deploy at the beginning of
      * his turn.
      * 
