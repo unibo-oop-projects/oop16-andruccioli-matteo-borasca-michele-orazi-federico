@@ -9,12 +9,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.junit.Test;
 
 import model.CareMementoTaker;
+import model.GameLoader;
 import model.LoadingManager;
 import model.Model;
 import model.ModelImpl;
@@ -29,6 +33,7 @@ import utils.CircularList;
 import utils.CircularListImpl;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
 
 /**
  * Tests {@link model.Model}.
@@ -151,6 +156,31 @@ public class TestModelImpl {
         mementoLoaded.getPlayers().forEach(e -> assertTrue("Wrong correspondence between players tanks to deploy lists", playersTanksToDeploy.contains(e.getTotalTanksToDeploy())));
         mementoLoaded.getStates().forEach(e -> assertTrue("Wrong correspondence between states name lists", statesNames.contains(e.getName())));
         mementoLoaded.getRegions().forEach(e -> assertTrue("Wrong correspondence between regions name lists", regionsNames.contains(e.getName())));
+    }
+
+    /**
+     * Tests {@link model.Model#resetGame()} method.
+     */
+    @Test
+    public void testResetGame() {
+        final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+                new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+                new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.AI),
+                new ImmutableTriple<>("Ian McKellen", Color.BLACK, ControlType.AI),
+                new ImmutableTriple<>("Emma Watson", Color.RED, ControlType.HUMAN));
+        Model model = null;
+        try {
+            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+        } catch (Exception e) {
+            System.out.println("Exception catched: " + e.getMessage());
+        }
+        Objects.requireNonNull(model);
+        model.resetGame();
+        try {
+            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+        } catch (Exception e) {
+            System.out.println("Exception catched: " + e.getMessage());
+        }
     }
 
 }
