@@ -26,6 +26,7 @@ public class TanksDealer extends Thread {
     public TanksDealer(final Model m, final View v) {
         this.model = m;
         this.view = v;
+        this.setName("TanksDealer");
     }
 
     @Override

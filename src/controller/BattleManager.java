@@ -26,6 +26,7 @@ public class BattleManager extends Thread {
     public BattleManager(final Model m, final View v) {
         this.model = m;
         this.view = v;
+        this.setName("BattleManager");
     }
 
     @Override

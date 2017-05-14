@@ -40,6 +40,7 @@ public class StatesAnalyst extends Thread {
         this.source = source;
         this.destination = destination;
         this.tanksNumber = tanksNumber;
+        this.setName("StatesAnalyst");
     }
 
     @Override
