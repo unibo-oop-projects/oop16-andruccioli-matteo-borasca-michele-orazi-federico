@@ -49,10 +49,15 @@ public abstract class AbstractRegionAim implements Aim {
     public boolean checkRegions() {
         return this.player.getRegions().containsAll(this.regions) ? true : false;
     }
-    
-    public List<Region> getRegionList(){
+
+    /**
+     * 
+     * @return a copy of Regions assigned to player.
+     *
+     */
+    public List<Region> getRegionList() {
         return new LinkedList<>(this.regions);
-        
+
     }
 
     @Override
