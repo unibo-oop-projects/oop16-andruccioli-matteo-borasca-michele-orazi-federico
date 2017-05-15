@@ -162,6 +162,10 @@ public class TestFactory {
             @Override
             public void updateStates(final List<StateInfo> assignment) {
             }
+
+            @Override
+            public void drawMap() {
+            }
         });
     }
 
