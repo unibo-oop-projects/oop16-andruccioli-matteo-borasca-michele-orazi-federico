@@ -74,7 +74,7 @@ public final class DeployManager {
             p.getKey().addTanks(p.getValue());
             temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
         }
-        Log.getLog().send(temp.substring(0, temp.lastIndexOf(',')));
+        Log.getLog().send(temp);
         this.players.getHead().resetTanksToDeploy();
         if (AimManager.getInstance().checkWin()) {
             throw new GameOverException(this.players.getHead().getName());
@@ -90,7 +90,7 @@ public final class DeployManager {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        return this.players.getHead().getTotalTanksToDeploy() == 0;
+        return this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0;
     }
 
     /**

@@ -4,9 +4,10 @@ import java.util.List;
 
 import com.jfoenix.controls.JFXButton;
 
-
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -76,9 +77,11 @@ public class FooterInfoBox extends HBox {
      * 
      */
     public static synchronized void updateAtkDice(final List<Integer> valueList) {
-        ATK_DICE.getChildren().clear();
-        valueList.iterator().forEachRemaining(v -> {
+        Platform.runLater(() -> {
+            ATK_DICE.getChildren().clear();
+            valueList.iterator().forEachRemaining(v -> {
             ATK_DICE.getChildren().add(new Dice(v.intValue()));
+            });
         });
     }
 
@@ -90,9 +93,11 @@ public class FooterInfoBox extends HBox {
      * 
      */
     public static synchronized void updateDefDice(final List<Integer> valueList) {
-        DEF_DICE.getChildren().clear();
-        valueList.iterator().forEachRemaining(v -> {
-            DEF_DICE.getChildren().add(new Dice(v.intValue()));
+        Platform.runLater(() -> {
+            DEF_DICE.getChildren().clear();
+            valueList.iterator().forEachRemaining(v -> {
+                DEF_DICE.getChildren().add(new Dice(v.intValue()));
+            });
         });
     }
 

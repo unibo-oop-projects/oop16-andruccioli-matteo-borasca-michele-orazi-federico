@@ -15,11 +15,11 @@ import view.View;
  */
 public class StatesAnalyst extends Thread {
 
-    private Model model;
-    private View view;
-    private StateInfo source;
-    private StateInfo destination;
-    private int tanksNumber;
+    private final Model model;
+    private final View view;
+    private final StateInfo source;
+    private final StateInfo destination;
+    private final int tanksNumber;
 
     /**
      * Creates a new StatesAnalyst.
@@ -40,6 +40,7 @@ public class StatesAnalyst extends Thread {
         this.source = source;
         this.destination = destination;
         this.tanksNumber = tanksNumber;
+        this.setName("StatesAnalyst");
     }
 
     @Override

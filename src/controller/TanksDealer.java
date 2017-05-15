@@ -13,8 +13,8 @@ import view.View;
  */
 public class TanksDealer extends Thread {
 
-    private Model model;
-    private View view;
+    private final Model model;
+    private final View view;
 
     /**
      * Creates a new TanksDealer.
@@ -26,6 +26,7 @@ public class TanksDealer extends Thread {
     public TanksDealer(final Model m, final View v) {
         this.model = m;
         this.view = v;
+        this.setName("TanksDealer");
     }
 
     @Override

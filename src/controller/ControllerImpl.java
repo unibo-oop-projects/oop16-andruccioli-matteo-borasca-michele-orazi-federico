@@ -13,6 +13,7 @@ import javafx.util.Pair;
 import model.GameLoader;
 import model.Model;
 import model.state.StateInfo;
+import utils.Log;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -26,7 +27,7 @@ public final class ControllerImpl implements Controller {
 
     private Optional<Model> model;
     private Optional<View> view;
-    private Semaphore sem;
+    private final Semaphore sem;
 
     private static class LazyController {
         private static final ControllerImpl SINGLETON = new ControllerImpl();
@@ -71,6 +72,7 @@ public final class ControllerImpl implements Controller {
         }
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
         this.view.get().drawMap();
+        Log.getLog().registerView(this.view.get());
     }
 
     @Override
@@ -126,6 +128,9 @@ public final class ControllerImpl implements Controller {
     @Override
     public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
         Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
+        if (choice.isEmpty()) {
+            throw new IllegalArgumentException("Choiche list void.");
+        }
         new TanksAnalyst(this.model.get(), this.view.get(), choice).start();
     }
 
@@ -139,6 +144,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void resetGame() {
         this.model.get().resetGame();
+        StatusManager.getStatusManager().setGameStatus(Status.INITIALIZATION);
     }
 
     @Override

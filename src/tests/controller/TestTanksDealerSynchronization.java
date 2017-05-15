@@ -1,0 +1,136 @@
+package tests.controller;
+
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
+import org.junit.Test;
+
+import controller.ControllerFactory;
+import controller.StatusManager;
+import controller.TanksAnalyst;
+import controller.TanksDealer;
+import javafx.util.Pair;
+import model.GameLoader;
+import model.Model;
+import model.player.PlayerInfo;
+import model.state.StateInfo;
+import utils.CircularList;
+import utils.Log;
+import utils.enumerations.Color;
+import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
+import utils.enumerations.Status;
+import view.View;
+
+/**
+ * Tests {@link controller.TanksDealer}.
+ */
+public class TestTanksDealerSynchronization {
+
+    private static final int WAITING_TIME = 500;
+
+    private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+            new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+            new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.HUMAN),
+            new ImmutableTriple<>("Ian McKellen", Color.BLACK, ControlType.HUMAN),
+            new ImmutableTriple<>("Emma Watson", Color.RED, ControlType.HUMAN));
+
+    /**
+     * Tests synchronization between {@link controller.TanksDealer} and {@link controller.TanksAnalyst}.
+     */
+    @Test
+    public void testTanksDealer() {
+        Model model = null;
+        try {
+            model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
+            Log.getLog().registerView(this.dummyView);
+            StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        Objects.requireNonNull(model);
+        for (int i = 0; i < model.getPlayers().size(); i++) {
+            final TanksDealer tanksDealer = new TanksDealer(model, this.dummyView);
+            tanksDealer.start();
+            try {
+                Thread.sleep(WAITING_TIME);
+            } catch (InterruptedException e) { }
+            if (model.getActualPlayer().playerType() == ControlType.HUMAN) {
+                assertTrue("Error: TanksDealer not alive", tanksDealer.isAlive());
+                assertSame("Error: TanksDealer not waiting", tanksDealer.getState(), Thread.State.WAITING);
+                final TanksAnalyst tanksAnalyst = new TanksAnalyst(model, this.dummyView, 
+                                                      new ArrayList<>(Arrays.asList(
+                                                              new Pair<>(model.getActualPlayer().getStates().stream().findFirst().get(), model.getActualPlayer().getTanksToDeploy()))));
+                tanksAnalyst.start();
+                try {
+                    Thread.sleep(WAITING_TIME);
+                } catch (InterruptedException e1) { }
+            }
+            System.out.println("Thread state: " + tanksDealer.getState());
+            assertSame("Error: TanksDealer not terminated", tanksDealer.getState(), Thread.State.TERMINATED);
+            assertSame("Incorrect status", ControllerFactory.getController().getGameStatus(), Status.ATTACK);
+            model.shiftPlayer();
+        }
+    }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+    };
+}

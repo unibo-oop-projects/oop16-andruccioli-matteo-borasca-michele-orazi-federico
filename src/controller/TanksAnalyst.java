@@ -17,9 +17,9 @@ import view.View;
  */
 public class TanksAnalyst extends Thread {
 
-    private Model model;
-    private View view;
-    private List<Pair<StateInfo, Integer>> choice;
+    private final Model model;
+    private final View view;
+    private final List<Pair<StateInfo, Integer>> choice;
 
     /**
      * Creates a new TanksAnalyst.
@@ -35,11 +35,11 @@ public class TanksAnalyst extends Thread {
         this.model = m;
         this.view = v;
         this.choice = choice;
+        this.setName("TanksAnalyst");
     }
 
     @Override
     public void run() {
-        this.setName("TanksAnalyst");
         try {
             this.model.getDeployManager().assignmentCheck(this.choice.stream()
                                                           .map(e -> new Pair<model.state.State, Integer>(e.getKey().forwarder(), e.getValue()))

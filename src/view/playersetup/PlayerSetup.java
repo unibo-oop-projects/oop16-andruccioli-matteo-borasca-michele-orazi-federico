@@ -46,7 +46,7 @@ public class PlayerSetup extends Application {
     private static final double BATTLE_ICON_SIZE = 32;
  
     private static final int MAX_N_PLAYERS = 6;
-    private static final int MIN_N_PLAYERS = 4;
+    private static final int MIN_N_PLAYERS = 3;
 
     private final BorderPane mainPane = new BorderPane();
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));

@@ -125,7 +125,7 @@ public final class ViewImpl implements View {
     @Override
     public void deployTanks() {
         gameScreen.getWorldMap().enablesActivePlayerStates();
-        setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTotalTanksToDeploy());
+        setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
     }
 
     @Override
@@ -171,6 +171,8 @@ public final class ViewImpl implements View {
     @Override
     public void deployPhaseFinished() {
         this.deployPhaseCheck = true;
+//        gameScreen.getWorldMap().printMessageonScreen();
+        this.controller.initBattle();
     }
 
     @Override
@@ -228,6 +230,7 @@ public final class ViewImpl implements View {
     @Override
     public void updateLog(final String msg) {
         // TODO Auto-generated method stub
+        System.out.println(msg);
     }
 
     /**
@@ -296,6 +299,8 @@ public final class ViewImpl implements View {
      */
     public void setAtkState(final StateInfo atkState) {
         this.atkState = Optional.of(atkState);
+        gameScreen.getWorldMap().getSlider().setVisible(true);
+        gameScreen.getWorldMap().getSlider().setMax();
     }
 
     /**

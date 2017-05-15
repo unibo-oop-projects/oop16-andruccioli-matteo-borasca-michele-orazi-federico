@@ -12,8 +12,8 @@ import view.View;
  */
 public class BattleManager extends Thread {
 
-    private Model model;
-    private View view;
+    private final Model model;
+    private final View view;
     private static final int WAITING_TIME = 2000;
 
     /**
@@ -26,6 +26,7 @@ public class BattleManager extends Thread {
     public BattleManager(final Model m, final View v) {
         this.model = m;
         this.view = v;
+        this.setName("BattleManager");
     }
 
     @Override

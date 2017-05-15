@@ -53,12 +53,11 @@ public class StateListener implements EventHandler<Event> {
         this.sideBar.updateTanksNumber(((State) evt.getSource()).getTanks());
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
-            if (ViewImpl.getIstance().getTanksToDeploy() <= 0) {
+            ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
+            ((State) evt.getSource()).updateBadge();
+            ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
+            if (ViewImpl.getIstance().getTanksToDeploy() < 1) {
                 ViewImpl.getIstance().disableAllStates(true);
-            } else {
-                ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
-                ((State) evt.getSource()).updateBadge();
-                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
             }
         } else 
             if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
@@ -93,8 +92,8 @@ public class StateListener implements EventHandler<Event> {
 
     @Override
     public void handle(final Event event) {
-        if (event instanceof MouseEvent) {
-            handleMouseEvent((MouseEvent) event); 
+        if (event instanceof MouseEvent && event.getEventType().equals(MouseEvent.MOUSE_CLICKED)) {
+            handleMouseEvent((MouseEvent) event);
         }
         if (event instanceof StateUpdatedEvent) {
             handleActionEvent((StateUpdatedEvent) event);

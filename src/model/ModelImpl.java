@@ -1,7 +1,7 @@
 package model;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+//import java.text.SimpleDateFormat;
+//import java.util.Date;
 import java.util.Set;
 
 import model.player.Player;
@@ -16,9 +16,9 @@ import utils.CircularList;
  */
 public class ModelImpl implements Model {
 
-    private CircularList<Player> players;
-    private Set<State> states;
-    private Set<Region> regions;
+    private final CircularList<Player> players;
+    private final Set<State> states;
+    private final Set<Region> regions;
     private Player actualPlayer;
 
     /**
@@ -86,13 +86,10 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    //CHECKSTYLE:OFF:checkstyle:final
-    //Warning suppression motivation: CheckStyle marks fileName with a warning saying that it must be final.
-    //This is not possible because there is a change of the value of fileName in a particular case.
-    public void saveOnFile(String fileName) {
-        if (fileName == null || fileName.equals("")) {
-            fileName = new SimpleDateFormat("yyyyMMdd-hhmmss'.rsk'").format(new Date());
-        }
+    public void saveOnFile(final String fileName) {
+//        if (fileName == null || fileName.equals("")) {
+//            fileName = new SimpleDateFormat("yyyyMMdd-hhmmss'.rsk'").format(new Date());
+//        }
         this.autoSave();
         LoadingManager.getInstance().saveGame(CareMementoTaker.getInstance().getMemento(), fileName);
     }
