@@ -8,6 +8,7 @@ import model.player.Player;
 import model.region.Region;
 import model.state.State;
 import utils.CircularList;
+import utils.enumerations.MapType;
 
 /**
  * Captures and externalises a partial snapshot of a Model's subclass internal state, so that the subclass can be
@@ -25,6 +26,7 @@ public class ModelMemento implements Serializable {
     private final Set<State> states;
     private final Set<Region> regions;
     private final List<BonusCard> cards;
+    private final MapType map;
 
     /**
      * 
@@ -37,11 +39,12 @@ public class ModelMemento implements Serializable {
      * @param cards
      *          The list of cards.
      */
-    public ModelMemento(final CircularList<Player> players, final Set<State> states, final Set<Region> regions, final List<BonusCard> cards) {
+    public ModelMemento(final CircularList<Player> players, final Set<State> states, final Set<Region> regions, final List<BonusCard> cards, final MapType map) {
         this.players = players;
         this.states = states;
         this.regions = regions;
         this.cards = cards;
+        this.map = map;
     }
 
     /**
@@ -76,6 +79,15 @@ public class ModelMemento implements Serializable {
      */
     public List<BonusCard> getCards() {
         return this.cards;
+    }
+
+    /**
+     * 
+     * @return 
+     *      The MapType.
+     */
+    public MapType getMap() {
+        return this.map;
     }
 
 }

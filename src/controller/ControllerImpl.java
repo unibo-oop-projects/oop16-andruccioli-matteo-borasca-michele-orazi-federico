@@ -11,6 +11,7 @@ import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
 import model.BonusCard;
+import model.GameLoader;
 import model.Model;
 import model.state.StateInfo;
 import utils.Log;
@@ -66,11 +67,11 @@ public final class ControllerImpl implements Controller {
         Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
         Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         try {
-            this.registerModel(this.model.get().getGameLoader().initGame(playersInfo, mapType));
+            this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
         } catch (IOException e) {
             e.printStackTrace();
         }
-        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.empty());
         this.view.get().drawMap();
         Log.getLog().registerView(this.view.get());
     }
@@ -120,8 +121,8 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
-        this.registerModel(this.model.get().getGameLoader().loadGame(fileName));
-        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
+        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.of(this.model.get().getMap()));
         this.view.get().drawMap();
     }
 

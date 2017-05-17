@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import controller.SurrogateController;
+import javafx.animation.Animation.Status;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.Event;
@@ -14,6 +15,7 @@ import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.MapType;
 import view.gamescreen.FooterBattleInfo;
 import view.gamescreen.GameScreen;
 import view.gamescreen.events.InfoPlayerEvent;
@@ -95,9 +97,10 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList) {
+    public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList, final Optional<MapType> map) {
         this.playerList = playerList;
         this.stateList = stateList;
+        this.gameMap = map.get().
     }
 
     @Override
@@ -126,6 +129,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void deployTanks() {
+        disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
         setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
     }
@@ -133,7 +137,9 @@ public final class ViewImpl implements View {
     @Override
     public void revertAction() {
         Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(DEPLOY_ERR));
-
+        if (getController().getGameStatus().equals(utils.enumerations.Status.DEPLOYMENT) || getController().getGameStatus().equals(utils.enumerations.Status.INITIALIZATION)) {
+            deployTanks(); 
+        }
     }
 
     @Override

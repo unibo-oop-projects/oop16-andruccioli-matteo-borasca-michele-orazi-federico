@@ -5,6 +5,7 @@ import java.util.Set;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.MapType;
 
 /**
  * Interface for a Model. It manages the logic of the game.
@@ -79,5 +80,10 @@ public interface Model {
      * Called when the player want to close the current game, resets all managers to their initial conditions.
      */
     void resetGame();
+
+    /**
+     * @return the current {@link utils.enumerations.MapType}.
+     */
+    MapType getMap();
 
 }

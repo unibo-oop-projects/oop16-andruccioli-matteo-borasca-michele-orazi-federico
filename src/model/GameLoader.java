@@ -135,7 +135,7 @@ public final class GameLoader implements GameLoaderInterface {
                 mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
         BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
  
-        return new ModelImpl(this.playersList.get(), this.statesSet, this.regionsSet);
+        return new ModelImpl(this.playersList.get(), new HashSet<>(this.statesSet), this.regionsSet, mapType);
     }
 
     @Override
@@ -153,7 +153,7 @@ public final class GameLoader implements GameLoaderInterface {
        this.initializeManagers();
        AimManager.getInstance().recovery(this.playersList.get());
        BonusCardManager.getInstance().recovery(memento.getCards());
-       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions());
+       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions(), memento.getMap());
     }
 
     /**

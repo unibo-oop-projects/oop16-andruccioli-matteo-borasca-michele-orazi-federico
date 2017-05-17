@@ -1,12 +1,14 @@
 package view;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.MapType;
 
 /**
  * 
@@ -29,11 +31,13 @@ public interface View {
      * @param circularList
      *                      List of players of the current game.
      *
-     *@param set
+     * @param set
      *                      List of all states.
+     * @param map
+     *                      the map type.
      * 
      */
-    void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set);
+    void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map);
 
     /**
      * 
