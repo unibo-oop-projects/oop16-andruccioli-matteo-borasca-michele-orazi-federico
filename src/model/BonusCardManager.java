@@ -23,7 +23,7 @@ import model.state.State;
  * bonusCard combo for Tanks.
  *
  */
-public final class BonusCardManager {
+public final class BonusCardManager implements BonusCardManagerInterface {
 
     private static final int SECOND_TYPE_CARD_NUM = 2;
     private static final int TANKS_PER_STATE_OWNED = 2;
@@ -219,20 +219,7 @@ public final class BonusCardManager {
         }
     }
 
-    /**
-     * 
-     * This method calculates the number of tanks related to the combo traded,
-     * add this number of tanks to the amount of tank available to the player,
-     * removes those cards of which the combo is made up from the player's
-     * BonusCard list, add those card to the bonusCardDeck.
-     * 
-     * @param player
-     *            player who required the trade;
-     * 
-     * @param combo
-     *            combo traded for tanks;
-     * 
-     */
+    @Override
     public void tradeCombo(final Player player, final List<BonusCard> combo) {
         if (player == null) {
             throw new IllegalArgumentException("player must be a non null object");
@@ -417,18 +404,7 @@ public final class BonusCardManager {
         return numWithState;
     }
 
-    /**
-     * 
-     * This method tries to establish which is the best combo of BonusCard
-     * available to the player.
-     * 
-     * @param player
-     *            player who owns the combo;
-     * 
-     * @return the best combo of the player if the player has at least one
-     *         combo, a void list otherwise.
-     * 
-     */
+    @Override
     public List<BonusCard> getBestCombo(final Player player) {
         if (player == null) {
             throw new IllegalArgumentException("player must be a non null object");

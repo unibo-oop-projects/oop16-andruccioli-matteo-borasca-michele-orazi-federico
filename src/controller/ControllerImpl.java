@@ -10,7 +10,7 @@ import java.util.concurrent.Semaphore;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.GameLoader;
+import model.BonusCard;
 import model.Model;
 import model.state.StateInfo;
 import utils.Log;
@@ -66,7 +66,7 @@ public final class ControllerImpl implements Controller {
         Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
         Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
         try {
-            this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
+            this.registerModel(this.model.get().getGameLoader().initGame(playersInfo, mapType));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -120,7 +120,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
-        this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
+        this.registerModel(this.model.get().getGameLoader().loadGame(fileName));
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
         this.view.get().drawMap();
     }
@@ -145,6 +145,17 @@ public final class ControllerImpl implements Controller {
     public void resetGame() {
         this.model.get().resetGame();
         StatusManager.getStatusManager().setGameStatus(Status.INITIALIZATION);
+    }
+
+    @Override
+    public List<BonusCard> getBestCombo() {
+        return this.model.get().getBonusCardManager().getBestCombo(this.model.get().getActualPlayer().forwarder());
+    }
+
+    @Override
+    public void tradeCombo(final List<BonusCard> choice) {
+        Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
+        this.model.get().getBonusCardManager().tradeCombo(this.model.get().getActualPlayer().forwarder(), choice);
     }
 
     @Override
