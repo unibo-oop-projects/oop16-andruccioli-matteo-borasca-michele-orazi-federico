@@ -35,17 +35,27 @@ public interface Model {
     /**
      * @return the singleton {@link AttackManager}.
      */
-    AttackManager getAttackManager();
+    AttackManagerInterface getAttackManager();
 
     /**
      * @return the singleton {@link AIManager}.
      */
-    AIManager getAIManager();
+    AIManagerInterface getAIManager();
 
     /**
      * @return the singleton {@link DeployManager}.
      */
-    DeployManager getDeployManager();
+    DeployManagerInterface getDeployManager();
+
+    /**
+     * @return the singleton {@link BonusCardManagerInterface}.
+     */
+    BonusCardManagerInterface getBonusCardManager();
+
+    /**
+     * @return the singleton {@link GameLoader}.
+     */
+    GameLoaderInterface getGameLoader();
 
     /**
      * @return the player who is currently playing .

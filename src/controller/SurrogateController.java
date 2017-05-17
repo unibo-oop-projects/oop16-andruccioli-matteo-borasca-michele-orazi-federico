@@ -6,6 +6,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
+import model.BonusCard;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -121,4 +122,17 @@ public interface SurrogateController {
      * managers and to permit the return to the initial menu.
      */
     void resetGame();
+
+    /**
+     * Gets the best combo for the current player.
+     * @return the best combo.
+     */
+    List<BonusCard> getBestCombo();
+
+    /**
+     * Sends to {@link model.BonusCardManager} the bonus cards combo chosen by the player.
+     * @param choice
+     *          the choice selected by the player.
+     */
+    void tradeCombo(List<BonusCard> choice);
 }

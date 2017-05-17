@@ -246,14 +246,19 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public String toString() {
-        return "Player: " + this.name + "  Color: " + this.color.toString();
-    }
-
-    @Override
     public void addBonusCardCollection(final Collection<BonusCard> bonusCardColl) {
         bonusCardColl.stream().forEach(bc -> this.addBonusCard(bc));
 
+    }
+
+    @Override
+    public Player forwarder() {
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return "Player: " + this.name + "  Color: " + this.color.toString();
     }
 
 }

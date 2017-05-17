@@ -50,6 +50,7 @@ public class BattleManager extends Thread {
                     this.model.getAttackManager().evaluateResults();
                     this.view.updateDice(this.model.getAttackManager().getDice());
                     this.view.updateStates();
+                    this.view.updateInfoPlayer();
                     break;
                 default:
             }

@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Objects;
 //import java.text.SimpleDateFormat;
 //import java.util.Date;
 import java.util.Set;
@@ -60,18 +61,28 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public AttackManager getAttackManager() {
+    public AttackManagerInterface getAttackManager() {
         return AttackManager.getInstance();
     }
 
     @Override
-    public AIManager getAIManager() {
+    public AIManagerInterface getAIManager() {
         return AIManager.getInstance();
     }
 
     @Override
-    public DeployManager getDeployManager() {
+    public DeployManagerInterface getDeployManager() {
         return DeployManager.getInstance();
+    }
+
+    @Override
+    public BonusCardManagerInterface getBonusCardManager() {
+        return BonusCardManager.getInstance();
+    }
+
+    @Override
+    public GameLoaderInterface getGameLoader() {
+        return GameLoader.getGameLoader();
     }
 
     @Override
@@ -87,6 +98,7 @@ public class ModelImpl implements Model {
 
     @Override
     public void saveOnFile(final String fileName) {
+        Objects.requireNonNull(fileName);
 //        if (fileName == null || fileName.equals("")) {
 //            fileName = new SimpleDateFormat("yyyyMMdd-hhmmss'.rsk'").format(new Date());
 //        }

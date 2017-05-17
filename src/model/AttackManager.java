@@ -15,7 +15,7 @@ import utils.Log;
  * Class that manages the attack between two States. It's a thread-safe Singleton class.
  *
  */
-public final class AttackManager {
+public final class AttackManager implements AttackManagerInterface {
 
     private static final String NOT_INITIALIZED_ERROR_MESSAGE = "AttackManager not initialized.";
     private static final int DEFAULT_DEFENDING_TANKS = 3;
@@ -67,26 +67,7 @@ public final class AttackManager {
         }
     }
 
-    /**
-     * Method used to set attacker, defender and number of attacking tanks after
-     * having checked these values validity.
-     * 
-     * @param attacker
-     *            attacking state
-     * 
-     * 
-     * @param defender
-     *            defending state
-     * 
-     * @param nTanks
-     *            number of thanks the attacker wants to attack with
-     * 
-     * @throws IllegalArgumentException
-     *             if arguments are received in the wrong order (the first and
-     *             the second state passed are supposed to be respectively
-     *             suitable as attacker and defender ) or nTanks is not
-     *             appropriate
-     */
+    @Override
     public void attackStateCheck(final State attacker, final State defender, final int nTanks)
             throws IllegalArgumentException {
         if (!this.initialized) {
@@ -117,12 +98,7 @@ public final class AttackManager {
         }
     }
 
-    /**
-     * Method that evalutes the result of the attack between the states checked before.
-     * 
-     * @throws GameOverException
-     *          if the player has won the game.
-     */
+    @Override
     public void evaluateResults() throws GameOverException {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
@@ -157,10 +133,7 @@ public final class AttackManager {
         }
     }
 
-    /**
-     * 
-     * @return The last attack dice rolled.
-     */
+    @Override
     public List<Pair<Integer, Integer>> getDice() {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
@@ -180,17 +153,7 @@ public final class AttackManager {
         return this.conquered;
     }
 
-    /**
-     * Method used to let the current player move some of his tanks from the
-     * attacking state to another state.
-     * 
-     * @param nTanks
-     *            number of thanks the attacker wants to move
-     * 
-     * @throws IllegalArgumentException
-     *             if nTanks is not appropriate
-     */
-
+    @Override
     public void moveTanks(final int nTanks) throws IllegalArgumentException {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
