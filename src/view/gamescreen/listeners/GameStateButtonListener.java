@@ -25,12 +25,15 @@ public class GameStateButtonListener implements EventHandler<Event> {
                 ((JFXButton) evt.getSource()).setText("End Attack Phase");
                 ViewImpl.getIstance().disableAllStates(false);
             }
+            ViewImpl.getIstance().resetView();
         } else if ((ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK))) {
             ViewImpl.getIstance().showTanksMovementDiag();
             ((JFXButton) evt.getSource()).setText("End Turn");
+            ViewImpl.getIstance().resetView();
         } else if ((ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT))) {
             ViewImpl.getIstance().getController().endTurn();
             ((JFXButton) evt.getSource()).setText("End deploy Phase");
+            ViewImpl.getIstance().resetView();
         }
     }
 

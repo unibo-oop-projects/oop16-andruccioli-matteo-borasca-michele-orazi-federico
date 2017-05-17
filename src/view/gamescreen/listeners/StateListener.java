@@ -8,8 +8,8 @@ import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.enumerations.Status;
 import view.ViewImpl;
-import view.gamescreen.FooterInfoBox;
-import view.gamescreen.PlayerInfoSidebar;
+import view.gamescreen.FooterBattleInfo;
+import view.gamescreen.FooterPlayerInfo;
 import view.gamescreen.State;
 import view.gamescreen.events.StateUpdatedEvent;
 
@@ -20,23 +20,23 @@ import view.gamescreen.events.StateUpdatedEvent;
  */
 public class StateListener implements EventHandler<Event> {
 
-    private final PlayerInfoSidebar sideBar;
-    private final FooterInfoBox footer;
+    private final FooterPlayerInfo fpi;
+    private final FooterBattleInfo fbi;
 
     /**
      * 
      * Class constructor.
      * 
-     * @param sidebar
-     *               Sidebar of the application.
+     * @param fpi
+     *              Footer of the application.
      * 
-     * @param footer
+     * @param fbi
      *              Footer of the application. 
      * 
      */
-    public StateListener(final PlayerInfoSidebar sidebar, final FooterInfoBox footer) {
-        this.sideBar = sidebar;
-        this.footer = footer;
+    public StateListener(final FooterPlayerInfo fpi, final FooterBattleInfo fbi) {
+        this.fpi = fpi;
+        this.fbi = fbi;
     }
 
     /**
@@ -48,9 +48,9 @@ public class StateListener implements EventHandler<Event> {
      * 
      */
     private void handleMouseEvent(final MouseEvent evt) {
-        this.sideBar.updateStateName(((State) evt.getSource()).getName());
-        this.sideBar.updateOwnerName(((State) evt.getSource()).getOwner());
-        this.sideBar.updateTanksNumber(((State) evt.getSource()).getTanks());
+        this.fpi.updateStateName(((State) evt.getSource()).getName());
+        this.fpi.updateOwnerName(((State) evt.getSource()).getOwner());
+        this.fpi.updateTanksNumber(((State) evt.getSource()).getTanks());
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
             ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
@@ -62,22 +62,25 @@ public class StateListener implements EventHandler<Event> {
         } else 
             if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
                 if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
-                    this.footer.updateAtkStateName(((State) evt.getSource()).getName());
+                    this.fbi.updateAtkStateName(((State) evt.getSource()).getName());
                     ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
                 } else {
-                    this.footer.updateDefStateName(((State) evt.getSource()).getName());
+                    this.fbi.updateDefStateName(((State) evt.getSource()).getName());
                     ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
                 }
             } else 
                 if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
-                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
+                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef()) && !ViewImpl.getIstance().getAtkState().isPresent()) {
                         ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
                     } else {
-                        ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
+                           if (ViewImpl.getIstance().getAtkState().get().getNeighbouringStates().contains(((State) evt.getSource()).getStateRef())) {
+                               ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
+                           } else {
+                               ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
+                           }
                     }
                 }
     }
-
     /**
      * 
      * Action to be performed when state list is updated.

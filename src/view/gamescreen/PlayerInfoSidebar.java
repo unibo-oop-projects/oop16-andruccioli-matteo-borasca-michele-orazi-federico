@@ -1,14 +1,23 @@
 package view.gamescreen;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
+import com.jfoenix.controls.JFXButton;
+
 import javafx.geometry.Orientation;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
-import view.gamescreen.events.InfoPlayerEvent;
-import view.gamescreen.listeners.InfoPlayerListener;
+import model.StateBonusCard;
+import view.ViewImpl;
 
 /**
  * 
@@ -19,14 +28,17 @@ import view.gamescreen.listeners.InfoPlayerListener;
  */
 public class PlayerInfoSidebar extends StackPane {
 
+    private static final double SIDEBAR_HEIGHT = 0;
     private static final double SIDEBAR_WIDTH = Screen.getPrimary().getBounds().getWidth() / 6;
+    private static final double TILE_SIZE = 76;
+    private static final double SPACING = 200;
+    private static final double LBL_AIM_HEIGHT = 35;
 
-    private final Label playerName = new Label("");
+    private final TilePane cardsContainer = new TilePane(Orientation.HORIZONTAL, 20, 20);
     private final Label playerAim = new Label("");
-    private final Label playerStates = new Label("");
-    private final Label stateName = new Label("");
-    private final Label ownerName = new Label("");
-    private final Label tanksNumber = new Label("");
+    private final TextArea logger = new TextArea();
+
+    private final List<Card> cardList = new ArrayList<>(3);
 
     /**
      * 
@@ -34,103 +46,93 @@ public class PlayerInfoSidebar extends StackPane {
      * 
      */
     public PlayerInfoSidebar() {
-        final VBox labelContainer = new VBox();
+        final VBox nodesContainer = new VBox(SPACING);
 
-        final TilePane playerInfoContainer = new TilePane(Orientation.VERTICAL, 15, 15);
-        playerInfoContainer.setPrefRows(3);
-        playerInfoContainer.setMaxWidth(SIDEBAR_WIDTH);
-        final Label name = new Label("Name: ");
+        final FlowPane playerAimContainer = new FlowPane(Orientation.HORIZONTAL);
+        playerAimContainer.setMaxWidth(SIDEBAR_WIDTH);
         final Label target = new Label("Aim: ");
-        final Label states = new Label("States: ");
-        playerInfoContainer.getChildren().addAll(name, playerName, target, playerAim, states, playerStates);
+        playerAimContainer.getChildren().addAll(target, playerAim);
 
-        final TilePane stateInfoContainer = new TilePane(15, 15);
-        stateInfoContainer.setPrefColumns(2);
-        stateInfoContainer.setPrefRows(3);
-        stateInfoContainer.setMaxWidth(SIDEBAR_WIDTH);
-        final Label state = new Label("State: ");
-        final Label owner = new Label("Owner: ");
-        final Label tanks = new Label("Tanks: ");
-        stateInfoContainer.getChildren().addAll(state, stateName, owner, ownerName, tanks, tanksNumber);
+        final VBox cardsArea = new VBox();
+        final JFXButton sendCombo = new JFXButton("Use Combo");
+        final ScrollPane scrollingArea = new ScrollPane(cardsContainer);
+        scrollingArea.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
+        scrollingArea.setHbarPolicy(ScrollBarPolicy.NEVER);
+        //scrollingArea.setPrefSize(SIDEBAR_WIDTH, this.getBoundsInParent().getMinY() / 2);
+        System.out.println(SIDEBAR_HEIGHT);
+        cardsContainer.setPrefColumns((int) (SIDEBAR_WIDTH / TILE_SIZE / 2));
+        cardsContainer.setMaxWidth(SIDEBAR_WIDTH);
+        cardsContainer.setPrefTileHeight(TILE_SIZE);
+        cardsContainer.setPrefTileWidth(TILE_SIZE);
+        sendCombo.setOnMouseClicked(e -> { } /*ViewImpl.getIstance().getController().useCombo()*/);
+        cardsArea.getChildren().addAll(scrollingArea, sendCombo);
 
-        final TilePane cardsContainer = new TilePane();
+        logger.setEditable(false);
 
-        labelContainer.getChildren().addAll(playerInfoContainer, stateInfoContainer, cardsContainer);
-        this.getChildren().add(labelContainer);
+        playerAimContainer.setMinSize(SIDEBAR_WIDTH, LBL_AIM_HEIGHT);
+        scrollingArea.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 3);
+        logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 3);
+        scrollingArea.setFitToWidth(true);
 
-        this.addEventHandler(InfoPlayerEvent.PLAYER_INFO_UPDATE, new InfoPlayerListener());
+        nodesContainer.getChildren().addAll(playerAimContainer,  cardsArea, logger);
+        this.getChildren().add(nodesContainer);
     }
 
     /**
      * 
-     * Update player name text with a given name.
-     * 
-     * @param name
-     *              Text to be added to the Label.
+     * Add a card to its container.
      * 
      */
-    public void updatePlayerName(final String name) {
-        playerName.setText(name);
+    public void updateCards() {
+       cardsContainer.getChildren().clear();
+       cardList.clear();
+       if (!ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().isEmpty()) {
+           ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().forEach(c -> {
+               final Card card = new Card((StateBonusCard) c);
+               cardsContainer.getChildren().add(card);
+               cardSelectionManager(card);
+           });
+       }
     }
 
     /**
      * 
-     * Update player aim text with a given string.
+     * Add a line to logger.
      * 
-     * @param aim
-     *              Text to be added to the Label.
+     * @param msg
+     *              The line to be added.
      * 
      */
-    public void updatePlayerTarget(final String aim) {
-        playerAim.setText(aim);
+    public void addLogInfo(final String msg) {
+        this.logger.appendText(msg + '\n');
     }
 
     /**
      * 
-     * Update player states text with a given int.
-     * 
-     * @param states
-     *              Text to be added to the Label.
+     * Update current player's aim.
      * 
      */
-    public void updatePlayerStates(final int states) {
-        playerStates.setText(String.valueOf(states));
+    public void updateAim() {
+        this.playerAim.setText(ViewImpl.getIstance().getPlayerList().getHead().getAim().toString());
     }
 
-    /**
-     * 
-     * Update state name text with a given string.
-     * 
-     * @param state
-     *              Text to be added to the Label.
-     * 
-     */
-    public void updateStateName(final String state) {
-        stateName.setText(state);
-    }
-
-    /**
-     * 
-     * Update state owner name text with a given string.
-     * 
-     * @param owner
-     *              Text to be added to the Label.
-     * 
-     */
-    public void updateOwnerName(final String owner) {
-        ownerName.setText(owner);
-    }
-
-    /**
-     * 
-     * Update state tanks number with a given int.
-     * 
-     * @param tanks
-     *              Text to be added to the Label.
-     * 
-     */
-    public void updateTanksNumber(final int tanks) {
-        tanksNumber.setText(String.valueOf(tanks));
+    private void cardSelectionManager(final Card c) {
+        c.setOnMouseClicked((e -> {
+            if (!c.isSelected() && this.cardList.size() < 3) {
+                this.cardList.add(c);
+                c.setSelected();
+            } else
+                if (!c.isSelected() && this.cardList.size() >= 3) {
+                    this.cardList.get(0).setSelected();
+                    this.cardList.remove(0);
+                    this.cardList.add(c);
+                    c.setSelected();
+                }  else
+                    if (c.isSelected()) {
+                        c.setSelected();
+                        this.cardList.remove(c);
+                    }
+        }));
     }
 
 }

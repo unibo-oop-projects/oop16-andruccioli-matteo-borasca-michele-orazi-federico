@@ -17,6 +17,8 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
+import javafx.scene.text.TextAlignment;
 import javafx.scene.transform.Scale;
 import javafx.stage.Screen;
 import javafx.util.Duration;
@@ -34,14 +36,17 @@ import view.gamescreen.listeners.StateListener;
 public class WorldMap extends StackPane {
 
     private static final String DEFAULT_MAP = "/map/RiskClassicMap.txt";
-    private static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 1.2;
-    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.2;
+    private static final String GSBTN_STYLE = "menu-button";
+    private static final double LBL_FONT_SIZE = 24;
+    private static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 1.3;
+    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.3;
 
-    private final TanksMovementDiag tanksMovDiag = new TanksMovementDiag();
+//    private final TanksMovementDiag tanksMovDiag = new TanksMovementDiag();
     private final JFXButton gameStateBtn = new JFXButton("End deploy phase");
+    private final Label txt = new Label();
 
     private final List<State> viewStateList = new ArrayList<>();
-    private final TankChooserSlider tankSlider = new TankChooserSlider(WIDTH / 8);
+    private final TankChooserSlider tankSlider = new TankChooserSlider(WIDTH / 6);
 
     private Optional<State> selectedCountry = Optional.empty();
 
@@ -91,14 +96,22 @@ public class WorldMap extends StackPane {
 
         final HBox gameStateBtnContainer = new HBox();
         gameStateBtn.setOnMouseClicked(new GameStateButtonListener());
+        gameStateBtn.getStyleClass().add(GSBTN_STYLE);
         gameStateBtnContainer.getChildren().add(gameStateBtn);
         gameStateBtnContainer.setAlignment(Pos.TOP_CENTER);
 
-        addMoveTanksDiag(this);
+        txt.setMinWidth(WIDTH);
+        txt.setFont(new Font(LBL_FONT_SIZE));
+        txt.setTextAlignment(TextAlignment.CENTER);
+        txt.setAlignment(Pos.CENTER);
+        txt.setVisible(false);
 
-        this.getChildren().addAll(tankSlider, gameStateBtnContainer, worldMapContainer);
+        this.getChildren().addAll(gameStateBtnContainer, worldMapContainer, tankSlider, txt);
         WorldMap.setAlignment(tankSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(gameStateBtnContainer, Pos.TOP_CENTER);
+        WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
+
+        txt.setLayoutY(tankSlider.getHeight());
     }
 
     private void resetStyle(final State country) {
@@ -116,14 +129,14 @@ public class WorldMap extends StackPane {
      * 
      * Listener registerer for all state objects.
      * 
-     * @param sidebar
+     * @param footerPlayerInfo
      *                  GameView Sidebar component.
-     * @param footer
+     * @param footerBattleInfo
      *                  GameView footer component.
      * 
      */
-    public void registerStateListener(final PlayerInfoSidebar sidebar, final FooterInfoBox footer) {
-        viewStateList.iterator().forEachRemaining(s -> s.addEventHandler(Event.ANY, new StateListener(sidebar, footer)));
+    public void registerStateListener(final FooterPlayerInfo footerPlayerInfo, final FooterBattleInfo footerBattleInfo) {
+        viewStateList.iterator().forEachRemaining(s -> s.addEventHandler(Event.ANY, new StateListener(footerPlayerInfo, footerBattleInfo)));
     }
 
     /**
@@ -174,16 +187,14 @@ public class WorldMap extends StackPane {
      * 
      */
     public void printMessageonScreen(final String msg) {
-        final Label txt = new Label(msg);
-        txt.setPrefWidth(WIDTH / 2);
-        final FadeTransition anim = new FadeTransition(Duration.millis(1000), txt);
+        txt.setText(msg);
+        txt.setTextAlignment(TextAlignment.CENTER);
+        txt.setVisible(true);
+        final FadeTransition anim = new FadeTransition(Duration.millis(1500), txt);
         anim.setFromValue(100);
         anim.setToValue(0);
-        anim.setAutoReverse(true);
-    }
-
-    private void addMoveTanksDiag(final WorldMap container) {
-        tanksMovDiag.setDialogContainer(container);
+        anim.playFromStart();
+        anim.setOnFinished(e -> txt.setVisible(false));
     }
 
     /**
@@ -192,8 +203,7 @@ public class WorldMap extends StackPane {
      * 
      */
     public void showMoveTanksDiag() {
-        tanksMovDiag.show();
-        tanksMovDiag.toFront();
+        new TanksMovementDiag(this).show();
     }
 
     /**
@@ -216,6 +226,16 @@ public class WorldMap extends StackPane {
      */
     public JFXButton getGameStateBtn() {
         return gameStateBtn;
+    }
+
+    /**
+     * 
+     * Deselect the selected country.
+     * 
+     */
+    public void resetSelectedCountry() {
+        this.selectedCountry.ifPresent(s -> resetStyle(s));
+        this.selectedCountry = Optional.empty();
     }
 
 }
