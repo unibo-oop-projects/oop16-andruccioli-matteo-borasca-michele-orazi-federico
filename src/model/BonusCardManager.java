@@ -297,7 +297,7 @@ public final class BonusCardManager {
      */
     private void fillJollyEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
             final Bonus secondType) {
-        Optional<BonusCard> opTmp;
+
         int numWithState = 0;
 
         if (player.getBonusCards().get(secondType).size() < SECOND_TYPE_CARD_NUM) {
@@ -307,17 +307,8 @@ public final class BonusCardManager {
             final List<BonusCard> toAdd = new LinkedList<>();
             toAdd.add(player.getBonusCards().get(Bonus.JOLLY).get(0));
             final List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(secondType));
-            opTmp = drawWhithState(cards, player.getStates());
 
-            if (opTmp.isPresent()) {
-                numWithState++;
-                toAdd.add(opTmp.get());
-                opTmp = drawWhithState(cards, player.getStates());
-                if (opTmp.isPresent()) {
-                    numWithState++;
-                    toAdd.add(opTmp.get());
-                }
-            }
+            numWithState += getNSameTypeBonusCard(toAdd, cards, player, SECOND_TYPE_CARD_NUM);
 
             while (toAdd.size() < COMBO_SIZE) {
                 toAdd.add(drawFirst(cards));
@@ -338,34 +329,14 @@ public final class BonusCardManager {
     private void fillAllDifferentEntry(final Player player,
             final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp) {
         int numWithState = 0;
-        Optional<BonusCard> opTmp;
         final List<BonusCard> toAdd = new LinkedList<>();
-        List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(Bonus.CAVALRY));
-        opTmp = drawWhithState(cards, player.getStates());
-        if (opTmp.isPresent()) {
-            toAdd.add(opTmp.get());
-            numWithState++;
-        } else {
-            toAdd.add(drawFirst(cards));
-        }
 
-        cards = new LinkedList<>(player.getBonusCards().get(Bonus.INFANTRY));
-        opTmp = drawWhithState(cards, player.getStates());
-        if (opTmp.isPresent()) {
-            toAdd.add(opTmp.get());
-            numWithState++;
-        } else {
-            toAdd.add(drawFirst(cards));
-        }
-
-        cards = new LinkedList<>(player.getBonusCards().get(Bonus.ARTILLERY));
-        opTmp = drawWhithState(cards, player.getStates());
-        if (opTmp.isPresent()) {
-            toAdd.add(opTmp.get());
-            numWithState++;
-        } else {
-            toAdd.add(drawFirst(cards));
-        }
+        numWithState += specifiedTypeCardChoser(toAdd, new LinkedList<>(player.getBonusCards().get(Bonus.CAVALRY)),
+                player);
+        numWithState += specifiedTypeCardChoser(toAdd, new LinkedList<>(player.getBonusCards().get(Bonus.INFANTRY)),
+                player);
+        numWithState += specifiedTypeCardChoser(toAdd, new LinkedList<>(player.getBonusCards().get(Bonus.ARTILLERY)),
+                player);
 
         tmp.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
                 new Pair<>(
@@ -376,13 +347,33 @@ public final class BonusCardManager {
 
     /**
      * 
+     * This method chooses a StateBonusCard from "cards" and add it to list
+     * "toAdd", if the BonusCard is related to a state owned by player
+     * numWithState will be incremented
+     * 
+     */
+    private int specifiedTypeCardChoser(final List<BonusCard> toAdd, final List<BonusCard> cards, final Player player) {
+        int numWithState = 0;
+        Optional<BonusCard> opTmp;
+        opTmp = drawWhithState(cards, player.getStates());
+        if (opTmp.isPresent()) {
+            toAdd.add(opTmp.get());
+            numWithState++;
+        } else {
+            toAdd.add(drawFirst(cards));
+        }
+        return numWithState;
+    }
+
+    /**
+     * 
      * This method fill those entries (of the map passed) related to combo
      * containing 3 BonusCards for the same bonus type
      * 
      */
     private void fillEqualEntries(final Player player, final Map<List<Bonus>, Pair<Integer, List<BonusCard>>> tmp,
             final Bonus type) {
-        Optional<BonusCard> opTmp;
+
         int numWithState = 0;
 
         if (player.getBonusCards().get(type).size() < COMBO_SIZE) {
@@ -391,21 +382,8 @@ public final class BonusCardManager {
             final List<BonusCard> toAdd = new LinkedList<>();
             final List<BonusCard> cards = new LinkedList<>(player.getBonusCards().get(type));
 
-            opTmp = drawWhithState(cards, player.getStates());
-            if (opTmp.isPresent()) {
-                numWithState++;
-                toAdd.add(opTmp.get());
-                opTmp = drawWhithState(cards, player.getStates());
-                if (opTmp.isPresent()) {
-                    numWithState++;
-                    toAdd.add(opTmp.get());
-                    opTmp = drawWhithState(cards, player.getStates());
-                    if (opTmp.isPresent()) {
-                        numWithState++;
-                        toAdd.add(opTmp.get());
-                    }
-                }
-            }
+            numWithState += getNSameTypeBonusCard(toAdd, cards, player, COMBO_SIZE);
+
             while (toAdd.size() < COMBO_SIZE) {
                 toAdd.add(drawFirst(cards));
             }
@@ -415,6 +393,28 @@ public final class BonusCardManager {
                                     + this.basicBonusAssociation.get(new ArrayList<>(Arrays.asList(type, type, type)))),
                             toAdd));
         }
+    }
+
+    /**
+     * 
+     * This method chooses num StateBonusCards from "cards" and add it to list
+     * "toAdd", for each BonusCard related to a state owned by player,
+     * numWithState will be incremented by an unit
+     * 
+     */
+    private int getNSameTypeBonusCard(final List<BonusCard> toAdd, final List<BonusCard> cards, final Player player,
+            final int num) {
+        int numWithState = 0;
+        Optional<BonusCard> opTmp;
+        for (int i = 0; i < num; i++) {
+            opTmp = Optional.empty();
+            opTmp = drawWhithState(cards, player.getStates());
+            if (opTmp.isPresent()) {
+                numWithState++;
+                toAdd.add(opTmp.get());
+            }
+        }
+        return numWithState;
     }
 
     /**
@@ -503,6 +503,7 @@ public final class BonusCardManager {
             defeated.removeAllBonusCard();
         }
     }
+
     /**
      * bring BonusCardMAnager back to default settings.
      */
