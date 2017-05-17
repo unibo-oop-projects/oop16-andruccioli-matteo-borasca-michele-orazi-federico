@@ -161,7 +161,7 @@ public final class DeployManager {
     private void evaluateTanks() {
         this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
         for (final Region r : this.players.getHead().getRegions()) {
-            this.players.getHead().addTanksToDeploy(this.players.getHead().getTanksToDeploy() + r.getBonusTanks());
+            this.players.getHead().addTanksToDeploy(r.getBonusTanks());
         }
     }
 

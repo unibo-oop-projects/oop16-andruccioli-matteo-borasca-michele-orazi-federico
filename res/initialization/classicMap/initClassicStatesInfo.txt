@@ -39,4 +39,4 @@ Alaska:North America:Kamchatka#Alberta#Northwest Territory
 Peru:South America:Venezuela#Brazil#Argentina
 Argentina:South America:Brazil#Peru
 Venezuela:South America:Brazil#Central America#Peru
-Brazil:South America:Venezuela#Peru#Argentina
+Brazil:South America:Venezuela#Peru#Argentina#North Africa
