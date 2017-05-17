@@ -73,7 +73,6 @@ public final class ControllerImpl implements Controller {
         }
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.empty());
         this.view.get().drawMap();
-        Log.getLog().registerView(this.view.get());
     }
 
     @Override
@@ -83,7 +82,12 @@ public final class ControllerImpl implements Controller {
         }
         this.view.get().updateStates();
         this.view.get().updateInfoPlayer();
-        this.startInitialDeploymentPhase();
+        Log.getLog().registerView(this.view.get());
+        if (StatusManager.getStatusManager().getGameStatus().equals(Status.INITIALIZATION)) {
+            this.startInitialDeploymentPhase();
+        } else {
+            this.startBeginingTurnDeployment();
+        }
     }
 
     @Override
@@ -122,6 +126,7 @@ public final class ControllerImpl implements Controller {
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
+        StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.of(this.model.get().getMap()));
         this.view.get().drawMap();
     }
@@ -145,7 +150,6 @@ public final class ControllerImpl implements Controller {
     @Override
     public void resetGame() {
         this.model.get().resetGame();
-        StatusManager.getStatusManager().setGameStatus(Status.INITIALIZATION);
     }
 
     @Override

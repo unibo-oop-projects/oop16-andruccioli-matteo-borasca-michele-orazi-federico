@@ -47,6 +47,7 @@ public class StatesArmer extends Thread {
                 default:
             }
             this.model.shiftPlayer();
+            this.model.autoSave();
             this.view.updateInfoPlayer();
         } while (!this.model.getDeployManager().isDeploymentPhaseFinished());
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);

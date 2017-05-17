@@ -100,7 +100,7 @@ public final class ViewImpl implements View {
     public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList, final Optional<MapType> map) {
         this.playerList = playerList;
         this.stateList = stateList;
-        this.gameMap = map.get().
+        map.ifPresent(o -> this.gameMap = new Map(map.get()));
     }
 
     @Override

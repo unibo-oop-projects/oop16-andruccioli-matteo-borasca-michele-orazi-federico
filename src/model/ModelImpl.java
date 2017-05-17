@@ -65,7 +65,7 @@ public class ModelImpl implements Model {
     public Set<? extends StateInfo> getStates() {
         return this.states;
     }
-    
+
     @Override
     public MapType getMap() {
         return this.map;
@@ -113,7 +113,7 @@ public class ModelImpl implements Model {
 //        if (fileName == null || fileName.equals("")) {
 //            fileName = new SimpleDateFormat("yyyyMMdd-hhmmss'.rsk'").format(new Date());
 //        }
-        this.autoSave();
+//        this.autoSave();
         LoadingManager.getInstance().saveGame(CareMementoTaker.getInstance().getMemento(), fileName);
     }
 
