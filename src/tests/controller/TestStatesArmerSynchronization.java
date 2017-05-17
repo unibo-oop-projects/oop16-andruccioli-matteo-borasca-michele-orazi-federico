@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.tuple.ImmutableTriple;
@@ -91,7 +92,7 @@ public class TestStatesArmerSynchronization {
         public void startView() { }
 
         @Override
-        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) { }
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
 
         @Override
         public void updateStates() { }

@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import controller.SurrogateController;
-import javafx.animation.Animation.Status;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.Event;

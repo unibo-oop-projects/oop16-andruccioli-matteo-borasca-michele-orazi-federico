@@ -38,6 +38,8 @@ public class ModelMemento implements Serializable {
      *          The list of regions.
      * @param cards
      *          The list of cards.
+     * @param map
+     *          The map type.
      */
     public ModelMemento(final CircularList<Player> players, final Set<State> states, final Set<Region> regions, final List<BonusCard> cards, final MapType map) {
         this.players = players;

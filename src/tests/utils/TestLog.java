@@ -1,6 +1,7 @@
 package tests.utils;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.junit.Test;
@@ -10,6 +11,7 @@ import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
 import utils.Log;
+import utils.enumerations.MapType;
 import view.View;
 
 /**
@@ -91,7 +93,7 @@ public class TestLog {
         }
 
         @Override
-        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) { }
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
 
         @Override
         public void updateStates(final List<StateInfo> assignment) { }

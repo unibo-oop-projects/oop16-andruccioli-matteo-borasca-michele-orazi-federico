@@ -92,11 +92,6 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public GameLoaderInterface getGameLoader() {
-        return GameLoader.getGameLoader();
-    }
-
-    @Override
     public PlayerInfo getActualPlayer() {
         return this.actualPlayer;
     }

@@ -36,7 +36,7 @@ import utils.enumerations.MapType;
  * Manages the initialization of the game. It permits to initialize a new game or to load one.
  * Its methods can be called only one time per game.
  */
-public final class GameLoader implements GameLoaderInterface {
+public final class GameLoader {
 
     private static final int DEFINED_REGION_TO = 4;
     private static final int UNDEFINED_REGION_TO = 6;
@@ -67,7 +67,17 @@ public final class GameLoader implements GameLoaderInterface {
         return SINGLETON;
     }
 
-    @Override
+    /**
+     * Initializes the game creating the basic structures for {@linkplain Model} work.
+     * @param playersInfo
+     *            a list of information that includes the players names associated 
+     *            with their {@link Color}, and with their {@link ControlType}.
+     * @param mapType
+     *            the chosen map type.
+     * @throws IOException
+     *            when one of the initialization files not is found.
+     * @return a {@link Model} already initialized.
+     */
     public Model initGame(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) throws IOException {
         if (this.alreadyCalled) {
             throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
@@ -138,7 +148,12 @@ public final class GameLoader implements GameLoaderInterface {
         return new ModelImpl(this.playersList.get(), new HashSet<>(this.statesSet), this.regionsSet, mapType);
     }
 
-    @Override
+    /**
+     * Loads a game previously saved.
+     * @param path
+     *            the path for the file to load.
+     * @return a {@link Model} already initialized.
+     */
     public Model loadGame(final File path) {
        if (this.alreadyCalled) {
           throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");

@@ -54,11 +54,6 @@ public interface Model {
     BonusCardManagerInterface getBonusCardManager();
 
     /**
-     * @return the singleton {@link GameLoader}.
-     */
-    GameLoaderInterface getGameLoader();
-
-    /**
      * @return the player who is currently playing .
      */
     PlayerInfo getActualPlayer();
