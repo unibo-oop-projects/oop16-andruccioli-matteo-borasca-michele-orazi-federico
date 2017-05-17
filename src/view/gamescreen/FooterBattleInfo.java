@@ -7,12 +7,13 @@ import com.jfoenix.controls.JFXButton;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
-import javafx.scene.control.Slider;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.TilePane;
+import javafx.scene.text.Font;
 import javafx.stage.Screen;
+import utils.enumerations.Status;
 import view.ViewImpl;
 
 /**
@@ -26,11 +27,12 @@ import view.ViewImpl;
  * <li>Defending state
  * </ul>
  */
-public class FooterInfoBox extends HBox {
+public class FooterBattleInfo extends HBox {
 
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
-    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 15;
+    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 16;
 
+    private static final double FONT_SIZE = 32;
     private static final String BATTLE_ICON_PATH = "/images/battle.png";
 
     private final Label atkStateName = new Label("");
@@ -44,7 +46,7 @@ public class FooterInfoBox extends HBox {
      * Class constructor.
      * 
      */
-    public FooterInfoBox() {
+    public FooterBattleInfo() {
         ATK_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
         DEF_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
 
@@ -65,6 +67,11 @@ public class FooterInfoBox extends HBox {
         HBox.setHgrow(battle, Priority.ALWAYS);
         HBox.setHgrow(DEF_DICE, Priority.ALWAYS);
         HBox.setHgrow(defStateName, Priority.ALWAYS);
+
+        atkStateName.setFont(new Font(FONT_SIZE));
+        atkStateName.setAlignment(Pos.CENTER);
+        defStateName.setFont(new Font(FONT_SIZE));
+        defStateName.setAlignment(Pos.CENTER);
 
         this.getChildren().addAll(atkStateName, ATK_DICE, battle, DEF_DICE, defStateName);
     }
@@ -133,9 +140,24 @@ public class FooterInfoBox extends HBox {
      */
     public void registerBattlebtnListenr(final TankChooserSlider slider) {
         battle.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent()) {
-                ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), slider.getValue());
+            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
+                ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
+                ViewImpl.getIstance().resetView();
+            }
+            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
+                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
+                ViewImpl.getIstance().resetView();
             }
         });
+    }
+
+    /**
+     * 
+     * Reset the two string that indicate defending and/or attacking states.
+     * 
+     */
+    public void resetSelections() {
+        updateAtkStateName("");
+        updateDefStateName("");
     }
 }
