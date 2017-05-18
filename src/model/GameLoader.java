@@ -80,10 +80,10 @@ public final class GameLoader {
      */
     public Model initGame(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) throws IOException {
         if (this.alreadyCalled) {
-            throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+            throw new IllegalStateException("IllegalStateException: game already initialized!");
         }
-        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
-        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
+        Objects.requireNonNull(playersInfo, "NullPointerException: playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "NullPointerException: mapType required non-null.");
         this.alreadyCalled = true;
 
         final Set<String> statesNames = new HashSet<>();
@@ -156,7 +156,7 @@ public final class GameLoader {
      */
     public Model loadGame(final File path) {
        if (this.alreadyCalled) {
-          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+          throw new IllegalStateException("IllegalStateException: game already initialized!");
        }
        Objects.requireNonNull(path);
        this.alreadyCalled = true;
