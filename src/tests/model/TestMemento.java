@@ -5,6 +5,8 @@ import model.LoadingManager;
 import model.ModelMemento;
 import model.bonus.BonusCard;
 import model.state.State;
+import utils.enumerations.MapType;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
@@ -27,7 +29,7 @@ public class TestMemento {
     public void mementoTest() {
         final TestFactory tf = new TestFactory();
         ModelMemento memento;
-        memento = new ModelMemento(tf.getPlayers(), new HashSet<State>(tf.getStatesMap().values()), tf.getRegions(), new ArrayList<BonusCard>());
+        memento = new ModelMemento(tf.getPlayers(), new HashSet<State>(tf.getStatesMap().values()), tf.getRegions(), new ArrayList<BonusCard>(), MapType.ClassicMap);
         CareMementoTaker.getInstance().addMemento(memento);
         LoadingManager.getInstance().saveGame(memento, "testMem");
         memento = null;

@@ -168,3 +168,30 @@
 	-fx-stroke: black;
 	-fx-fill:#9dff78;
 }
+
+.state-svg:disabled {
+	-fx-fill: GREY;
+}
+
+/**--   FooterPlayerInfo  --**/
+
+.hdr-label {
+	-fx-font-size: 15 pt;
+}
+
+.cnt-label {
+	-fx-font-size: 20 pt;
+}
+
+/**--  PlayerInfoSdebar  --**/
+.rsk-card {
+	-fx-fill: RED;
+}
+
+.rsk-card#not-sel {
+	-fx-fill: BLACK;
+}
+
+.rsk-card#sel {
+	-fx-fill: RED;
+}

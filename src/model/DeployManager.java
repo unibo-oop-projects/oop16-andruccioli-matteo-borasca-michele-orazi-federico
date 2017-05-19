@@ -14,7 +14,7 @@ import utils.Log;
  * Class used to manage the tanks deployment and movement.
  *
  */
-public final class DeployManager {
+public final class DeployManager implements DeployManagerInterface {
 
     private static final String NOT_INITIALIZED_ERROR_MESSAGE = "DeployManager not initialized.";
     private CircularList<Player> players;
@@ -48,17 +48,7 @@ public final class DeployManager {
         }
     }
 
-    /**
-     * Method that checks if a combination of State and nTanks is valid for that
-     * player, if it's valid the assignment is committed.
-     * 
-     * @param choice
-     *            The combinations of State Integer the player made.
-     * @throws IllegalArgumentException
-     *          if 1 or more States don't belong to the actualPlayer.
-     * @throws GameOverException
-     *          if the player has won the game.
-     */
+    @Override
     public void assignmentCheck(final List<Pair<State, Integer>> choice)
             throws IllegalArgumentException, GameOverException {
         if (!this.initialized) {
@@ -81,11 +71,7 @@ public final class DeployManager {
         }
     }
 
-    /**
-     * Method that checks if the initial deployment phase is finished.
-     * 
-     * @return true if this phase is finished.
-     */
+    @Override
     public boolean isDeploymentPhaseFinished() {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
@@ -93,21 +79,7 @@ public final class DeployManager {
         return this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0;
     }
 
-    /**
-     * Method that checks if a movement from a state to another is valid, in
-     * case it is the movement is committed.
-     * 
-     * @param from
-     *            The state from where the tanks are moved.
-     * @param to
-     *            The state to where the tanks need to be moved.
-     * @param nTanks
-     *            The amount of tanks to move.
-     * @throws IllegalArgumentException
-     *          If some of the arguments are wrong.
-     *          @throws GameOverException
-     *          if the player has won the game.
-     */
+    @Override
     public void movementStateCheck(final State from, final State to, final int nTanks)
             throws IllegalArgumentException, GameOverException {
         if (!this.initialized) {
@@ -127,10 +99,7 @@ public final class DeployManager {
                           + " tanks from " + from.getName() + " to " + to.getName() + ".");
     }
 
-    /**
-     * Method used to set the number of tanks to deploy for each deployment
-     * phase.
-     */
+    @Override
     public void setTanksToDeploy() {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
@@ -161,7 +130,7 @@ public final class DeployManager {
     private void evaluateTanks() {
         this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
         for (final Region r : this.players.getHead().getRegions()) {
-            this.players.getHead().addTanksToDeploy(this.players.getHead().getTanksToDeploy() + r.getBonusTanks());
+            this.players.getHead().addTanksToDeploy(r.getBonusTanks());
         }
     }
 

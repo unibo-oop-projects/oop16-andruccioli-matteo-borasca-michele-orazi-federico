@@ -188,10 +188,11 @@ public final class TestGameLoader {
         }
         playersList.setHead(0);
 
-        final Model m = new ModelImpl(playersList, statesSet, regionsSet);
+        final Model m = new ModelImpl(playersList, statesSet, regionsSet, MapType.ClassicMap);
         final List<Set<Region>> l = new ArrayList<>();
         l.add(regionsSet);
         AimManager.getInstance().init(l, l, DEFINED_AVAILEABLE_REGIONS, UNDEFINED_AVAILEABLE_REGIONS, playersList);
+        m.autoSave();
         m.saveOnFile("pippo");
         final Model m2 = GameLoader.getGameLoader().loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\pippo.rsk"));
 

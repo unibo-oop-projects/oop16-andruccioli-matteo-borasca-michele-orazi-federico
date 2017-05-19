@@ -18,7 +18,7 @@ public final class Map extends Label {
 
     private static final Map CLASSIC = new Map(MapType.ClassicMap);
 
-    private Map(final MapType map) {
+    public Map(final MapType map) {
        this.setText(map.toString());
        this.mapPath = map.getMapInitFile();
        this.mapType = map;

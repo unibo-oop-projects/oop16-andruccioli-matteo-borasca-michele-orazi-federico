@@ -71,7 +71,7 @@ public class TestModelImpl {
      */
     @Test
     public void testArgumentsConsistency() {
-        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet, MapType.ClassicMap);
         assertTrue("Incoherence with players lists", this.playersList.equals(model.getPlayers()));
         assertTrue("Incoherence with states sets", this.statesSet.equals(model.getStates()));
         final Set<Region> regionsToCompare = model.getStates().stream().map(e -> e.getRegion()).collect(Collectors.toSet());
@@ -85,7 +85,7 @@ public class TestModelImpl {
     public void testOperationsOnPlayersList() {
         final List<Player> playersListClone = new ArrayList<>();
         this.playersList.forEach(e -> playersListClone.add(e));
-        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet, MapType.ClassicMap);
         final String errorMessage = "Shift of players list doesn't work";
 
         model.shiftPlayer();
@@ -116,7 +116,7 @@ public class TestModelImpl {
      */
     @Test
     public void testSavingGame() {
-        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet);
+        final Model model = new ModelImpl(this.playersList, this.statesSet, this.regionsSet, MapType.ClassicMap);
 
         model.shiftPlayer();
         model.shiftPlayer();

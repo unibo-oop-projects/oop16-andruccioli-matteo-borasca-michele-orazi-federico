@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import view.ViewImpl;
 
@@ -14,7 +15,7 @@ import view.ViewImpl;
  * <ul>
  * <li> {@link WorldMap}, displays the map
  * <li> {@link Toolbar}, sideBar with info about players and states
- * <li> {@link FooterInfoBox}, footer that contains all info regarding a battle
+ * <li> {@link FooterBattleInfo}, footer that contains all info regarding a battle
  * </ul>
  * <p>
  *
@@ -23,7 +24,8 @@ public class GameScreen extends Application {
 
     private final WorldMap worldMap = new WorldMap(ViewImpl.getIstance().getGameMap().getFilePath());
     private final Toolbar toolbar = new Toolbar();
-    private final FooterInfoBox footer = new FooterInfoBox();
+    private final FooterBattleInfo footerBattleInfo = new FooterBattleInfo();
+    private final FooterPlayerInfo footerPlayerInfo = new FooterPlayerInfo();
 
     @Override
     public void start(final Stage stage) {
@@ -36,12 +38,12 @@ public class GameScreen extends Application {
 
 
         toolbar.registerComponents(worldMap);
-        worldMap.registerStateListener(toolbar.getSideBar(), footer);
-        footer.registerBattlebtnListenr(worldMap.getSlider());
+        worldMap.registerStateListener(footerPlayerInfo, footerBattleInfo);
+        footerBattleInfo.registerBattlebtnListenr(worldMap.getSlider());
 
         mainPane.setCenter(worldMap);
         mainPane.setTop(toolbar);
-        mainPane.setBottom(footer);
+        mainPane.setBottom(new VBox(footerPlayerInfo, footerBattleInfo));
         stage.setScene(scene);
         stage.setResizable(false);
         stage.setFullScreen(true);
@@ -86,7 +88,19 @@ public class GameScreen extends Application {
      *          The object FooterInfoBox.
      * 
      */
-    public FooterInfoBox getFooter() {
-        return footer;
+    public FooterBattleInfo getFooterBattleInfo() {
+        return footerBattleInfo;
+    }
+
+    /**
+     * 
+     * FooterPlayrInfo getter.
+     * 
+     * @return
+     *          The object FooterInfoBox.
+     * 
+     */
+    public FooterPlayerInfo getFooterPlayerInfo() {
+        return footerPlayerInfo;
     }
 }

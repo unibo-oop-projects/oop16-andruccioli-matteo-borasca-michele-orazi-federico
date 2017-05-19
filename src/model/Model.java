@@ -5,6 +5,7 @@ import java.util.Set;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.MapType;
 
 /**
  * Interface for a Model. It manages the logic of the game.
@@ -35,17 +36,22 @@ public interface Model {
     /**
      * @return the singleton {@link AttackManager}.
      */
-    AttackManager getAttackManager();
+    AttackManagerInterface getAttackManager();
 
     /**
      * @return the singleton {@link AIManager}.
      */
-    AIManager getAIManager();
+    AIManagerInterface getAIManager();
 
     /**
      * @return the singleton {@link DeployManager}.
      */
-    DeployManager getDeployManager();
+    DeployManagerInterface getDeployManager();
+
+    /**
+     * @return the singleton {@link BonusCardManagerInterface}.
+     */
+    BonusCardManagerInterface getBonusCardManager();
 
     /**
      * @return the player who is currently playing .
@@ -69,5 +75,10 @@ public interface Model {
      * Called when the player want to close the current game, resets all managers to their initial conditions.
      */
     void resetGame();
+
+    /**
+     * @return the current {@link utils.enumerations.MapType}.
+     */
+    MapType getMap();
 
 }

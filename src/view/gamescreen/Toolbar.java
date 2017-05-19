@@ -14,7 +14,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
-import view.dialogs.CloseGameDiag;
+import view.dialogs.SaveGameDiag;
 
 /**
  * 
@@ -90,7 +90,7 @@ public class Toolbar extends HBox {
         screen.getChildren().add(0, SIDEBAR);
  
         closeBtn.setOnMouseClicked(e -> {
-            new CloseGameDiag(screen).show();
+            new SaveGameDiag(screen).show();
         });
     }
 

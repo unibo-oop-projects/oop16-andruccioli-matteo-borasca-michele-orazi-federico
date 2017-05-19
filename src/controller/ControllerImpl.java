@@ -10,6 +10,7 @@ import java.util.concurrent.Semaphore;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
+import model.BonusCard;
 import model.GameLoader;
 import model.Model;
 import model.state.StateInfo;
@@ -70,9 +71,8 @@ public final class ControllerImpl implements Controller {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.empty());
         this.view.get().drawMap();
-        Log.getLog().registerView(this.view.get());
     }
 
     @Override
@@ -82,7 +82,12 @@ public final class ControllerImpl implements Controller {
         }
         this.view.get().updateStates();
         this.view.get().updateInfoPlayer();
-        this.startInitialDeploymentPhase();
+        Log.getLog().registerView(this.view.get());
+        if (StatusManager.getStatusManager().getGameStatus().equals(Status.INITIALIZATION)) {
+            this.startInitialDeploymentPhase();
+        } else {
+            this.startBeginingTurnDeployment();
+        }
     }
 
     @Override
@@ -121,7 +126,8 @@ public final class ControllerImpl implements Controller {
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
-        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates());
+        StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
+        this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.of(this.model.get().getMap()));
         this.view.get().drawMap();
     }
 
@@ -144,7 +150,17 @@ public final class ControllerImpl implements Controller {
     @Override
     public void resetGame() {
         this.model.get().resetGame();
-        StatusManager.getStatusManager().setGameStatus(Status.INITIALIZATION);
+    }
+
+    @Override
+    public List<BonusCard> getBestCombo() {
+        return this.model.get().getBonusCardManager().getBestCombo(this.model.get().getActualPlayer().forwarder());
+    }
+
+    @Override
+    public void tradeCombo(final List<BonusCard> choice) {
+        Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
+        this.model.get().getBonusCardManager().tradeCombo(this.model.get().getActualPlayer().forwarder(), choice);
     }
 
     @Override

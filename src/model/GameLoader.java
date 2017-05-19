@@ -66,6 +66,7 @@ public final class GameLoader {
     public static GameLoader getGameLoader() {
         return SINGLETON;
     }
+
     /**
      * Initializes the game creating the basic structures for {@linkplain Model} work.
      * @param playersInfo
@@ -79,10 +80,10 @@ public final class GameLoader {
      */
     public Model initGame(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) throws IOException {
         if (this.alreadyCalled) {
-            throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+            throw new IllegalStateException("IllegalStateException: game already initialized!");
         }
-        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
-        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
+        Objects.requireNonNull(playersInfo, "NullPointerException: playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "NullPointerException: mapType required non-null.");
         this.alreadyCalled = true;
 
         final Set<String> statesNames = new HashSet<>();
@@ -144,7 +145,7 @@ public final class GameLoader {
                 mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
         BonusCardManager.getInstance().init(this.statesSet.stream().collect(Collectors.toList()));
  
-        return new ModelImpl(this.playersList.get(), this.statesSet, this.regionsSet);
+        return new ModelImpl(this.playersList.get(), new HashSet<>(this.statesSet), this.regionsSet, mapType);
     }
 
     /**
@@ -155,7 +156,7 @@ public final class GameLoader {
      */
     public Model loadGame(final File path) {
        if (this.alreadyCalled) {
-          throw new IllegalStateException("ERROR: IllegalStateException, game already initialized!");
+          throw new IllegalStateException("IllegalStateException: game already initialized!");
        }
        Objects.requireNonNull(path);
        this.alreadyCalled = true;
@@ -167,7 +168,7 @@ public final class GameLoader {
        this.initializeManagers();
        AimManager.getInstance().recovery(this.playersList.get());
        BonusCardManager.getInstance().recovery(memento.getCards());
-       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions());
+       return new ModelImpl(this.playersList.get(), this.statesSet, memento.getRegions(), memento.getMap());
     }
 
     /**

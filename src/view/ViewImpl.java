@@ -14,7 +14,8 @@ import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
-import view.gamescreen.FooterInfoBox;
+import utils.enumerations.MapType;
+import view.gamescreen.FooterBattleInfo;
 import view.gamescreen.GameScreen;
 import view.gamescreen.events.InfoPlayerEvent;
 import view.gamescreen.events.StateUpdatedEvent;
@@ -95,16 +96,17 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList) {
+    public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList, final Optional<MapType> map) {
         this.playerList = playerList;
         this.stateList = stateList;
+        map.ifPresent(o -> this.gameMap = new Map(map.get()));
     }
 
     @Override
     public void drawMap() {
         Platform.runLater(new Runnable() {
             public void run() {
-                new view.gamescreen.GameScreen().start(new Stage());
+                new GameScreen().start(new Stage());
             }
         });
     }
@@ -118,20 +120,25 @@ public final class ViewImpl implements View {
     @Override
     public void updateInfoPlayer() {
         final Event updatePlayerInfoEvt = new InfoPlayerEvent();
-        Platform.runLater(() -> Event.fireEvent(gameScreen.getToolbar().getSideBar(), updatePlayerInfoEvt));
+        Platform.runLater(() -> Event.fireEvent(gameScreen.getFooterPlayerInfo(), updatePlayerInfoEvt));
+        Platform.runLater(() -> gameScreen.getToolbar().getSideBar().updateCards());
+        Platform.runLater(() -> gameScreen.getToolbar().getSideBar().updateAim());
 
     }
 
     @Override
     public void deployTanks() {
+        disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
         setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
     }
 
     @Override
     public void revertAction() {
-        gameScreen.getWorldMap().printMessageonScreen(DEPLOY_ERR);
-
+        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(DEPLOY_ERR));
+        if (getController().getGameStatus().equals(utils.enumerations.Status.DEPLOYMENT) || getController().getGameStatus().equals(utils.enumerations.Status.INITIALIZATION)) {
+            deployTanks(); 
+        }
     }
 
     @Override
@@ -150,8 +157,8 @@ public final class ViewImpl implements View {
             defDice.add(d.getValue());
         });
 
-        FooterInfoBox.updateAtkDice(atkDice);
-        FooterInfoBox.updateDefDice(defDice);
+        FooterBattleInfo.updateAtkDice(atkDice);
+        FooterBattleInfo.updateDefDice(defDice);
     }
 
     @Override
@@ -229,7 +236,8 @@ public final class ViewImpl implements View {
 
     @Override
     public void updateLog(final String msg) {
-        // TODO Auto-generated method stub
+        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(msg));
+        Platform.runLater(() -> gameScreen.getToolbar().getSideBar().addLogInfo(msg));
         System.out.println(msg);
     }
 
@@ -385,6 +393,28 @@ public final class ViewImpl implements View {
      */
     public void setGameMap(final Map gameMap) {
         this.gameMap = gameMap;
+    }
+ 
+    /**
+     * 
+     * Restore all selection and label texts to its primary value.
+     * 
+     */
+    public void resetView() {
+        gameScreen.getWorldMap().resetSelectedCountry();
+        gameScreen.getFooterBattleInfo().resetSelections();
+        this.atkState = Optional.empty();
+        this.defState = Optional.empty();
+    }
+
+    /**
+     * 
+     * Prepare the GUI for Movement phase.
+     * 
+     */
+    public void moveTanks() {
+        gameScreen.getWorldMap().toggleStates(true);
+        gameScreen.getWorldMap().enablesActivePlayerStates();
     }
 
 }

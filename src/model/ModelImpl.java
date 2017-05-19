@@ -1,5 +1,6 @@
 package model;
 
+import java.util.Objects;
 //import java.text.SimpleDateFormat;
 //import java.util.Date;
 import java.util.Set;
@@ -10,6 +11,7 @@ import model.region.Region;
 import model.state.State;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.MapType;
 
 /**
  * Implementation of {@linkplain Model} interface.
@@ -19,7 +21,9 @@ public class ModelImpl implements Model {
     private final CircularList<Player> players;
     private final Set<State> states;
     private final Set<Region> regions;
+    private final MapType map;
     private Player actualPlayer;
+
 
     /**
      * Creates a ModelImpl object.
@@ -29,12 +33,15 @@ public class ModelImpl implements Model {
      *              the states set.
      * @param regions
      *              the regions set.
+     * @param map
+     *              the map type.
      */
-    public ModelImpl(final CircularList<Player> players, final Set<State> states, final Set<Region> regions) {
+    public ModelImpl(final CircularList<Player> players, final Set<State> states, final Set<Region> regions, final MapType map) {
         this.players = players;
         this.states = states;
         this.regions = regions;
         this.actualPlayer = this.players.getHead();
+        this.map = map;
     }
 
     @Override
@@ -60,18 +67,28 @@ public class ModelImpl implements Model {
     }
 
     @Override
-    public AttackManager getAttackManager() {
+    public MapType getMap() {
+        return this.map;
+    }
+
+    @Override
+    public AttackManagerInterface getAttackManager() {
         return AttackManager.getInstance();
     }
 
     @Override
-    public AIManager getAIManager() {
+    public AIManagerInterface getAIManager() {
         return AIManager.getInstance();
     }
 
     @Override
-    public DeployManager getDeployManager() {
+    public DeployManagerInterface getDeployManager() {
         return DeployManager.getInstance();
+    }
+
+    @Override
+    public BonusCardManagerInterface getBonusCardManager() {
+        return BonusCardManager.getInstance();
     }
 
     @Override
@@ -82,15 +99,16 @@ public class ModelImpl implements Model {
     @Override
     public void autoSave() {
         CareMementoTaker.getInstance().addMemento(new ModelMemento(this.players, this.states, 
-                this.regions, BonusCardManager.getInstance().getDeck()));
+                this.regions, BonusCardManager.getInstance().getDeck(), this.map));
     }
 
     @Override
     public void saveOnFile(final String fileName) {
+        Objects.requireNonNull(fileName);
 //        if (fileName == null || fileName.equals("")) {
 //            fileName = new SimpleDateFormat("yyyyMMdd-hhmmss'.rsk'").format(new Date());
 //        }
-        this.autoSave();
+//        this.autoSave();
         LoadingManager.getInstance().saveGame(CareMementoTaker.getInstance().getMemento(), fileName);
     }
 

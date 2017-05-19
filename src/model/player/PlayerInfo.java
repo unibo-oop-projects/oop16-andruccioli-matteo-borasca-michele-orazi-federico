@@ -72,4 +72,9 @@ public interface PlayerInfo extends Serializable {
      * @return a List whose values contain all the player's bonusCards.
      */
     List<BonusCard> getBonusCardsList();
+
+    /**
+     * @return An instance of the extended interface.
+     */
+    Player forwarder();
 }
