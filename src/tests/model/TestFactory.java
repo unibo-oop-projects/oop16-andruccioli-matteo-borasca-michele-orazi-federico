@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import javafx.util.Pair;
@@ -24,6 +25,7 @@ import utils.CircularListImpl;
 import utils.Log;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
 import view.View;
 
 /**
@@ -156,15 +158,16 @@ public class TestFactory {
             }
 
             @Override
-            public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set) {
-            }
-
-            @Override
             public void updateStates(final List<StateInfo> assignment) {
             }
 
             @Override
             public void drawMap() {
+            }
+
+            @Override
+            public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set,
+                    final Optional<MapType> map) {
             }
         });
     }
