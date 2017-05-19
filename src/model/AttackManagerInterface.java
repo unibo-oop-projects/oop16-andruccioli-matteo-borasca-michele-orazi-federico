@@ -57,6 +57,12 @@ public interface AttackManagerInterface {
      * @throws IllegalArgumentException
      *             if nTanks is not appropriate
      */
-    void moveTanks(final int nTanks);
+    void moveTanks(int nTanks);
+
+    /** 
+     * @return 
+     *          true if in the last attack there was a conquer.
+     */
+    boolean hasConquered();
 
 }
