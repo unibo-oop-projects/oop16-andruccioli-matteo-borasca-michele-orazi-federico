@@ -7,11 +7,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.junit.Test;
-import model.DefinedConquerAim;
-import model.DestroyAim;
-import model.DoubleGarrisonAim;
-import model.StateAim;
-import model.UndefinedConquerAim;
+
+import model.aim.DefinedConquerAim;
+import model.aim.DestroyAim;
+import model.aim.DoubleGarrisonAim;
+import model.aim.StateAim;
+import model.aim.UndefinedConquerAim;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.region.Region;

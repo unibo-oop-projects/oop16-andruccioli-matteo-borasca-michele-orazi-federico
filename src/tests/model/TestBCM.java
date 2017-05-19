@@ -9,12 +9,13 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import org.junit.Test;
-import model.Bonus;
-import model.BonusCard;
+
 import model.BonusCardManager;
-import model.BonusFactory;
-import model.BonusFactoryImpl;
-import model.StateBonusCard;
+import model.bonus.Bonus;
+import model.bonus.BonusCard;
+import model.bonus.BonusFactory;
+import model.bonus.BonusFactoryImpl;
+import model.bonus.StateBonusCard;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.region.Region;

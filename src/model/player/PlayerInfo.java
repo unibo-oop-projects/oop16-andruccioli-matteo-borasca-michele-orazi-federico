@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import model.Aim;
-import model.Bonus;
-import model.BonusCard;
+import model.aim.Aim;
+import model.bonus.Bonus;
+import model.bonus.BonusCard;
 import model.region.Region;
 import model.state.State;
 import utils.enumerations.Color;

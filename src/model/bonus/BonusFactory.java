@@ -1,4 +1,4 @@
-package model;
+package model.bonus;
 
 import model.state.State;
 

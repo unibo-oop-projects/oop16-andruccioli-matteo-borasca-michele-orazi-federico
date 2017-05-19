@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Set;
 
+import model.bonus.BonusCard;
 import model.player.Player;
 import model.region.Region;
 import model.state.State;

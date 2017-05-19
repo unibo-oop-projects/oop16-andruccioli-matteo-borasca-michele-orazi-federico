@@ -1,9 +1,9 @@
 package tests.model;
 
-import model.BonusCard;
 import model.CareMementoTaker;
 import model.LoadingManager;
 import model.ModelMemento;
+import model.bonus.BonusCard;
 import model.state.State;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
