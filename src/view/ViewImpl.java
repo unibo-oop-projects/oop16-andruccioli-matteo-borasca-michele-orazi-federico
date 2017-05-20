@@ -151,8 +151,9 @@ public final class ViewImpl implements View {
     @Override
     public void updateStates(final List<StateInfo> assignment) {
         final Event updateStateEvt = new StateUpdatedEvent();
-        assignment.forEach(s -> Event.fireEvent(gameScreen.getWorldMap().getStatelist().stream().filter(vs -> s.getName().equals(vs.getName())).findFirst().get(), updateStateEvt));
-    }
+        Platform.runLater(() -> 
+            assignment.forEach(s -> Event.fireEvent(gameScreen.getWorldMap().getStatelist().stream().filter(vs -> s.getName().equals(vs.getName())).findFirst().get(), updateStateEvt)));
+        }
 
     @Override
     public void updateDice(final List<Pair<Integer, Integer>> diceValue) {
@@ -175,18 +176,16 @@ public final class ViewImpl implements View {
 
     @Override
     public void showVictory() {
-        try {
-            gameScreen.stop();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        gameScreen.start(new VictoryScreen());
+        VictoryScreen vs = new VictoryScreen();
+        ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
+        ((Stage) vs.getWindow()).setFullScreen(true);
+
+        getController().resetGame();
     }
 
     @Override
     public void deployPhaseFinished() {
         this.deployPhaseCheck = true;
-//        gameScreen.getWorldMap().printMessageonScreen();
         this.controller.initBattle();
     }
 
