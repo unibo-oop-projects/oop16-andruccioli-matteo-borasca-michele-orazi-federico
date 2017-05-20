@@ -32,7 +32,7 @@ public class GameStateButtonListener implements EventHandler<Event> {
             ViewImpl.getIstance().resetView();
         } else if ((ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT))) {
             ViewImpl.getIstance().getController().endTurn();
-            ((JFXButton) evt.getSource()).setText("End deploy Phase");
+            ((JFXButton) evt.getSource()).setText("End Deploy Phase");
             ViewImpl.getIstance().resetView();
         }
     }

@@ -41,7 +41,6 @@ public class WorldMap extends StackPane {
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 1.3;
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.3;
 
-//    private final TanksMovementDiag tanksMovDiag = new TanksMovementDiag();
     private final JFXButton gameStateBtn = new JFXButton("End deploy phase");
     private final Label txt = new Label();
 

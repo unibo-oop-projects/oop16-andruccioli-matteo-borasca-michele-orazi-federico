@@ -50,6 +50,7 @@ public class SaveGameDiag extends JFXDialog {
             ViewImpl.getIstance().getController().saveOnFile(BODY.getText());
             ViewImpl.getIstance().getController().resetGame();
             ((Stage) ((JFXButton) e.getSource()).getScene().getWindow()).close();
+            Platform.setImplicitExit(true);
             Platform.runLater(new Runnable() {
                 public void run() {
                     new MainMenu().start(new Stage());
