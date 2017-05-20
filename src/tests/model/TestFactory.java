@@ -38,6 +38,7 @@ public class TestFactory {
     private static final int ITALY_INITIAL_TANKS = 6;
     private static final int SPAIN_INITIAL_TANKS = 5;
     private static final int CINA_INITIAL_TANKS = 6;
+    private static final int MIDEAST_INITIAL_TANKS = 4;
     private static final int DOUBLE_GARRISON_AIM = 5;
     private static final int INITIAL_TANKS = 20;
     private final CircularList<Player> players;
@@ -51,9 +52,9 @@ public class TestFactory {
     public TestFactory() {
         // Initialize the list of players.
         this.players = new CircularListImpl<>(
-                Arrays.asList(new PlayerImpl("Michele", Color.BLACK, ControlType.HUMAN, INITIAL_TANKS),
-                new PlayerImpl("Oraz", Color.GREEN, ControlType.HUMAN, INITIAL_TANKS),
-                new PlayerImpl("Raffa", Color.RED, ControlType.HUMAN, INITIAL_TANKS)
+                Arrays.asList(new PlayerImpl("Michele", Color.BLACK, ControlType.AI, INITIAL_TANKS),
+                new PlayerImpl("Oraz", Color.GREEN, ControlType.AI, INITIAL_TANKS),
+                new PlayerImpl("Raffa", Color.RED, ControlType.AI, INITIAL_TANKS)
                 ));
         //Initialize the regions.
         this.regions = new HashSet<>();
@@ -68,27 +69,37 @@ public class TestFactory {
         germany.addTanks(1);
         final State spain = new StateImpl("Spain", europe);
         spain.addTanks(SPAIN_INITIAL_TANKS);
-        final State cina = new StateImpl("Cina", asia);
-        cina.addTanks(CINA_INITIAL_TANKS);
+        final State scandinavia = new StateImpl("Scandinavia", europe);
+        scandinavia.addTanks(1);
+        final State china = new StateImpl("China", asia);
+        china.addTanks(CINA_INITIAL_TANKS);
         final State japan = new StateImpl("Japan", asia);
         japan.addTanks(1);
+        final State middleEast = new StateImpl("Middle east", asia);
+        middleEast.addTanks(MIDEAST_INITIAL_TANKS);
         //Create the neighbours for each state:
-        final Set<State> italyNeighbours = new HashSet<>(Arrays.asList(germany, spain));
-        final Set<State> germanyNeighbours = new HashSet<>(Arrays.asList(italy, spain, cina));
+        final Set<State> italyNeighbours = new HashSet<>(Arrays.asList(germany, spain, middleEast));
+        final Set<State> germanyNeighbours = new HashSet<>(Arrays.asList(italy, spain, china, scandinavia));
         final Set<State> spainNeighbours = new HashSet<>(Arrays.asList(italy, germany));
         final Set<State> cinaNeighbours = new HashSet<>(Arrays.asList(germany, japan));
-        final Set<State> japanNeighbours = new HashSet<>(Arrays.asList(cina));
+        final Set<State> japanNeighbours = new HashSet<>(Arrays.asList(china, middleEast));
+        final Set<State> midEastNeighbours = new HashSet<>(Arrays.asList(italy, japan));
+        final Set<State> scandinaviaNeighbours = new HashSet<>(Arrays.asList(germany));
         italy.addNeighbouringState(italyNeighbours);
         germany.addNeighbouringState(germanyNeighbours);
         spain.addNeighbouringState(spainNeighbours);
-        cina.addNeighbouringState(cinaNeighbours);
+        china.addNeighbouringState(cinaNeighbours);
         japan.addNeighbouringState(japanNeighbours);
+        middleEast.addNeighbouringState(midEastNeighbours);
+        scandinavia.addNeighbouringState(scandinaviaNeighbours);
         this.statesMap = new HashMap<>();
         this.statesMap.put(italy.getName(), italy);
         this.statesMap.put(germany.getName(), germany);
         this.statesMap.put(spain.getName(), spain);
-        this.statesMap.put(cina.getName(), cina);
+        this.statesMap.put(china.getName(), china);
         this.statesMap.put(japan.getName(), japan);
+        this.statesMap.put(middleEast.getName(), middleEast);
+        this.statesMap.put(scandinavia.getName(), scandinavia);
         this.states = new HashSet<>(this.statesMap.values());
         //Assign the states to the players.
         this.players.getHead().addState(italy);
@@ -97,12 +108,16 @@ public class TestFactory {
         spain.setPlayer(this.players.getHead());
         this.players.getHead().addState(japan);
         japan.setPlayer(this.players.getHead());
+        this.players.getHead().addState(middleEast);
+        middleEast.setPlayer(this.players.getHead());
         this.players.shift();
         this.players.getHead().addState(germany);
         germany.setPlayer(this.players.getHead());
+        this.players.getHead().addState(scandinavia);
+        scandinavia.setPlayer(this.players.getHead());
         this.players.shift();
-        this.players.getHead().addState(cina);
-        cina.setPlayer(this.players.getHead());
+        this.players.getHead().addState(china);
+        china.setPlayer(this.players.getHead());
         this.players.shift();
         //Initialization of the singletons.
         BonusCardManager.getInstance().init(new ArrayList<State>(this.states));

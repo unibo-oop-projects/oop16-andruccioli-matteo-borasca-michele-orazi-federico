@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.SerializationUtils;
 
@@ -29,6 +31,7 @@ public final class AIManager implements AIManagerInterface {
     private Set<State> currentPlayerStates;
     private Set<Region> regions;
     private boolean initialized;
+    private static final int MIN_EXTERNAL_TANKS = 3;
 
     private static class AIManagerHolder {
         private static final AIManager SINGLETON = new AIManager();
@@ -150,6 +153,48 @@ public final class AIManager implements AIManagerInterface {
      * @return True if a movement is done.
      */
     public boolean moveTanks() throws GameOverException {
+        this.updateGameboard();
+        Optional<State> sourceState = Optional.empty();
+        Optional<State> destinationState = Optional.empty();
+        List<State> candidateStates = new ArrayList<>();
+        int tanksToMove = 0;
+
+        //Gets the internal States of the current player
+        candidateStates = this.players.getHead().getStates().stream().filter(state -> this.isInnerState(state) && state.getTanks() > 1)
+                                                           .collect(Collectors.toList());
+        if (candidateStates.isEmpty()) {
+            //Gets the external States of the current player if there aren't any internal States with at least 2 tanks.
+            candidateStates = this.players.getHead().getStates().stream().filter(state -> !this.isInnerState(state))
+                                                               .collect(Collectors.toList());
+        }
+        //Gets the State with the major number of tanks inside.
+        sourceState = candidateStates.stream().max((s1, s2) -> Integer.compare(s1.getTanks(), s2.getTanks()));
+        if (sourceState.isPresent()) {
+            //Gets the non-internal neighboring State with the minor number of tanks inside.
+            destinationState = sourceState.get().getNeighbouringStates().stream().filter(state -> !this.isInnerState(state) && this.players.getHead().getStates().contains(state))
+                                                                                 .min((s1, s2) -> Integer.compare(s1.getTanks(), s2.getTanks()));
+            if (destinationState.isPresent()) {
+                if (this.isInnerState(sourceState.get())) {
+                    switch (sourceState.get().getTanks()) {
+                    case 3:
+                        tanksToMove = 2;
+                        break;
+                    case 2:
+                        tanksToMove = 1;
+                        break;
+                    default:
+                        tanksToMove = sourceState.get().getTanks() - 1;
+                        break;
+                    }
+                } else if (!this.isInnerState(sourceState.get()) && sourceState.get().getTanks() > 3) {
+                    tanksToMove = sourceState.get().getTanks() - MIN_EXTERNAL_TANKS;
+                }
+                if (tanksToMove != 0) {
+                    DeployManager.getInstance().movementStateCheck(sourceState.get(), destinationState.get(), tanksToMove);
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -161,6 +206,18 @@ public final class AIManager implements AIManagerInterface {
      */
     public boolean isAttackOver() {
         return false;
+    }
+
+    /**
+     * Resets the manager to his initial state.
+     */
+    public void reset() {
+        this.players = null;
+        this.states = null;
+        this.statesCopy = null;
+        this.currentPlayerStates = null;
+        this.regions = null;
+        this.initialized = false;
     }
 
     private boolean isInnerState(final State state) {
