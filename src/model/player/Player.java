@@ -3,8 +3,8 @@ package model.player;
 import java.util.Collection;
 import java.util.List;
 
-import model.Aim;
-import model.BonusCard;
+import model.aim.Aim;
+import model.bonus.BonusCard;
 import model.region.Region;
 import model.state.State;
 

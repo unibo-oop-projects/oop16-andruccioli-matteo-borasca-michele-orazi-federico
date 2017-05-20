@@ -1,9 +1,9 @@
 package tests.model;
 
-import model.BonusCard;
 import model.CareMementoTaker;
 import model.LoadingManager;
 import model.ModelMemento;
+import model.bonus.BonusCard;
 import model.state.State;
 import utils.enumerations.MapType;
 

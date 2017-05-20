@@ -14,8 +14,14 @@ import java.util.Random;
 import java.util.Set;
 
 import javafx.util.Pair;
+import model.bonus.Bonus;
+import model.bonus.BonusCard;
+import model.bonus.BonusFactory;
+import model.bonus.BonusFactoryImpl;
+import model.bonus.StateBonusCard;
 import model.player.Player;
 import model.state.State;
+import utils.Log;
 
 /**
  * 
@@ -42,6 +48,15 @@ public final class BonusCardManager implements BonusCardManagerInterface {
     private final BonusFactory bf;
     private final Random random;
 
+    /**
+     * 
+     * @return List of BonusCard with elements of bonusCardDeck inside
+     * 
+     */
+    public List<BonusCard> getDeck() {
+        return new LinkedList<>(this.bonusCardDeck);
+    }
+
     private static class BonusCardManagerHolder {
         private static final BonusCardManager SINGLETON = new BonusCardManager();
     }
@@ -61,6 +76,46 @@ public final class BonusCardManager implements BonusCardManagerInterface {
      */
     public static BonusCardManager getInstance() {
         return BonusCardManagerHolder.SINGLETON;
+    }
+
+    private void fillDeck() {
+        int num = 0;
+        final int fraction = this.states.size() / NUM_STATEBONUSCARD;
+        int end = fraction;
+
+        for (; num < end; num++) {
+            this.bonusCardDeck.add(this.bf.getArtillery(getRandomState()));
+        }
+        end += fraction;
+        for (; num < end; num++) {
+            this.bonusCardDeck.add(this.bf.getInfantry(getRandomState()));
+        }
+        while (!this.states.isEmpty()) {
+            this.bonusCardDeck.add(this.bf.getCavalry(getRandomState()));
+        }
+
+        for (int i = 0; i < NUM_JOLLY; i++) {
+            this.bonusCardDeck.add(this.bf.getJolly());
+        }
+
+    }
+
+    private void initBasicBonusAssociation() {
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.INFANTRY, Bonus.INFANTRY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.CAVALRY, Bonus.CAVALRY)),
+                JOLLY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
+                ALL_TYPES_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.CAVALRY, Bonus.CAVALRY)),
+                CAVALRY_COMBO_TANK);
+        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.INFANTRY, Bonus.INFANTRY, Bonus.INFANTRY)),
+                INFANTRY_COMBO_TANK);
+        this.basicBonusAssociation.put(
+                new ArrayList<>(Arrays.asList(Bonus.ARTILLERY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
+                ARTILLERY_COMBO_TANK);
     }
 
     /**
@@ -88,56 +143,10 @@ public final class BonusCardManager implements BonusCardManagerInterface {
 
     }
 
-    /**
-     * 
-     * @return List of BonusCard with elements of bonusCardDeck inside
-     * 
-     */
-    public List<BonusCard> getDeck() {
-        return new LinkedList<>(this.bonusCardDeck);
-    }
-
-    /**
-     * 
-     * This method is supposed to be called just once and only when a saved game
-     * is loaded.
-     * 
-     * @param bonusCardDeck
-     *            Collection representing the bonusCardDeck when the game was
-     *            saved;
-     * 
-     */
-    public void recovery(final Collection<BonusCard> bonusCardDeck) {
-        if (bonusCardDeck == null) {
-            throw new IllegalArgumentException("bonusCardDeck must be non null");
-        }
+    private void initCheck() {
         if (!this.initCalled) {
-            this.initCalled = true;
-            this.bonusCardDeck.addAll(bonusCardDeck);
-            initBasicBonusAssociation();
+            throw new IllegalStateException("init method must be called before");
         }
-    }
-
-    private void fillDeck() {
-        int num = 0;
-        final int fraction = this.states.size() / NUM_STATEBONUSCARD;
-        int end = fraction;
-
-        for (; num < end; num++) {
-            this.bonusCardDeck.add(this.bf.getArtillery(getRandomState()));
-        }
-        end += fraction;
-        for (; num < end; num++) {
-            this.bonusCardDeck.add(this.bf.getInfantry(getRandomState()));
-        }
-        while (!this.states.isEmpty()) {
-            this.bonusCardDeck.add(this.bf.getCavalry(getRandomState()));
-        }
-
-        for (int i = 0; i < NUM_JOLLY; i++) {
-            this.bonusCardDeck.add(this.bf.getJolly());
-        }
-
     }
 
     private State getRandomState() {
@@ -176,24 +185,6 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         return (num * TANKS_PER_STATE_OWNED);
     }
 
-    private void initBasicBonusAssociation() {
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
-                JOLLY_COMBO_TANK);
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.INFANTRY, Bonus.INFANTRY)),
-                JOLLY_COMBO_TANK);
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.JOLLY, Bonus.CAVALRY, Bonus.CAVALRY)),
-                JOLLY_COMBO_TANK);
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.INFANTRY, Bonus.ARTILLERY)),
-                ALL_TYPES_COMBO_TANK);
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.CAVALRY, Bonus.CAVALRY, Bonus.CAVALRY)),
-                CAVALRY_COMBO_TANK);
-        this.basicBonusAssociation.put(new ArrayList<>(Arrays.asList(Bonus.INFANTRY, Bonus.INFANTRY, Bonus.INFANTRY)),
-                INFANTRY_COMBO_TANK);
-        this.basicBonusAssociation.put(
-                new ArrayList<>(Arrays.asList(Bonus.ARTILLERY, Bonus.ARTILLERY, Bonus.ARTILLERY)),
-                ARTILLERY_COMBO_TANK);
-    }
-
     /**
      * 
      * This method randomly assigns a BonusCard to the specified player if the
@@ -210,12 +201,10 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         initCheck();
         if (!this.bonusCardDeck.isEmpty()) {
             player.addBonusCard(getRandomBonusCard());
-        }
-    }
-
-    private void initCheck() {
-        if (!this.initCalled) {
-            throw new IllegalStateException("init method must be called before");
+            /*
+             * Log.getLog().send("A new BonusCard assigned to " +
+             * player.getName());
+             */
         }
     }
 
@@ -245,6 +234,14 @@ public final class BonusCardManager implements BonusCardManagerInterface {
             player.addTanksToDeploy((this.basicBonusAssociation.get(tmp) + calculateStateTanks(player, combo)));
             player.removeCombo(combo);
             this.bonusCardDeck.addAll(combo);
+            /*
+             * String s = player.getName() + "traded the combo "; for (final
+             * BonusCard bc : combo) { s = s.concat(bc.toString() + " "); }
+             * 
+             * Log.getLog().send( s + "for " +
+             * (this.basicBonusAssociation.get(tmp) +
+             * calculateStateTanks(player, combo)) + " tanks");
+             */
         }
 
     }
@@ -475,8 +472,13 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         }
         initCheck();
         if (!defeated.getBonusCards().isEmpty()) {
+            int lenght = defeated.getBonusCardsList().size();
             conqueror.addBonusCardCollection(defeated.getBonusCardsList());
             defeated.removeAllBonusCard();
+            /*
+             * Log.getLog().send(conqueror.getName() +" received "+ lenght +
+             * " BonusCards from " + defeated.getName());
+             */
         }
     }
 
@@ -486,5 +488,26 @@ public final class BonusCardManager implements BonusCardManagerInterface {
     public void resetInitCalled() {
         this.initCalled = false;
         this.bonusCardDeck = new LinkedList<>();
+    }
+
+    /**
+     * 
+     * This method is supposed to be called just once and only when a saved game
+     * is loaded.
+     * 
+     * @param bonusCardDeck
+     *            Collection representing the bonusCardDeck when the game was
+     *            saved;
+     * 
+     */
+    public void recovery(final Collection<BonusCard> bonusCardDeck) {
+        if (bonusCardDeck == null) {
+            throw new IllegalArgumentException("bonusCardDeck must be non null");
+        }
+        if (!this.initCalled) {
+            this.initCalled = true;
+            this.bonusCardDeck.addAll(bonusCardDeck);
+            initBasicBonusAssociation();
+        }
     }
 }

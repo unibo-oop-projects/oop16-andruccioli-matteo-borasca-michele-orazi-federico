@@ -1,4 +1,4 @@
-package model;
+package model.aim;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -62,6 +62,35 @@ public class AimFactoryImpl implements AimFactory {
         this.initialized = false;
 
     }
+    
+    /**
+     * @return copy of list definedAvailableRegion.
+     */
+    public List<Set<Region>> getDefinedAvailableRegion() {
+        return new LinkedList<Set<Region>>(this.definedAvailableRegion);
+    }
+
+    /**
+     * @return copy of list undefinedAvailableRegion.
+     */
+    public List<Set<Region>> getUndefinedAvailableRegion() {
+        return new LinkedList<>(this.undefinedAvailableRegion);
+    }
+
+    /**
+     * @return copy of list availableEnemies.
+     */
+    public List<Color> getAvailableEnemies() {
+        return new LinkedList<>(this.availableEnemies);
+    }
+
+    /**
+     * @return copy of list aimList.
+     */
+    public List<AimLabel> getAimList() {
+        return new LinkedList<>(this.aimList);
+    }
+    
 
     @Override
     public void initializeFactory() {
@@ -137,34 +166,6 @@ public class AimFactoryImpl implements AimFactory {
         default:
             throw new IllegalStateException();
         }
-    }
-
-    /**
-     * @return copy of list definedAvailableRegion.
-     */
-    public List<Set<Region>> getDefinedAvailableRegion() {
-        return new LinkedList<Set<Region>>(this.definedAvailableRegion);
-    }
-
-    /**
-     * @return copy of list undefinedAvailableRegion.
-     */
-    public List<Set<Region>> getUndefinedAvailableRegion() {
-        return new LinkedList<>(this.undefinedAvailableRegion);
-    }
-
-    /**
-     * @return copy of list availableEnemies.
-     */
-    public List<Color> getAvailableEnemies() {
-        return new LinkedList<>(this.availableEnemies);
-    }
-
-    /**
-     * @return copy of list aimList.
-     */
-    public List<AimLabel> getAimList() {
-        return new LinkedList<>(this.aimList);
     }
 
 }
