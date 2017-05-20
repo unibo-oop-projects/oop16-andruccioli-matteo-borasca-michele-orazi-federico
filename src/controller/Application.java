@@ -16,7 +16,7 @@ public final class Application {
      */
     public static void main(final String[] args) {
         ViewImpl.create(ControllerFactory.getSurrogateController());
-        ControllerFactory.getSurrogateController().registerView(ViewImpl.getIstance());
+        ControllerFactory.getController().registerView(ViewImpl.getIstance());
         ViewImpl.getIstance().startView();
     }
 

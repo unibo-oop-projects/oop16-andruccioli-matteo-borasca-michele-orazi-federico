@@ -35,6 +35,7 @@ public class TanksDealer extends Thread {
         switch (this.model.getActualPlayer().playerType()) {
             case AI:
                 try {
+                    this.view.disableAllComponents(true);
                     this.view.updateStates(this.model.getAIManager().deployTanks());
                     StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
                     ControllerFactory.getController().startBattlePhase();
@@ -43,6 +44,7 @@ public class TanksDealer extends Thread {
                 }
                 break;
             case HUMAN:
+                this.view.disableAllComponents(false);
                 this.view.deployTanks();
                 this.pause();
                 this.view.updateStates();

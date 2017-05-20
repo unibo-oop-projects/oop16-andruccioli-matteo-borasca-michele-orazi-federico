@@ -26,6 +26,7 @@ public final class Map extends Label {
        this.setText(map.toString());
        this.mapPath = map.getMapInitFile();
        this.mapType = map;
+       MAPLIST.add(this);
     }
 
     /**

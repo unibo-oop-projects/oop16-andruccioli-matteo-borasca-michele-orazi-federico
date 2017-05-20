@@ -12,7 +12,6 @@ import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
 import utils.enumerations.Status;
-import view.View;
 
 /**
  * Interface for a generic Controller. Exposes methods usable by the View.
@@ -75,15 +74,6 @@ public interface SurrogateController {
     void initBattle();
 
     /**
-     * Registers a new view to be controlled (pattern Observer).
-     * If a new view is recorded while another view already exits, the second view will overwrite the first.
-     * 
-     * @param view
-     *            represents the view to be registered.
-     */
-    void registerView(View view);
-
-    /**
      * Moves the number of tanks specified.
      * 
      * @param tanksNumber
@@ -136,9 +126,4 @@ public interface SurrogateController {
      */
     void tradeCombo(List<BonusCard> choice);
 
-    /**
-     * Reports if the current player has conquer a State with the actual attack.
-     * @return true if there is a conquer.
-     */
-    boolean hasConquered();
 }

@@ -18,8 +18,7 @@ public class GameStateButtonListener implements EventHandler<Event> {
 
     @Override
     public void handle(final Event evt) {
-        ViewImpl.getIstance().showVictory();
-        /*if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getTanksToDeploy() == 0) {
+        if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getTanksToDeploy() == 0) {
             ViewImpl.getIstance().getController().checkDeployment(new ArrayList<>(ViewImpl.getIstance().getDeployStateList()));
             ViewImpl.getIstance().getDeployStateList().clear();
             if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
@@ -36,6 +35,6 @@ public class GameStateButtonListener implements EventHandler<Event> {
             ((JFXButton) evt.getSource()).setText("End Deploy Phase");
             ViewImpl.getIstance().resetView();
         }
-    */}
+    }
 
 }

@@ -176,7 +176,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void showVictory() {
-        VictoryScreen vs = new VictoryScreen();
+        final VictoryScreen vs = new VictoryScreen();
         ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
         ((Stage) vs.getWindow()).setFullScreen(true);
 
@@ -191,7 +191,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void aIAttackPhaseFinished() {
-        // TODO Auto-generated method stub
+        gameScreen.getWorldMap().getGameStateBtn().setText("End Turn");
     }
 
     /**
@@ -436,4 +436,15 @@ public final class ViewImpl implements View {
         return (int) gameScreen.getWorldMap().getSlider().getValue();
     }
 
+    @Override
+    public void disableAllComponents(final boolean check) {
+        this.disableAllStates(check);
+        gameScreen.getWorldMap().getGameStateBtn().setDisable(check);
+        //gameScreen.getFooterBattleInfo().get
+    }
+
+    @Override
+    public void showMovementDialog() {
+        gameScreen.getWorldMap().showMoveTanksDiag();
+    }
 }

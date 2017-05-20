@@ -125,7 +125,7 @@ public class WorldMap extends StackPane {
         WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
 
         txt.setLayoutY(tankSlider.getHeight());
-        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bgbg.jpg").toExternalForm()), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
+//        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bgbg.jpg").toExternalForm()), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
     private void resetStyle(final State country) {

@@ -184,6 +184,12 @@ public class TestFactory {
             public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set,
                     final Optional<MapType> map) {
             }
+
+            @Override
+            public void disableAllComponents(final boolean check) { }
+
+            @Override
+            public void showMovementDialog() { }
         });
     }
 

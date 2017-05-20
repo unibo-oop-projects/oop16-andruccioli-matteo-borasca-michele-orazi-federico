@@ -66,6 +66,7 @@ public final class ControllerImpl implements Controller {
     public void initialization(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
         Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
         Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
+        Log.getLog().registerView(this.view.get());
         try {
             this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
         } catch (IOException e) {
@@ -82,7 +83,6 @@ public final class ControllerImpl implements Controller {
         }
         this.view.get().updateStates();
         this.view.get().updateInfoPlayer();
-        Log.getLog().registerView(this.view.get());
         if (StatusManager.getStatusManager().getGameStatus().equals(Status.INITIALIZATION)) {
             this.startInitialDeploymentPhase();
         } else {
@@ -125,6 +125,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
+        Log.getLog().registerView(this.view.get());
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.of(this.model.get().getMap()));
@@ -161,11 +162,6 @@ public final class ControllerImpl implements Controller {
     public void tradeCombo(final List<BonusCard> choice) {
         Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
         this.model.get().getBonusCardManager().tradeCombo(this.model.get().getActualPlayer().forwarder(), choice);
-    }
-
-    @Override
-    public boolean hasConquered() {
-        return this.model.get().getAttackManager().hasConquered();
     }
 
     @Override

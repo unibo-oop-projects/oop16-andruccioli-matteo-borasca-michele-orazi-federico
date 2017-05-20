@@ -424,6 +424,12 @@ public class TestAimManager {
         @Override
         public void drawMap() { }
 
+        @Override
+        public void disableAllComponents(final boolean check) { }
+
+        @Override
+        public void showMovementDialog() { }
+
     };
 
 }

@@ -135,4 +135,16 @@ public interface View {
      * 
      */
     void updateLog(final String msg);
+
+    /**
+     * Disables or enable all components.
+     * @param check
+     *             true to disable, false to enable.
+     */
+    void disableAllComponents(final boolean check);
+
+    /**
+     * Shows a dialog message.
+     */
+    void showMovementDialog();
 }

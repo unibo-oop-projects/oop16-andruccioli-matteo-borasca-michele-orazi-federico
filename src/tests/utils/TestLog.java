@@ -101,5 +101,11 @@ public class TestLog {
         @Override
         public void drawMap() { }
 
+        @Override
+        public void disableAllComponents(boolean check) { }
+
+        @Override
+        public void showMovementDialog() { }
+
     };
 }
