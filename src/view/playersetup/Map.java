@@ -1,5 +1,8 @@
 package view.playersetup;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.scene.control.Label;
 import utils.enumerations.MapType;
 
@@ -16,9 +19,10 @@ public final class Map extends Label {
     private final String mapPath;
     private final MapType mapType;
 
+    private static final List<Map> MAPLIST = new ArrayList<>();
     private static final Map CLASSIC = new Map(MapType.ClassicMap);
 
-    public Map(final MapType map) {
+    private Map(final MapType map) {
        this.setText(map.toString());
        this.mapPath = map.getMapInitFile();
        this.mapType = map;
@@ -58,5 +62,9 @@ public final class Map extends Label {
      */
     public static Map getClassicMap() {
         return Map.CLASSIC;
+    }
+    
+    public static Map getMapFromMapType(final MapType mapType) throws Exception {
+        return Map.MAPLIST.stream().filter(m -> m.getMapType().equals(mapType)).findFirst().orElseThrow(Exception::new);
     }
 }
