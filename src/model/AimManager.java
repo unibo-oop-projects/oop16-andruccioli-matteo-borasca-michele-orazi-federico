@@ -4,9 +4,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import model.aim.AimFactory;
+import model.aim.AimFactoryImpl;
+import model.aim.AimLabel;
+import model.aim.DestroyAim;
 import model.player.Player;
 import model.region.Region;
 import utils.CircularList;
+import utils.Log;
 import utils.enumerations.Color;
 
 /**
@@ -20,6 +25,14 @@ public final class AimManager {
     private CircularList<Player> players;
     private boolean initCalled;
     private AimFactory af;
+
+    /**
+     * 
+     * @return true if AimManager has been initialized
+     */
+    public boolean isInitCalled() {
+        return initCalled;
+    }
 
     private static class AimManagerHolder {
         private static final AimManager SINGLETON = new AimManager();
@@ -36,6 +49,41 @@ public final class AimManager {
      */
     public static AimManager getInstance() {
         return AimManagerHolder.SINGLETON;
+    }
+
+    /**
+     * 
+     * This method assigns a random drawn aim to each player.
+     *
+     */
+    private void assignAim() {
+        for (final Player p : this.players) {
+            p.setAim(this.af.assignAim(p));
+            /* Log.getLog().send("aim assigned to " + p.getName()); */
+        }
+    }
+
+    /**
+     * 
+     * This method assigns switches the aim to those player who were assigned a
+     * "DestroyAim" but should defeat an army which hasn't been assigned to
+     * anybody .
+     *
+     */
+    private void fixDestroyAims() {
+        if (this.players.size() != MAX_NUM_PLAYER) {
+            final Set<Color> assigned = new HashSet<>();
+            for (final Player p : this.players) {
+                assigned.add(p.getColor());
+            }
+            for (final Player p : this.players) {
+                if (p.getAim() instanceof DestroyAim && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
+                    ((DestroyAim) p.getAim()).switchAim();
+                    /* Log.getLog().send(p.getName() + "'s aim switched"); */
+                }
+            }
+        }
+
     }
 
     /**
@@ -78,39 +126,6 @@ public final class AimManager {
             this.af.initializeFactory();
             assignAim();
             fixDestroyAims();
-        }
-
-    }
-
-    /**
-     * 
-     * This method assigns a random drawn aim to each player.
-     *
-     */
-    private void assignAim() {
-        for (final Player p : this.players) {
-            p.setAim(this.af.assignAim(p));
-        }
-    }
-
-    /**
-     * 
-     * This method assigns switches the aim to those player who were assigned a
-     * "DestroyAim" but should defeat an army which hasn't been assigned to
-     * anybody .
-     *
-     */
-    private void fixDestroyAims() {
-        if (this.players.size() != MAX_NUM_PLAYER) {
-            final Set<Color> assigned = new HashSet<>();
-            for (final Player p : this.players) {
-                assigned.add(p.getColor());
-            }
-            for (final Player p : this.players) {
-                if (p.getAim() instanceof DestroyAim && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
-                    ((DestroyAim) p.getAim()).switchAim();
-                }
-            }
         }
 
     }
@@ -193,14 +208,6 @@ public final class AimManager {
             this.initCalled = true;
             this.players = players;
         }
-    }
-
-    /**
-     * 
-     * @return true if AimManager has been initialized
-     */
-    public boolean isInitCalled() {
-        return initCalled;
     }
 
     /**

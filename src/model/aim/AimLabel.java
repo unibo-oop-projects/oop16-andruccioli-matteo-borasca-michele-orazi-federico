@@ -1,4 +1,4 @@
-package model;
+package model.aim;
 /**
  * 
  * Enumeration that contains labels for the possible aims.

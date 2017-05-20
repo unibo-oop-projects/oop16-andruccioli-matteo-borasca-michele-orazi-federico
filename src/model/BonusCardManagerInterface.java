@@ -2,6 +2,7 @@ package model;
 
 import java.util.List;
 
+import model.bonus.BonusCard;
 import model.player.Player;
 
 /**

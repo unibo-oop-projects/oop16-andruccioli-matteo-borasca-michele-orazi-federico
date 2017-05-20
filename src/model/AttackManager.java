@@ -141,11 +141,7 @@ public final class AttackManager implements AttackManagerInterface {
         return this.lastDiceRoll;
     }
 
-    /**
-     * 
-     * @return
-     *          true if in the last attack there was a conquer.
-     */
+    @Override
     public boolean hasConquered() {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);

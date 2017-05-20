@@ -11,10 +11,10 @@ import java.util.LinkedList;
 
 import org.junit.Test;
 
-import model.Bonus;
-import model.BonusCard;
-import model.BonusFactory;
-import model.BonusFactoryImpl;
+import model.bonus.Bonus;
+import model.bonus.BonusCard;
+import model.bonus.BonusFactory;
+import model.bonus.BonusFactoryImpl;
 import model.player.Player;
 import model.player.PlayerImpl;
 import model.region.Region;

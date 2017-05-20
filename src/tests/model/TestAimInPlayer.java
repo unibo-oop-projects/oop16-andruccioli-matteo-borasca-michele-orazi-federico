@@ -3,9 +3,10 @@ package tests.model;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 import org.junit.Test;
-import model.Aim;
-import model.DoubleGarrisonAim;
-import model.StateAim;
+
+import model.aim.Aim;
+import model.aim.DoubleGarrisonAim;
+import model.aim.StateAim;
 import model.player.Player;
 import model.player.PlayerImpl;
 import utils.enumerations.Color;
