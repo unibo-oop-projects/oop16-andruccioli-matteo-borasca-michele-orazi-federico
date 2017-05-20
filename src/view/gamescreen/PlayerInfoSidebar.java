@@ -17,7 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
-import model.StateBonusCard;
+import model.bonus.StateBonusCard;
 import view.ViewImpl;
 
 /**

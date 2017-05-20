@@ -7,7 +7,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
-import model.StateBonusCard;
+import model.bonus.StateBonusCard;
 
 /**
  * 
