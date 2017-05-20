@@ -17,6 +17,7 @@ import utils.CircularList;
 import utils.enumerations.MapType;
 import view.gamescreen.FooterBattleInfo;
 import view.gamescreen.GameScreen;
+import view.gamescreen.VictoryScreen;
 import view.gamescreen.events.InfoPlayerEvent;
 import view.gamescreen.events.StateUpdatedEvent;
 import view.mainmenu.MainMenu;
@@ -41,7 +42,7 @@ public final class ViewImpl implements View {
 
     private int tanksToDeploy;
 
-    private static final String DEPLOY_ERR = "Incorrect number of tanks! Please retry. ";
+    private static final String GENERIC_ERR = "An error occurred! Please retry. ";
 
     private final List<Pair<StateInfo, Integer>> deployStateList = new ArrayList<>();
     private Optional<StateInfo> atkState;
@@ -99,7 +100,13 @@ public final class ViewImpl implements View {
     public void setGameList(final CircularList<? extends PlayerInfo> playerList, final Set<? extends StateInfo> stateList, final Optional<MapType> map) {
         this.playerList = playerList;
         this.stateList = stateList;
-        map.ifPresent(o -> this.gameMap = new Map(map.get()));
+        map.ifPresent(o -> {
+            try {
+                this.gameMap = Map.getMapFromMapType(o);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 
     @Override
@@ -135,7 +142,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void revertAction() {
-        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(DEPLOY_ERR));
+        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(GENERIC_ERR));
         if (getController().getGameStatus().equals(utils.enumerations.Status.DEPLOYMENT) || getController().getGameStatus().equals(utils.enumerations.Status.INITIALIZATION)) {
             deployTanks(); 
         }
@@ -173,6 +180,7 @@ public final class ViewImpl implements View {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        gameScreen.start(new VictoryScreen());
     }
 
     @Override
@@ -413,8 +421,20 @@ public final class ViewImpl implements View {
      * 
      */
     public void moveTanks() {
-        gameScreen.getWorldMap().toggleStates(true);
+        disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
+        //gameScreen.getFooterBattleInfo().getChildren().get(2).
+    }
+
+    /**
+     * 
+     * Getter for slider current value.
+     * 
+     * @return
+     *          Slider set value.
+     */
+    public int getSliderValue() {
+        return (int) gameScreen.getWorldMap().getSlider().getValue();
     }
 
 }
