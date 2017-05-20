@@ -445,6 +445,6 @@ public final class ViewImpl implements View {
 
     @Override
     public void showMovementDialog() {
-        gameScreen.getWorldMap().showMoveTanksDiag();
+        Platform.runLater(() -> gameScreen.getWorldMap().showMoveTanksAfterAttackDiag());
     }
 }

@@ -30,6 +30,7 @@ import javafx.scene.transform.Scale;
 import javafx.stage.Screen;
 import javafx.util.Duration;
 import view.ViewImpl;
+import view.dialogs.TanksMovementAfterAttackDiag;
 import view.dialogs.TanksMovementDiag;
 import view.gamescreen.listeners.GameStateButtonListener;
 import view.gamescreen.listeners.StateListener;
@@ -250,6 +251,13 @@ public class WorldMap extends StackPane {
     public void resetSelectedCountry() {
         this.selectedCountry.ifPresent(s -> resetStyle(s));
         this.selectedCountry = Optional.empty();
+    }
+
+    /**
+     * It shows the dialog.
+     */
+    public void showMoveTanksAfterAttackDiag() {
+        new TanksMovementAfterAttackDiag(this).show();
     }
 
 }
