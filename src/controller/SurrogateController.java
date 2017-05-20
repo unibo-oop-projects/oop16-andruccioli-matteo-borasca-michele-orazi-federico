@@ -6,7 +6,7 @@ import java.util.List;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.BonusCard;
+import model.bonus.BonusCard;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -135,4 +135,10 @@ public interface SurrogateController {
      *          the choice selected by the player.
      */
     void tradeCombo(List<BonusCard> choice);
+
+    /**
+     * Reports if the current player has conquer a State with the actual attack.
+     * @return true if there is a conquer.
+     */
+    boolean hasConquered();
 }

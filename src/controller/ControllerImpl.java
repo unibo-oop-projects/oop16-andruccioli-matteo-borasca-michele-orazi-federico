@@ -10,9 +10,9 @@ import java.util.concurrent.Semaphore;
 import org.apache.commons.lang3.tuple.Triple;
 
 import javafx.util.Pair;
-import model.BonusCard;
 import model.GameLoader;
 import model.Model;
+import model.bonus.BonusCard;
 import model.state.StateInfo;
 import utils.Log;
 import utils.enumerations.Color;
@@ -161,6 +161,11 @@ public final class ControllerImpl implements Controller {
     public void tradeCombo(final List<BonusCard> choice) {
         Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
         this.model.get().getBonusCardManager().tradeCombo(this.model.get().getActualPlayer().forwarder(), choice);
+    }
+
+    @Override
+    public boolean hasConquered() {
+        return this.model.get().getAttackManager().hasConquered();
     }
 
     @Override
