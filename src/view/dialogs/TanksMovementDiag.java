@@ -46,6 +46,7 @@ public class TanksMovementDiag extends JFXDialog {
       DIAG_CONTENT.setHeading(TITLE);
       DIAG_CONTENT.setBody(BODY);
       DIAG_CONTENT.setActions(OK_BUTTON, NO_BUTTON);
+      this.setOverlayClose(false);
       this.registerListeners();
     }
 
