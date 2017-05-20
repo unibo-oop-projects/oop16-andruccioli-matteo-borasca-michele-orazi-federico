@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import view.ViewImpl;
 /**
@@ -16,7 +17,7 @@ import view.ViewImpl;
  * @see GameScreen
  *
  */
-public class VictoryScreen extends Stage {
+public class VictoryScreen extends Scene {
 
     private static final String VICTORY_MSG = "Congratulations" + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!";
     private static final double SPACING = 15;
@@ -27,8 +28,8 @@ public class VictoryScreen extends Stage {
      * 
      */
     public VictoryScreen() {
-        final Label victoryMsg = new Label(VICTORY_MSG);
-        final BorderPane mainPane = new BorderPane(victoryMsg);
+        super(new BorderPane(new Label(VICTORY_MSG)));
+
         final HBox buttonsContainer = new HBox(SPACING);
         final JFXButton toMainMenu = new JFXButton("To Main Menu");
         final JFXButton exit = new JFXButton("Exit");
@@ -48,7 +49,6 @@ public class VictoryScreen extends Stage {
         });
 
         buttonsContainer.getChildren().addAll(toMainMenu, exit);
-        mainPane.setBottom(buttonsContainer);
-        this.setScene(new Scene(mainPane));
+       ((BorderPane) getRoot()).setBottom(buttonsContainer);
     }
 }

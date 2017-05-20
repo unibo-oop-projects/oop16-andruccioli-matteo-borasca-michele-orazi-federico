@@ -14,9 +14,16 @@ import javafx.event.Event;
 import javafx.geometry.Pos;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundPosition;
+import javafx.scene.layout.BackgroundRepeat;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.scene.transform.Scale;
@@ -72,14 +79,21 @@ public class WorldMap extends StackPane {
         final BufferedReader statesPath = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(map)));
         try {
             statesPath.lines().forEach(line -> {
-                final State state = new State(line.split("!"));
-                state.addEventHandler(javafx.scene.input.MouseEvent.MOUSE_CLICKED, (e -> {
-                    setSelectedCountry(state);
-                }));
-                viewStateList.add(state);
-                final TankIcon tankInfoImg = new TankIcon(state);
-                worldMap.getChildren().add(0, state);
-                worldMap.getChildren().add(tankInfoImg);
+                if (line.startsWith("BORDER")) {
+                    
+                    SVGPath svg = new SVGPath();
+                    svg.setContent(line.substring(6));
+                    worldMap.getChildren().add(svg);
+                } else {
+                    final State state = new State(line.split("!"));
+                    state.addEventHandler(javafx.scene.input.MouseEvent.MOUSE_CLICKED, (e -> {
+                        setSelectedCountry(state);
+                    }));
+                    viewStateList.add(state);
+                    final TankIcon tankInfoImg = new TankIcon(state);
+                    worldMap.getChildren().add(0, state);
+                    worldMap.getChildren().add(tankInfoImg);
+                }
             });
         } finally {
             try {
@@ -111,6 +125,7 @@ public class WorldMap extends StackPane {
         WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
 
         txt.setLayoutY(tankSlider.getHeight());
+        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bgbg.jpg").toExternalForm()), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
     private void resetStyle(final State country) {
