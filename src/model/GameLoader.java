@@ -188,6 +188,9 @@ public final class GameLoader {
     private void initializeManagers() {
         AttackManager.getInstance().init(this.playersList.get());
         DeployManager.getInstance().init(this.playersList.get());
+        final Map<String, State> statesMap = new HashMap<>();
+        this.statesSet.forEach(state -> statesMap.put(state.getName(), state));
+        AIManager.getInstance().init(this.playersList.get(), statesMap, this.regionsSet);
     }
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {

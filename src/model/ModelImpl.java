@@ -119,6 +119,7 @@ public class ModelImpl implements Model {
         BonusCardManager.getInstance().resetInitCalled();
         AttackManager.getInstance().clear();
         DeployManager.getInstance().clear();
+        AIManager.getInstance().reset();
     }
 
 }
