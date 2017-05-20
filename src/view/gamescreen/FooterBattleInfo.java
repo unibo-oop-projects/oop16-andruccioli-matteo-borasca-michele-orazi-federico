@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Font;
 import javafx.stage.Screen;
@@ -34,12 +35,14 @@ public class FooterBattleInfo extends HBox {
 
     private static final double FONT_SIZE = 32;
     private static final String BATTLE_ICON_PATH = "/images/battle.png";
+    private static final String TICK_ICON_PATH = "/images/green-tick.png";
 
     private final Label atkStateName = new Label("");
     private final Label defStateName = new Label("");
     private static final TilePane ATK_DICE = new TilePane();
     private static final TilePane DEF_DICE = new TilePane();
     private final JFXButton battle = new JFXButton();
+    private final JFXButton move = new JFXButton();
 
     /**
      * 
@@ -51,6 +54,13 @@ public class FooterBattleInfo extends HBox {
         DEF_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
 
         battle.setGraphic(new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm()));
+        move.setGraphic(new ImageView(getClass().getResource(TICK_ICON_PATH).toExternalForm()));
+
+        final StackPane btnContainer = new StackPane(battle, move);
+        move.setVisible(false);
+        move.setOnMouseClicked(e -> {
+            ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), ViewImpl.getIstance().getSliderValue());
+        });
 
         atkStateName.setPrefSize(WIDTH / 3, HEIGHT);
         defStateName.setPrefSize(WIDTH / 3, HEIGHT);
@@ -61,10 +71,12 @@ public class FooterBattleInfo extends HBox {
         DEF_DICE.setAlignment(Pos.CENTER);
         DEF_DICE.setHgap(10);
         battle.setPrefSize(battle.getWidth(), HEIGHT);
+        move.setPrefSize(move.getWidth(), HEIGHT);
 
         HBox.setHgrow(atkStateName, Priority.ALWAYS);
         HBox.setHgrow(ATK_DICE, Priority.ALWAYS);
         HBox.setHgrow(battle, Priority.ALWAYS);
+        HBox.setHgrow(move, Priority.ALWAYS);
         HBox.setHgrow(DEF_DICE, Priority.ALWAYS);
         HBox.setHgrow(defStateName, Priority.ALWAYS);
 
@@ -73,7 +85,7 @@ public class FooterBattleInfo extends HBox {
         defStateName.setFont(new Font(FONT_SIZE));
         defStateName.setAlignment(Pos.CENTER);
 
-        this.getChildren().addAll(atkStateName, ATK_DICE, battle, DEF_DICE, defStateName);
+        this.getChildren().addAll(atkStateName, ATK_DICE, btnContainer, DEF_DICE, defStateName);
     }
 
     /**
@@ -142,11 +154,7 @@ public class FooterBattleInfo extends HBox {
         battle.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
                 ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
-                ViewImpl.getIstance().resetView();
-            }
-            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
-                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
-                ViewImpl.getIstance().resetView();
+                //ViewImpl.getIstance().resetView();
             }
         });
     }
@@ -157,7 +165,19 @@ public class FooterBattleInfo extends HBox {
      * 
      */
     public void resetSelections() {
-        updateAtkStateName("");
-        updateDefStateName("");
+        updateAtkStateName(" ");
+        updateDefStateName(" ");
+    }
+
+    /**
+     * 
+     * Getter for move tanks button.
+     * 
+     * @return
+     *          The actual button.
+     * 
+     */
+    public JFXButton getMove() {
+        return move;
     }
 }
