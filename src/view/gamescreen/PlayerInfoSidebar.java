@@ -12,6 +12,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
@@ -55,6 +56,8 @@ public class PlayerInfoSidebar extends StackPane {
 
         final VBox cardsArea = new VBox();
         final JFXButton sendCombo = new JFXButton("Use Combo");
+        final JFXButton bestCombo = new JFXButton("Use Best Combo");
+        final HBox btnContainer = new HBox(sendCombo, bestCombo);
         final ScrollPane scrollingArea = new ScrollPane(cardsContainer);
         scrollingArea.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
         scrollingArea.setHbarPolicy(ScrollBarPolicy.NEVER);
@@ -64,8 +67,9 @@ public class PlayerInfoSidebar extends StackPane {
         cardsContainer.setMaxWidth(SIDEBAR_WIDTH);
         cardsContainer.setPrefTileHeight(TILE_SIZE);
         cardsContainer.setPrefTileWidth(TILE_SIZE);
-        sendCombo.setOnMouseClicked(e -> { } /*ViewImpl.getIstance().getController().useCombo()*/);
-        cardsArea.getChildren().addAll(scrollingArea, sendCombo);
+        //sendCombo.setOnMouseClicked(e -> ViewImpl.getIstance().getController().tradeCombo());
+        bestCombo.setOnMouseClicked(e -> { });
+        cardsArea.getChildren().addAll(scrollingArea, btnContainer);
 
         logger.setEditable(false);
 
