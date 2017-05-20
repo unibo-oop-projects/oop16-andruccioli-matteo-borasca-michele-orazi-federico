@@ -8,8 +8,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
 import org.junit.Test;
 
+import javafx.util.Pair;
 import model.BonusCardManager;
 import model.bonus.Bonus;
 import model.bonus.BonusCard;
@@ -18,12 +22,18 @@ import model.bonus.BonusFactoryImpl;
 import model.bonus.StateBonusCard;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.player.PlayerInfo;
 import model.region.Region;
 import model.region.RegionImpl;
 import model.state.State;
 import model.state.StateImpl;
+import model.state.StateInfo;
+import utils.CircularList;
+import utils.Log;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
+import view.View;
 
 /**
  * Test for class BonusCardManager.
@@ -75,13 +85,12 @@ public class TestBCM {
      */
     @Test
     public void testInitialization() {
-
         final BonusFactory bf = new BonusFactoryImpl();
         final State state6 = new StateImpl("State6", reg);
         final BonusCard inf4 = bf.getInfantry(state6);
         final BonusCard inf5 = bf.getInfantry(state6);
         final BonusCard cav4 = bf.getCavalry(state6);
-
+        Log.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(states);
 
         System.out.println("\n***testInitialization()");
@@ -138,12 +147,12 @@ public class TestBCM {
      */
     @Test
     public void testCardAssignment() {
-
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
         final Player gg = new PlayerImpl("Gossip Girl", Color.PURPLE, ControlType.HUMAN, 1);
         int numCardInDeck = NUM_BONUSCARDS;
         int numTayCard = 0;
         int numGgCard = 0;
+        Log.getLog().registerView(this.dummyView);
         this.states.stream().forEach(s -> tay.addState(s));
         BonusCardManager.getInstance().init(this.states);
 
@@ -201,6 +210,7 @@ public class TestBCM {
     public void testacquireBonusCardMethod() {
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
         final Player gg = new PlayerImpl("Gossip Girl", Color.PURPLE, ControlType.HUMAN, 1);
+        Log.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testacquireBonusCardMethod()");
@@ -242,8 +252,8 @@ public class TestBCM {
      */
     @Test
     public void testTrade() {
-
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
+        Log.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testTrade()");
@@ -458,7 +468,7 @@ public class TestBCM {
      */
     @Test
     public void testBestCombo() {
-
+        Log.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testBestCombo()");
@@ -674,7 +684,7 @@ public class TestBCM {
         final int numArtilleryCards = 3;
         final int numInfantryCards = 3;
         final int numCavalryCards = 1;
-
+        Log.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().recovery(Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1));
 
         System.out.println("\n***testRecovery()");
@@ -728,7 +738,7 @@ public class TestBCM {
 
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
         final Player gg = new PlayerImpl("Gossip Girl", Color.PURPLE, ControlType.HUMAN, 1);
-
+        Log.getLog().registerView(this.dummyView);
         System.out.println("\n***testExceptions()");
 
         // testing init method passing a null list as argument
@@ -881,5 +891,57 @@ public class TestBCM {
 
         System.out.println("\n-----------------------------------");
     }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+    };
 
 }

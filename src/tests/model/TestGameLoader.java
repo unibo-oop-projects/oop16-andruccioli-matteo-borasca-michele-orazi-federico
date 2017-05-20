@@ -6,6 +6,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import model.AIManager;
 import model.AimManager;
 import model.AttackManager;
 import model.BonusCardManager;
@@ -227,6 +228,7 @@ public final class TestGameLoader {
         BonusCardManager.getInstance().resetInitCalled();
         AttackManager.getInstance().clear();
         DeployManager.getInstance().clear();
+        AIManager.getInstance().reset();
     }
 
 }

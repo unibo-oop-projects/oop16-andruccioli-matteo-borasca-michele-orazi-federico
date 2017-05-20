@@ -34,7 +34,7 @@ public class BattleManager extends Thread {
         try {
             switch (this.model.getActualPlayer().playerType()) {
                 case AI:
-                    while (!this.model.getAIManager().isAttackOver()) {
+                    while (!this.model.getAIManager().createBattleMap()) {
                         this.model.getAIManager().attack();
                         this.view.updateDice(this.model.getAttackManager().getDice());
                         this.view.updateStates();

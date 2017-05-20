@@ -1,7 +1,6 @@
 package model;
 
 import java.util.List;
-
 import model.exceptions.GameOverException;
 import model.state.StateInfo;
 
@@ -39,11 +38,11 @@ public interface AIManagerInterface {
     boolean moveTanks() throws GameOverException;
 
     /**
-     * Method that check if the AI player has finished to attack in that turn.
+     * Method that create the map of possible attacks and check if the AI player has finished to attack in that turn.
      * 
      * @return True if AI has finished to attack.
      * 
      */
-    boolean isAttackOver();
+    boolean createBattleMap();
 
 }

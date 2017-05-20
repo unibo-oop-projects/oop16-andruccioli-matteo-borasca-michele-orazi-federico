@@ -59,7 +59,7 @@ public final class AimManager {
     private void assignAim() {
         for (final Player p : this.players) {
             p.setAim(this.af.assignAim(p));
-            /* Log.getLog().send("aim assigned to " + p.getName()); */
+            Log.getLog().send("aim assigned to " + p.getName());
         }
     }
 
@@ -79,7 +79,7 @@ public final class AimManager {
             for (final Player p : this.players) {
                 if (p.getAim() instanceof DestroyAim && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
                     ((DestroyAim) p.getAim()).switchAim();
-                    /* Log.getLog().send(p.getName() + "'s aim switched"); */
+                    Log.getLog().send(p.getName() + "'s aim switched");
                 }
             }
         }

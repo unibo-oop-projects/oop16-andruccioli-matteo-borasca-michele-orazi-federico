@@ -8,8 +8,11 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.junit.Test;
+
+import javafx.util.Pair;
 import model.AimManager;
 import model.aim.DefinedConquerAim;
 import model.aim.DestroyAim;
@@ -18,14 +21,19 @@ import model.aim.StateAim;
 import model.aim.UndefinedConquerAim;
 import model.player.Player;
 import model.player.PlayerImpl;
+import model.player.PlayerInfo;
 import model.region.Region;
 import model.region.RegionImpl;
 import model.state.State;
 import model.state.StateImpl;
+import model.state.StateInfo;
 import utils.CircularList;
 import utils.CircularListImpl;
+import utils.Log;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
+import utils.enumerations.MapType;
+import view.View;
 
 /**
  * Test for class AimManager.
@@ -76,7 +84,7 @@ public class TestAimManager {
                 Arrays.asList(undefinedSet0, undefinedSet1));
 
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-
+        Log.getLog().registerView(this.dummyView);
         AimManager.getInstance().init(definedAvailableRegion, undefinedAvailableRegion, DEFAULT_STATES,
                 DEFAULT_STATES_GARRISON, cPList);
         cPList.stream().forEach(p -> assertNotNull(p.getAim()));
@@ -119,7 +127,7 @@ public class TestAimManager {
         final List<Set<Region>> undefinedAvailableRegion = new LinkedList<>(
                 Arrays.asList(undefinedSet0, undefinedSet1));
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-
+        Log.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().init(null, undefinedAvailableRegion, DEFAULT_STATES, DEFAULT_STATES_GARRISON,
                     cPList);
@@ -207,7 +215,7 @@ public class TestAimManager {
     @Test
     public void testRecovery() {
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-
+        Log.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().recovery(null);
             fail("call recovery passing null list should raise an exception!");
@@ -249,6 +257,7 @@ public class TestAimManager {
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
         final State state0 = new StateImpl("State0", this.reg0);
         final State state1 = new StateImpl("State1", this.reg0);
+        Log.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().checkWin();
             fail("call checkWin() without having initialized the istance of AimManager should raise an exception!");
@@ -279,6 +288,7 @@ public class TestAimManager {
         final State state1 = new StateImpl("State1", this.reg0);
         final State state2 = new StateImpl("State2", this.reg0);
 
+        Log.getLog().registerView(this.dummyView);
         definedSet0.addAll(Arrays.asList(reg0, reg1));
         definedSet1.addAll(Arrays.asList(reg0, reg2));
         definedSet2.addAll(Arrays.asList(reg0, reg3));
@@ -363,5 +373,57 @@ public class TestAimManager {
 
         AimManager.getInstance().resetInitCalled();
     }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+    };
 
 }

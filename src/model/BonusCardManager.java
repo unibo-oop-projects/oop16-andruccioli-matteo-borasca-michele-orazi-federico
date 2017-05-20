@@ -201,10 +201,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         initCheck();
         if (!this.bonusCardDeck.isEmpty()) {
             player.addBonusCard(getRandomBonusCard());
-            /*
-             * Log.getLog().send("A new BonusCard assigned to " +
-             * player.getName());
-             */
+            Log.getLog().send("A new BonusCard assigned to " + player.getName());
         }
     }
 
@@ -472,13 +469,10 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         }
         initCheck();
         if (!defeated.getBonusCards().isEmpty()) {
-            int lenght = defeated.getBonusCardsList().size();
+            final int lenght = defeated.getBonusCardsList().size();
             conqueror.addBonusCardCollection(defeated.getBonusCardsList());
             defeated.removeAllBonusCard();
-            /*
-             * Log.getLog().send(conqueror.getName() +" received "+ lenght +
-             * " BonusCards from " + defeated.getName());
-             */
+            Log.getLog().send(conqueror.getName() + " received " + lenght + " BonusCards from " + defeated.getName());
         }
     }
 

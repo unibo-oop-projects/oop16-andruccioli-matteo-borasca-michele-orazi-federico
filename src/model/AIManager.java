@@ -7,16 +7,12 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.SerializationUtils;
 
 import javafx.util.Pair;
-import model.aim.DefinedConquerAim;
-import model.aim.DestroyAim;
-import model.aim.UndefinedConquerAim;
 import model.exceptions.GameOverException;
 import model.player.Player;
 import model.region.Region;
@@ -35,12 +31,10 @@ public final class AIManager implements AIManagerInterface {
     private Map<String, State> states;
     private Set<State> statesCopy;
     private Set<State> currentPlayerStates;
-    private Set<Region> regions;
     private boolean initialized;
-    private boolean attackPhaseEnded;
+    private Optional<Map<Pair<State, State>, Double>> possibleAttacks;
     private static final int MIN_EXTERNAL_TANKS = 3;
     private static final double ATTACK_RATIO = 3.0;
-    private static final double DEFENSIVE_RATIO = 0.5;
     private static final int MINIMUM_TANK_NUM = 1;
     private static final int MAXIMUM_TANK_NUM = 3;
 
@@ -82,9 +76,8 @@ public final class AIManager implements AIManagerInterface {
             this.statesCopy.add(SerializationUtils.clone(s));
         }
         this.currentPlayerStates = new HashSet<>();
-        this.regions = regions;
         this.initialized = true;
-        this.attackPhaseEnded = false;
+        this.possibleAttacks = Optional.empty();
     }
 
     /**
@@ -96,6 +89,9 @@ public final class AIManager implements AIManagerInterface {
      * @return The combination of State-Amount of tanks that player made.
      */
     public List<StateInfo> deployTanks() throws GameOverException {
+        if (!this.initialized) {
+            throw new IllegalStateException("AIManager not initialized yet.");
+        }
         updateGameboard();
         final List<Pair<State, Integer>> choice = new ArrayList<>();
         final List<StateInfo> changedStates = new ArrayList<>();
@@ -158,18 +154,12 @@ public final class AIManager implements AIManagerInterface {
         if (!this.initialized) {
             throw new IllegalStateException("AIManager not initialized yet.");
         }
-        final Map<Pair<State, State>, Double> possibleAttacks = createBattleMap();
-        final Pair<State, State> selectedKey = chooseFilter(possibleAttacks);
-        if (selectedKey != null) {
-            if (possibleAttacks.get(selectedKey) >= ATTACK_RATIO) {
-                battleLoop(selectedKey);
-            }
-
-            if (AttackManager.getInstance().hasConquered()) {
-                evaluateTankReplacement(selectedKey);
-            }
+        final Pair<State, State> currentBattle = this.possibleAttacks.get().keySet().stream().findFirst().get();
+        this.possibleAttacks.get().remove(currentBattle);
+        AttackManager.getInstance().attackStateCheck(currentBattle.getKey(), currentBattle.getValue(), getMaximumAttackingTanks(currentBattle.getKey()));
+        if (AttackManager.getInstance().hasConquered()) {
+            this.evaluateTankReplacement(currentBattle);
         }
-        this.attackPhaseEnded = true;
     }
 
     /**
@@ -181,7 +171,9 @@ public final class AIManager implements AIManagerInterface {
      * @return True if a movement is done.
      */
     public boolean moveTanks() throws GameOverException {
-        this.updateGameboard();
+        if (!this.initialized) {
+            throw new IllegalStateException("AIManager not initialized yet.");
+        }
         Optional<State> sourceState = Optional.empty();
         Optional<State> destinationState = Optional.empty();
         List<State> candidateStates = new ArrayList<>();
@@ -230,14 +222,14 @@ public final class AIManager implements AIManagerInterface {
         return false;
     }
 
-    /**
-     * Method that check if the AI player has finished to attack in that turn.
-     * 
-     * @return True if AI has finished to attack.
-     * 
-     */
-    public boolean isAttackOver() {
-        return attackPhaseEnded;
+    @Override
+    public boolean createBattleMap() {
+        final Map<Pair<State, State>, Double> tempMap = new HashMap<>();
+        getAvailableStates()
+                .forEach(s -> s.getNeighbouringStates().stream().filter(bs -> bs.getPlayer() != this.players.getHead())
+                        .forEach(bs -> tempMap.put(new Pair<State, State>(s, bs), (double) (getRatio(s, bs)))));
+        this.possibleAttacks = Optional.of(selectAllAttacks(tempMap));
+        return this.possibleAttacks.get().isEmpty();
     }
 
     /**
@@ -248,7 +240,6 @@ public final class AIManager implements AIManagerInterface {
         this.states = null;
         this.statesCopy = null;
         this.currentPlayerStates = null;
-        this.regions = null;
         this.initialized = false;
     }
 
@@ -272,12 +263,6 @@ public final class AIManager implements AIManagerInterface {
         }
     }
 
-    /**
-     * this method selects those states available as attackers.
-     * 
-     * @return a list of selected states.
-     * 
-     */
     private List<State> getAvailableStates() {
         final List<State> available = new LinkedList<>(this.players.getHead().getStates());
         available.stream().filter(s -> isInnerState(s) || !containsMoreTanks(s)).forEach(s -> available.remove(s));
@@ -288,141 +273,18 @@ public final class AIManager implements AIManagerInterface {
         return s.getTanks() > 1 ? true : false;
     }
 
-    private Map<Pair<State, State>, Double> createBattleMap() {
-        final Map<Pair<State, State>, Double> possibleAttacks = new HashMap<>();
-        getAvailableStates()
-                .forEach(s -> s.getNeighbouringStates().stream().filter(bs -> bs.getPlayer() != this.players.getHead())
-                        .forEach(bs -> possibleAttacks.put(new Pair<State, State>(s, bs), (double) (getRatio(s, bs)))));
+    private Map<Pair<State, State>, Double> selectAllAttacks(final Map<Pair<State, State>, Double> possibleAttacks) {
+        final List<Pair<State, State>> tmpList = new ArrayList<>();
+        possibleAttacks.keySet().stream().filter(e -> possibleAttacks.get(e) < ATTACK_RATIO).forEach(e->tmpList.add(e));
+        tmpList.forEach(p -> possibleAttacks.remove(p));
         return possibleAttacks;
-    }
-
-    private Pair<State, State> getBestPair(final Map<Pair<State, State>, Double> possibleAttacks) {
-        Pair<State, State> selectedKey = null;
-        double ratio = 0;
-        for (final Pair<State, State> p : possibleAttacks.keySet()) {
-            if (possibleAttacks.get(p) > ratio) {
-                ratio = possibleAttacks.get(p);
-                selectedKey = p;
-            }
-        }
-        return selectedKey;
-    }
-
-    private Pair<State, State> getDestroyPair(final Map<Pair<State, State>, Double> possibleAttacks) {
-        if (this.players.getHead().getAim() instanceof DestroyAim) {
-            final Map<Pair<State, State>, Double> reduced = new HashMap<>(possibleAttacks);
-            if (!((DestroyAim) this.players.getHead().getAim()).isSecondAimEnabled()) {
-                reduced.keySet().stream()
-                        .filter(p -> p.getValue().getPlayer()
-                                .getColor() != ((DestroyAim) this.players.getHead().getAim()).getEnemy())
-                        .forEach(p -> reduced.remove(p));
-                if (!reduced.keySet().isEmpty()) {
-                    final Pair<State, State> toRet = getBestPair(reduced);
-                    if (reduced.get(toRet) >= ATTACK_RATIO) {
-                        return toRet;
-                    }
-                }
-            }
-            return getBestPair(possibleAttacks);
-        } else {
-            throw new IllegalStateException("the player's aim isn't a DestroyAim");
-        }
-    }
-
-    private Pair<State, State> getDefinedRegionPair(final Map<Pair<State, State>, Double> possibleAttacks) {
-        if (this.players.getHead().getAim() instanceof DefinedConquerAim) {
-            final Map<Pair<State, State>, Double> reduced = new HashMap<>(possibleAttacks);
-            reduced.keySet().stream().filter(p -> !((DefinedConquerAim) this.players.getHead().getAim()).getRegionList()
-                    .contains(p.getValue().getRegion())).forEach(p -> reduced.remove(p));
-            if (!reduced.keySet().isEmpty()) {
-                final Pair<State, State> toRet = getBestPair(reduced);
-                if (reduced.get(toRet) >= ATTACK_RATIO) {
-                    return toRet;
-                }
-            }
-            return getBestPair(possibleAttacks);
-        } else {
-            throw new IllegalStateException("the player's aim isn't a DefinedConquerAim");
-        }
-    }
-
-    private Pair<State, State> getUndefinedRegionPair(final Map<Pair<State, State>, Double> possibleAttacks) {
-        if (this.players.getHead().getAim() instanceof UndefinedConquerAim) {
-            final Map<Pair<State, State>, Double> reduced = new HashMap<>(possibleAttacks);
-            final List<Region> toConquer = new LinkedList<>(
-                    ((UndefinedConquerAim) this.players.getHead().getAim()).getRegionList());
-            toConquer.add(getThirdRegion(((DefinedConquerAim) this.players.getHead().getAim()).getRegionList()));
-            reduced.keySet().stream().filter(p -> !toConquer.contains(p.getValue().getRegion()))
-                    .forEach(p -> reduced.remove(p));
-            if (!reduced.keySet().isEmpty()) {
-                final Pair<State, State> toRet = getBestPair(reduced);
-                if (reduced.get(toRet) >= ATTACK_RATIO) {
-                    return toRet;
-                }
-            }
-            return getBestPair(possibleAttacks);
-        } else {
-            throw new IllegalStateException("the player's aim isn't a DefinedConquerAim");
-        }
-    }
-
-    private Region getThirdRegion(final List<Region> alreadySelected) {
-        final Map<Region, Integer> map = new HashMap<>();
-        final Random random = new Random();
-        int max = 0;
-        Region toRet = null;
-        this.regions.stream().filter(r -> !alreadySelected.contains(r)).forEach(r -> map.put(r, 0));
-        this.players.getHead().getStates().stream().filter(s -> !alreadySelected.contains(s.getRegion()))
-                .forEach(s -> map.replace(s.getRegion(), map.get(s.getRegion()) + 1));
-        for (final Region r : map.keySet()) {
-            if (map.get(r) > max) {
-                max = map.get(r);
-                toRet = r;
-            }
-        }
-        if (toRet == null) {
-            final List<Region> temp = new ArrayList<>();
-            temp.removeAll(alreadySelected);
-            toRet = temp.get(random.nextInt(temp.size()));
-        }
-
-        return toRet;
-
-    }
-
-    private Pair<State, State> chooseFilter(final Map<Pair<State, State>, Double> possibleAttacks) {
-        if (this.players.getHead().getAim() instanceof DestroyAim) {
-            return getDestroyPair(possibleAttacks);
-        } else if (this.players.getHead().getAim() instanceof DefinedConquerAim) {
-            return getDefinedRegionPair(possibleAttacks);
-        } else if (this.players.getHead().getAim() instanceof UndefinedConquerAim) {
-            return getUndefinedRegionPair(possibleAttacks);
-        }
-
-        return getBestPair(possibleAttacks);
     }
 
     private double getRatio(final State attacking, final State defending) {
         return (attacking.availableTanks() / defending.getTanks());
     }
 
-    private int getMaximumAttackingTanks(final State attacking) {
-        return attacking.availableTanks() < MAXIMUM_TANK_NUM ? attacking.availableTanks() : MAXIMUM_TANK_NUM;
-    }
-
-    private void battleLoop(final Pair<State, State> selectedKey) {
-        do {
-            AttackManager.getInstance().attackStateCheck(selectedKey.getKey(), selectedKey.getValue(),
-                    getMaximumAttackingTanks(selectedKey.getKey()));
-            AttackManager.getInstance().evaluateResults();
-        } while (!AttackManager.getInstance().hasConquered()
-                || getRatio(selectedKey.getKey(), selectedKey.getValue()) > DEFENSIVE_RATIO);
-    }
-
     private void evaluateTankReplacement(final Pair<State, State> selectedKey) {
-        if (!AttackManager.getInstance().hasConquered()) {
-            throw new IllegalStateException("State attacked must have been conquered");
-        }
         if (!isInnerState(selectedKey.getKey())) {
             AttackManager.getInstance().moveTanks(selectedKey.getKey().availableTanks());
         } else {
@@ -430,6 +292,10 @@ public final class AIManager implements AIManagerInterface {
                 AttackManager.getInstance().moveTanks(fairlyDivide(selectedKey.getKey().getTanks()));
             }
         }
+    }
+
+    private int getMaximumAttackingTanks(final State attacking) {
+        return attacking.availableTanks() < MAXIMUM_TANK_NUM ? attacking.availableTanks() : MAXIMUM_TANK_NUM;
     }
 
     private int fairlyDivide(final int num) {
