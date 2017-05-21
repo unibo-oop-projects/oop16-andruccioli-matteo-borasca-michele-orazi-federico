@@ -139,7 +139,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n----------------------------------- ");
     }
 
     /**
@@ -200,7 +200,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n--------------------------------- -");
     }
 
     /**
@@ -243,7 +243,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n--------------------------- -------");
 
     }
 
@@ -460,7 +460,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n------------- ------------------- -");
     }
 
     /**
@@ -670,7 +670,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n--------------  -------------------");
 
     }
 
@@ -889,7 +889,7 @@ public class TestBCM {
 
         BonusCardManager.getInstance().resetInitCalled();
 
-        System.out.println("\n-----------------------------------");
+        System.out.println("\n--------------++++----------------");
     }
 
     private final View dummyView = new View() {

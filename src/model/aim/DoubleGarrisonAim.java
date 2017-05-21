@@ -1,12 +1,12 @@
 package model.aim;
 
 import model.player.PlayerInfo;
-import model.state.StateInfo;
 
 /**
  * 
- *This Class models the concept of a DoubleGarrisonAim. This Aim consists in conquering
- *      a certain amount of states and defending them with a specified number of tanks.
+ * This Class models the concept of a DoubleGarrisonAim. This Aim consists in
+ * conquering a certain amount of states and defending them with a specified
+ * number of tanks.
  *
  */
 public class DoubleGarrisonAim extends AbstractStateAim {
@@ -16,10 +16,10 @@ public class DoubleGarrisonAim extends AbstractStateAim {
 
     /**
      * @param numStates
-     *          Number of states the player must own to win the game.
+     *            Number of states the player must own to win the game.
      * 
      * @param player
-     *          player this aim has been assigned to.
+     *            player this aim has been assigned to.
      * 
      */
     public DoubleGarrisonAim(final int numStates, final PlayerInfo player) {
@@ -34,11 +34,8 @@ public class DoubleGarrisonAim extends AbstractStateAim {
 
         int suitableStates = 0;
 
-        for (final StateInfo state : super.getPlayer().getStates()) {
-            if (state.getTanks() >= TANKS_ON_EACH_STATE) {
-                suitableStates++;
-            }
-        }
+        suitableStates += super.getPlayer().getStates().stream()
+                .filter(state -> state.getTanks() >= TANKS_ON_EACH_STATE).count();
 
         return suitableStates >= super.getNumStates() ? true : false;
     }

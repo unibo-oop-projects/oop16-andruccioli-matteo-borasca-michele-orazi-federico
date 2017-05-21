@@ -65,12 +65,7 @@ public class RegionImpl implements Region {
         if (player == null) {
             throw new IllegalArgumentException("player must be non null object");
         }
-        for (final StateInfo s : this.associatedStates) {
-            if (!player.getColor().equals(s.getPlayer().getColor())) {
-                return false;
-            }
-        }
-        return true;
+        return this.associatedStates.stream().filter(s->!player.getColor().equals(s.getPlayer().getColor())).count() > 0 ? false : true;
     }
 
     @Override

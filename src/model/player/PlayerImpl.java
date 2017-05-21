@@ -1,5 +1,6 @@
 package model.player;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -203,9 +204,7 @@ public class PlayerImpl implements Player {
     @Override
     public List<BonusCard> getBonusCardsList() {
         final List<BonusCard> tmp = new LinkedList<>();
-        for (final Bonus b : Bonus.values()) {
-            tmp.addAll(this.bonusCards.get(b));
-        }
+        Arrays.asList(Bonus.values()).forEach(b->tmp.addAll(this.bonusCards.get(b)));
         return tmp;
     }
 
@@ -222,7 +221,7 @@ public class PlayerImpl implements Player {
                 throw new IllegalArgumentException("Invalid combo");
             }
             this.bonusCards.get(bc.getBonusType()).remove(bc);
-        }
+        } 
     }
 
     @Override
@@ -240,9 +239,7 @@ public class PlayerImpl implements Player {
             throw new IllegalStateException("player must have been defeated");
         }
         this.bonusCards = new HashMap<>();
-        for (final Bonus b : Bonus.values()) {
-            this.bonusCards.put(b, new LinkedList<>());
-        }
+        Arrays.asList(Bonus.values()).forEach(b->this.bonusCards.put(b, new LinkedList<>()));
     }
 
     @Override

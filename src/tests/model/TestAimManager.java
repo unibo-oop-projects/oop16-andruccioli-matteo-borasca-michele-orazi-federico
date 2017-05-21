@@ -43,6 +43,7 @@ public class TestAimManager {
     private static final int REQUIRED_TANKS = 2;
     private static final int DEFAULT_STATES = 3;
     private static final int DEFAULT_STATES_GARRISON = 2;
+    private static final String WRONG_EX = "wrong exception thrown";
     private final Region reg0 = new RegionImpl("TestRegion0", 0);
     private final Region reg1 = new RegionImpl("TestRegion1", 0);
     private final Region reg2 = new RegionImpl("TestRegion2", 0);
@@ -135,7 +136,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -145,7 +146,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -155,7 +156,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -165,7 +166,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -175,7 +176,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -185,7 +186,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -195,7 +196,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -204,7 +205,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
     }
@@ -222,7 +223,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -231,7 +232,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -240,7 +241,7 @@ public class TestAimManager {
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         cPList.stream().forEach(p -> p.setAim(new StateAim(DEFAULT_STATES, p)));
@@ -310,7 +311,7 @@ public class TestAimManager {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         try {
@@ -319,7 +320,7 @@ public class TestAimManager {
         } catch (IllegalStateException e) {
             System.out.println(e.getMessage());
         } catch (Exception e) {
-            fail("wrong exception thrown");
+            fail(WRONG_EX);
         }
 
         this.p0.setAim(new StateAim(DEFAULT_STATES, this.p0));

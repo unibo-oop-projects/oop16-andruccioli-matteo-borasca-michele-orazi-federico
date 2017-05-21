@@ -32,11 +32,7 @@ public class DestroyAim extends AbstractStateAim {
         super(numStates, player, AimLabel.DA);
         this.enemy = enemy;
         this.lastDefeated = null;
-        if (player.getColor().equals(enemy)) {
-            secondAimEnabled = true;
-        } else {
-            secondAimEnabled = false;
-        }
+        this.secondAimEnabled = player.getColor().equals(enemy) ? true : false; 
     }
 
     /**
@@ -78,7 +74,6 @@ public class DestroyAim extends AbstractStateAim {
             this.lastDefeated = null;
         }
         return false;
-
     }
 
     @Override

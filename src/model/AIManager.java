@@ -15,7 +15,7 @@ import org.apache.commons.lang3.SerializationUtils;
 import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import model.player.Player;
-import model.region.Region;
+
 import model.state.State;
 import model.state.StateInfo;
 import utils.CircularList;
@@ -62,10 +62,8 @@ public final class AIManager implements AIManagerInterface {
      *            The list of the players of the game.
      * @param states
      *            The list of all the states in this game.
-     * @param regions
-     *            The list of all the regions in this game.
      */
-    public void init(final CircularList<Player> players, final Map<String, State> states, final Set<Region> regions) {
+    public void init(final CircularList<Player> players, final Map<String, State> states) {
         if (this.initialized) {
             throw new IllegalStateException("AIManager yet initialized.");
         }
@@ -157,6 +155,7 @@ public final class AIManager implements AIManagerInterface {
         final Pair<State, State> currentBattle = this.possibleAttacks.get().keySet().stream().findFirst().get();
         this.possibleAttacks.get().remove(currentBattle);
         AttackManager.getInstance().attackStateCheck(currentBattle.getKey(), currentBattle.getValue(), getMaximumAttackingTanks(currentBattle.getKey()));
+        AttackManager.getInstance().evaluateResults();
         if (AttackManager.getInstance().hasConquered()) {
             this.evaluateTankReplacement(currentBattle);
         }
@@ -265,7 +264,8 @@ public final class AIManager implements AIManagerInterface {
 
     private List<State> getAvailableStates() {
         final List<State> available = new LinkedList<>(this.players.getHead().getStates());
-        available.stream().filter(s -> isInnerState(s) || !containsMoreTanks(s)).forEach(s -> available.remove(s));
+        final List<State> notAvailable = new LinkedList<>(available.stream().filter(s -> isInnerState(s) || !containsMoreTanks(s)).collect(Collectors.toList()));
+        notAvailable.forEach(s->available.remove(s));
         return available;
     }
 
@@ -285,7 +285,7 @@ public final class AIManager implements AIManagerInterface {
     }
 
     private void evaluateTankReplacement(final Pair<State, State> selectedKey) {
-        if (!isInnerState(selectedKey.getKey())) {
+        if (isInnerState(selectedKey.getKey())) {
             AttackManager.getInstance().moveTanks(selectedKey.getKey().availableTanks());
         } else {
             if (selectedKey.getKey().availableTanks() > MAXIMUM_TANK_NUM) { 

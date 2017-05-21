@@ -62,7 +62,7 @@ public class AimFactoryImpl implements AimFactory {
         this.initialized = false;
 
     }
-    
+
     /**
      * @return copy of list definedAvailableRegion.
      */
@@ -90,7 +90,6 @@ public class AimFactoryImpl implements AimFactory {
     public List<AimLabel> getAimList() {
         return new LinkedList<>(this.aimList);
     }
-    
 
     @Override
     public void initializeFactory() {

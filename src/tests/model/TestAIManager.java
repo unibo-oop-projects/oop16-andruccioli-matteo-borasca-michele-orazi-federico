@@ -22,7 +22,7 @@ public class TestAIManager {
      */
     @Test
     public void aiTest() {
-        ai.init(tf.getPlayers(), tf.getStatesMap(), tf.getRegions());
+        ai.init(tf.getPlayers(), tf.getStatesMap());
         DeployManager.getInstance().init(tf.getPlayers());
         deployTest();
         DeployManager.getInstance().clear();
@@ -43,7 +43,7 @@ public class TestAIManager {
      */
     @Test
     public void testMoveTanks() {
-        ai.init(tf.getPlayers(), tf.getStatesMap(), tf.getRegions());
+        ai.init(tf.getPlayers(), tf.getStatesMap());
         DeployManager.getInstance().init(tf.getPlayers());
         assertTrue(ai.moveTanks());
         assertEquals(tf.getPlayers().getHead().getStates().stream().filter(st -> st.getName().equals("Japan")).findFirst().get().getTanks(), 4);
