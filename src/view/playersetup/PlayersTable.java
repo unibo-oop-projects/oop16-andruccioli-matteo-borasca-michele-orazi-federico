@@ -30,7 +30,7 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
     private static final double WIDTH = 900;
 
     private final ImageView aIIcon = new ImageView(getClass().getResource("/images/AI.png").toExternalForm());
-    private final ImageView humanIcon = new ImageView(getClass().getResource("/images/human.png").toExternalForm());
+    private final ImageView humanIcon = new ImageView(getClass().getResource("/images/Human.png").toExternalForm());
 
 
     /**
