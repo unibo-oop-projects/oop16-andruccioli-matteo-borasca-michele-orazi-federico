@@ -28,7 +28,8 @@ import utils.CircularList;
 public final class AIManager implements AIManagerInterface {
 
     private CircularList<Player> players;
-    private Map<String, State> states;
+    private Map<String, State> statesMap;
+    private Set<State> states;
     private Set<State> statesCopy;
     private Set<State> currentPlayerStates;
     private boolean initialized;
@@ -63,14 +64,15 @@ public final class AIManager implements AIManagerInterface {
      * @param states
      *            The list of all the states in this game.
      */
-    public void init(final CircularList<Player> players, final Map<String, State> states) {
+    public void init(final CircularList<Player> players, final Set<State> states) {
         if (this.initialized) {
             throw new IllegalStateException("AIManager yet initialized.");
         }
         this.players = players;
         this.states = states;
+        this.statesMap = new HashMap<>();
         this.statesCopy = new HashSet<>();
-        for (final State s : this.states.values()) {
+        for (final State s : this.states) {
             this.statesCopy.add(SerializationUtils.clone(s));
         }
         this.currentPlayerStates = new HashSet<>();
@@ -123,15 +125,15 @@ public final class AIManager implements AIManagerInterface {
                     choice.remove(temp);
                 }
                 if (!added) {
-                    choice.add(new Pair<State, Integer>(states.get(designedState.getName()), 1));
+                    choice.add(new Pair<State, Integer>(statesMap.get(designedState.getName()), 1));
                     designedState.addTanks(1);
-                    changedStates.add(states.get(designedState.getName()));
+                    changedStates.add(statesMap.get(designedState.getName()));
                     added = true;
                 }
             } else {
-                choice.add(new Pair<State, Integer>(states.get(designedState.getName()), 1));
+                choice.add(new Pair<State, Integer>(statesMap.get(designedState.getName()), 1));
                 designedState.addTanks(1);
-                changedStates.add(states.get(designedState.getName()));
+                changedStates.add(statesMap.get(designedState.getName()));
             }
         }
         try {
@@ -236,7 +238,7 @@ public final class AIManager implements AIManagerInterface {
      */
     public void reset() {
         this.players = null;
-        this.states = null;
+        this.statesMap = null;
         this.statesCopy = null;
         this.currentPlayerStates = null;
         this.initialized = false;
@@ -254,6 +256,8 @@ public final class AIManager implements AIManagerInterface {
     }
 
     private void updateGameboard() {
+        this.states.clear();
+        this.states.forEach(state -> this.statesMap.put(state.getName(), state));
         this.currentPlayerStates.clear();
         for (final State s : this.statesCopy) {
             if (s.getPlayer().getName().equals(this.players.getHead().getName())) {
