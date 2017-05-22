@@ -1,22 +1,16 @@
 package view.gamescreen;
 
 import com.jfoenix.controls.JFXBadge;
-import com.jfoenix.controls.JFXButton;
 
-import javafx.scene.control.ContentDisplay;
 import javafx.scene.paint.Paint;
-import javafx.scene.shape.Circle;
+import javafx.scene.shape.SVGPath;
 
 /**
  * 
  * Tank icon that gives info about the number of available tanks in a state and its owner.
  *
  */
-public class TankIcon extends JFXButton {
-
-    private int tanks;
-    private static final double SIZE = 64;
-    private final Circle icon = new Circle(24);
+public class TankIcon extends SVGPath {
 
     private final JFXBadge badge = new JFXBadge(this);
 
@@ -24,34 +18,13 @@ public class TankIcon extends JFXButton {
      * 
      * Class constructor.
      * 
-     * @param container
-     *                  Icon container (in this case a state).
-     * 
+     * @param content
+     *              Svg content to be drawn.
      */
-    public TankIcon(final State container) {
-        this.setPrefSize(SIZE, SIZE);
-        this.setGraphic(icon);
-        this.setContentDisplay(ContentDisplay.CENTER);
-        this.setLayoutX(container.getLayoutBounds().getMinX() + container.getLayoutBounds().getWidth() / 2 - this.getPrefWidth() / 2);
-        this.setLayoutY(container.getLayoutBounds().getMinY() + container.getLayoutBounds().getHeight() / 2 - this.getPrefHeight() / 2);
- 
+    public TankIcon(final String content) {
+        this.setContent(content);
         badge.setText(String.valueOf(0));
-
-        container.setIcon(this);
-        this.setText(String.valueOf(tanks));
-    }
-
-    /**
-     * 
-     * Update the number of tanks displayed on a state.
-     * 
-     * @param tanks
-     *              Number of tanks to be added/removed.
-     * 
-     */
-    public void setTanks(final int tanks) {
-        this.tanks = tanks;
-        this.setText(String.valueOf(tanks));
+        badge.setEnabled(true);
     }
 
     /**
@@ -63,7 +36,7 @@ public class TankIcon extends JFXButton {
      * 
      */
     public void setColor(final Paint fill) {
-        icon.setFill(fill);
+        this.setFill(fill);
     }
 
     /**

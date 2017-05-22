@@ -1,9 +1,11 @@
 package view.gamescreen;
 
+import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.SVGPath;
+import javafx.scene.text.Font;
 import model.state.StateInfo;
 import view.ViewImpl;
 
@@ -17,6 +19,8 @@ public class State extends SVGPath {
 
     private StateInfo stateRef;
     private TankIcon icon;
+    private final Label nTanks = new Label("0");;
+
     private final Tooltip tp;
     private final Paint fill = Paint.valueOf("#000000");
 
@@ -30,10 +34,16 @@ public class State extends SVGPath {
      * 
      */
     public State(final String... info) {
+        final String[] content = info[1].split(":");
         tp = new Tooltip();
         init(info[0].split(":"));
         Tooltip.install(this, tp);
-        setContent(info[1]);
+        setContent(content[0]);
+        this.icon = new TankIcon(content[1]);
+        this.nTanks.setLayoutX(this.icon.getLayoutBounds().getMinX() + (this.icon.getLayoutBounds().getWidth() / 4));
+        this.nTanks.setLayoutY(this.icon.getLayoutBounds().getMinY() + (this.icon.getLayoutBounds().getHeight() / 4));
+        this.nTanks.setTextFill(Paint.valueOf("#FFFFFF"));
+        this.nTanks.setFont(new Font(32));
         this.getStyleClass().add("state-svg");
         this.setHover(true);
         this.setDisable(true);
@@ -139,7 +149,7 @@ public class State extends SVGPath {
      * 
      */
     public void updateTankIcon() {
-        getIcon().setTanks(getStateRef().getTanks());
+        this.nTanks.setText(String.valueOf(getStateRef().getTanks()));
         getIcon().setColor(getStateRef().getPlayer().getColor().getPaint());
     }
 
@@ -150,6 +160,17 @@ public class State extends SVGPath {
      */
     public void updateBadge() {
         getIcon().getBadge().setText(String.valueOf(Integer.parseInt(getIcon().getBadge().getText()) + 1));
+        //getIcon().getBadge().refreshBadge();
     }
 
+    /**
+     * 
+     * Getter for label displaying tanks number.
+     * 
+     * @return
+     *          The label.
+     */
+    public Label getnTanks() {
+        return nTanks;
+    }
 }
