@@ -2,6 +2,8 @@ package view.playersetup;
 
 import java.util.stream.Collectors;
 
+import org.omg.PortableServer.ServantRetentionPolicyValue;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXSnackbar;
@@ -110,10 +112,10 @@ public class PlayerSetup extends Application {
         addDataPane.getAddBtn().setOnMouseClicked(e -> {
             if (!(addDataPane.getTextField().getText().isEmpty()) && addDataPane.getColorPicker().getColor().isPresent()) {
                 if (root.getChildren().stream().anyMatch(p -> p.getValue().getName().equals(addDataPane.getTextField().getText()))) {
-                    snackBar.show("Name already exixsting!", 1000);
+                    snackBar.show("Name already existing!", 1000);
                 } else {
                     addTempPlayer(addDataPane.getTextField().getText(), addDataPane.getColorPicker().getColor().get(), addDataPane.getCheckBox().isSelected(), addDataPane.getColorPicker().getValue().get());
-                    ColorPicker.getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(addDataPane.getColorPicker().getColor().get())).findAny().ifPresent(c -> {
+                    addDataPane.getColorPicker().getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(addDataPane.getColorPicker().getColor().get())).findAny().ifPresent(c -> {
                         c.setDisable(true);
                         addDataPane.getTextField().setText("");
                         addDataPane.getColorPicker().reset();
@@ -139,6 +141,9 @@ public class PlayerSetup extends Application {
             if (root.getChildren().size() < MIN_N_PLAYERS) {
                 snackBar.show("Please insert " + MIN_N_PLAYERS +  " players!", SNACKBAR_TIMEOUT);
             } else {
+                if (mapChooser.getValue() == null) {
+                    mapChooser.setValue(Map.getClassicMap());
+                }
                 ViewImpl.getIstance().setGameMap(mapChooser.getValue());
                 ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()), mapChooser.getValue().getMapType());
                 ((Stage) ((JFXButton) e.getSource()).getScene().getWindow()).close();

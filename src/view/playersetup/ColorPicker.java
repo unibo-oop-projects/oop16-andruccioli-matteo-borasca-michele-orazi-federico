@@ -35,15 +35,15 @@ public class ColorPicker extends HBox {
     private final JFXButton colorPickerBtn = new JFXButton("Color");
     private final Rectangle colorViewer = new Rectangle(20, 20);
 
-    private static Optional<Paint> color = Optional.empty();
+    private Optional<Paint> color = Optional.empty();
     private Optional<Color> value = Optional.empty();
     private static final int N_COLOR = 6;
     private static final int TILE_GAP = 10;
     private static final int INSETS = 7;
     private static final int SPACING = 15;
     private static final int RECT_ARC_SIZE = 8;
-    private static final List<Color> COLOR_LIST = new ArrayList<>(Arrays.asList(Color.BLUE, Color.PURPLE, Color.YELLOW, Color.GREEN, Color.BLACK, Color.RED));
-    private static final List<ColorBtn> BUTTON_LIST = new ArrayList<>();
+    private final List<Color> colorList = new ArrayList<>(Arrays.asList(Color.BLUE, Color.PURPLE, Color.YELLOW, Color.GREEN, Color.BLACK, Color.RED));
+    private final List<ColorBtn> buttonList = new ArrayList<>();
 
     /**
      * 
@@ -69,8 +69,8 @@ public class ColorPicker extends HBox {
         colorPickerBtn.setOnAction((e)-> popup.show(this, PopupVPosition.TOP, PopupHPosition.LEFT));
 
         for (int i = 0; i < N_COLOR; i++) {
-            final ColorBtn bt = new ColorBtn(COLOR_LIST.get(i));
-            BUTTON_LIST.add(bt);
+            final ColorBtn bt = new ColorBtn(colorList.get(i));
+            buttonList.add(bt);
             bt.setShape(new Circle(4));
             bt.setOnAction(e -> {
                 setColor(Optional.of(bt.getBackground().getFills().get(0).getFill()));
@@ -94,7 +94,7 @@ public class ColorPicker extends HBox {
      * 
      */
     public Optional<Paint> getColor() {
-        return ColorPicker.color;
+        return color;
     }
 
     /**
@@ -105,8 +105,8 @@ public class ColorPicker extends HBox {
      *          Return the button list.
      * 
      */
-    public static List<ColorBtn> getButtonList() {
-        return ColorPicker.BUTTON_LIST;
+    public List<ColorBtn> getButtonList() {
+        return buttonList;
     }
 
     /**
@@ -127,7 +127,7 @@ public class ColorPicker extends HBox {
      * 
      */
     public void refreshButtonList(final Color color) {
-        BUTTON_LIST.stream().filter(p -> p.getValue().equals(color)).findFirst().ifPresent(o ->o.setDisable(false));
+        buttonList.stream().filter(p -> p.getValue().equals(color)).findFirst().ifPresent(o ->o.setDisable(false));
     }
 
     /**
@@ -143,7 +143,7 @@ public class ColorPicker extends HBox {
     }
 
     private void setColor(final Optional<Paint> color) {
-        ColorPicker.color = color;
+        this.color = color;
         this.colorViewer.setFill(color.isPresent() ? color.get() : javafx.scene.paint.Color.TRANSPARENT);
     }
 

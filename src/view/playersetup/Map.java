@@ -2,6 +2,7 @@ package view.playersetup;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import javafx.scene.control.Label;
 import utils.enumerations.MapType;
@@ -64,8 +65,21 @@ public final class Map extends Label {
     public static Map getClassicMap() {
         return Map.CLASSIC;
     }
-    
-    public static Map getMapFromMapType(final MapType mapType) throws Exception {
-        return Map.MAPLIST.stream().filter(m -> m.getMapType().equals(mapType)).findFirst().orElseThrow(Exception::new);
+
+    /**
+     * 
+     * Return a map from map list based on what MapType is passed as input.
+     * 
+     * @param mapType
+     *                  MapType on which search for a Map object.
+     * @return
+     *                  The Map associated to mapType
+     * 
+     * @throws NoSuchElementException
+     *                  Exception thrown if a Map cannot be found.
+     * 
+     */
+    public static Map getMapFromMapType(final MapType mapType) throws NoSuchElementException {
+        return Map.MAPLIST.stream().filter(m -> m.getMapType().equals(mapType)).findFirst().orElseThrow(NoSuchElementException::new);
     }
 }
