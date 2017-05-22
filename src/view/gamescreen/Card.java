@@ -24,6 +24,7 @@ public class Card extends StackPane {
     private Label stateName = new Label("Jolly");
     private boolean selected;
 
+    private final BonusCard cardType;
     private Shape shape;
 
     /**
@@ -35,6 +36,7 @@ public class Card extends StackPane {
      * 
      */
     public Card(final BonusCard card) {
+        this.cardType = card;
         switch (card.getBonusType()) {
         case ARTILLERY:
             this.drawRect();
@@ -61,6 +63,18 @@ public class Card extends StackPane {
 
         this.getChildren().addAll(shape, stateName);
         StackPane.setAlignment(stateName, Pos.BOTTOM_CENTER);
+    }
+
+    /**
+     * 
+     * Getter for card type.
+     * 
+     * @return
+     *          Actual card.
+     * 
+     */
+    public BonusCard getCardType() {
+        return cardType;
     }
 
     private void drawRect() {
