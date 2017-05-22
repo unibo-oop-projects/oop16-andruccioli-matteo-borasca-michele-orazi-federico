@@ -6,6 +6,7 @@ import com.jfoenix.controls.JFXDialogLayout;
 
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
+import utils.enumerations.Status;
 import view.ViewImpl;
 
 /**
@@ -63,7 +64,7 @@ public class TanksMovementDiag extends JFXDialog {
 
         NO_BUTTON.setOnMouseClicked(e -> {
             ViewImpl.getIstance().getController().endTurn();
-            //ViewImpl.getIstance().
+            ViewImpl.getIstance().setGameStateButtonText(Status.DEPLOYMENT);
             this.close();
         });
     }

@@ -3,6 +3,7 @@ package view.gamescreen;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.jfoenix.controls.JFXButton;
 
@@ -17,8 +18,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
-import model.bonus.BonusCard;
-import model.bonus.StateBonusCard;
+import utils.enumerations.Status;
 import view.ViewImpl;
 
 /**
@@ -30,10 +30,10 @@ import view.ViewImpl;
  */
 public class PlayerInfoSidebar extends StackPane {
 
-    private static final double SIDEBAR_HEIGHT = 0;
+    private static final double SIDEBAR_HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.20;
     private static final double SIDEBAR_WIDTH = Screen.getPrimary().getBounds().getWidth() / 6;
     private static final double TILE_SIZE = 76;
-    private static final double SPACING = 200;
+    private static final double SPACING = 175;
     private static final double LBL_AIM_HEIGHT = 35;
 
     private final TilePane cardsContainer = new TilePane(Orientation.HORIZONTAL, 20, 20);
@@ -62,21 +62,33 @@ public class PlayerInfoSidebar extends StackPane {
         final ScrollPane scrollingArea = new ScrollPane(cardsContainer);
         scrollingArea.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
         scrollingArea.setHbarPolicy(ScrollBarPolicy.NEVER);
-        //scrollingArea.setPrefSize(SIDEBAR_WIDTH, this.getBoundsInParent().getMinY() / 2);
-        System.out.println(SIDEBAR_HEIGHT);
         cardsContainer.setPrefColumns((int) (SIDEBAR_WIDTH / TILE_SIZE / 2));
         cardsContainer.setMaxWidth(SIDEBAR_WIDTH);
         cardsContainer.setPrefTileHeight(TILE_SIZE);
         cardsContainer.setPrefTileWidth(TILE_SIZE);
-        //sendCombo.setOnMouseClicked(e -> ViewImpl.getIstance().getController().tradeCombo());
-        bestCombo.setOnMouseClicked(e -> { });
+        sendCombo.setOnMouseClicked(e -> {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
+                ViewImpl.getIstance().getController().tradeCombo(new ArrayList<Card>(cardList).stream().map(c -> c.getCardType()).collect(Collectors.toList()));
+                cardList.removeIf(c -> cardList.contains(c));
+            } else {
+                ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
+            }
+        });
+        bestCombo.setOnMouseClicked(e -> {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
+                ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
+                cardList.removeIf(c -> ViewImpl.getIstance().getController().getBestCombo().contains(c.getCardType()));
+            } else {
+                ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
+            }
+        });
         cardsArea.getChildren().addAll(scrollingArea, btnContainer);
 
         logger.setEditable(false);
 
         playerAimContainer.setMinSize(SIDEBAR_WIDTH, LBL_AIM_HEIGHT);
-        scrollingArea.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 3);
-        logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 3);
+        scrollingArea.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
+        logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
         scrollingArea.setFitToWidth(true);
 
         nodesContainer.getChildren().addAll(playerAimContainer,  cardsArea, logger);
@@ -93,7 +105,7 @@ public class PlayerInfoSidebar extends StackPane {
        cardList.clear();
        if (!ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().isEmpty()) {
            ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().forEach(c -> {
-               final Card card = new Card((BonusCard) c);
+               final Card card = new Card(c);
                cardsContainer.getChildren().add(card);
                cardSelectionManager(card);
            });

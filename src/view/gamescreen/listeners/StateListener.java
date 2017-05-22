@@ -68,9 +68,7 @@ public class StateListener implements EventHandler<Event> {
                     this.fbi.updateDefStateName(((State) evt.getSource()).getName());
                     ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
                 }
-            } else 
-                if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
-                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef()) && !ViewImpl.getIstance().getFromState().isPresent()) {
+                    if (!ViewImpl.getIstance().getFromState().isPresent()) {
                         ViewImpl.getIstance().setFromState((((State) evt.getSource()).getStateRef()));
                     } else {
                            if (ViewImpl.getIstance().getFromState().get().getNeighbouringStates().contains(((State) evt.getSource()).getStateRef())) {
@@ -79,7 +77,7 @@ public class StateListener implements EventHandler<Event> {
                                ViewImpl.getIstance().setFromState(((State) evt.getSource()).getStateRef());
                            }
                     }
-                }
+            }
     }
     /**
      * 

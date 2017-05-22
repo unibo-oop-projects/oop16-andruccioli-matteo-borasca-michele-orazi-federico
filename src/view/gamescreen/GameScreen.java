@@ -39,7 +39,7 @@ public class GameScreen extends Application {
 
         toolbar.registerComponents(worldMap);
         worldMap.registerStateListener(footerPlayerInfo, footerBattleInfo);
-        footerBattleInfo.registerBittonsListener(worldMap.getSlider());
+        footerBattleInfo.registerButtonsListener(worldMap.getSlider());
 
         mainPane.setCenter(worldMap);
         mainPane.setTop(toolbar);

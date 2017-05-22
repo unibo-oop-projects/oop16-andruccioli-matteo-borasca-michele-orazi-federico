@@ -50,6 +50,8 @@ public class FooterBattleInfo extends HBox {
      * 
      */
     public FooterBattleInfo() {
+        ATK_DICE.getChildren().clear();
+        DEF_DICE.getChildren().clear();
         ATK_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
         DEF_DICE.getChildren().addAll(new Dice(0), new Dice(0), new Dice(0));
 
@@ -150,20 +152,20 @@ public class FooterBattleInfo extends HBox {
      *              Slider from which take the tank number. //TEST
      * 
      */
-    public void registerBittonsListener(final TankChooserSlider slider) {
+    public void registerButtonsListener(final TankChooserSlider slider) {
         battle.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
                 ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
-                //ViewImpl.getIstance().resetView();
+                slider.setMax();
             }
         });
-        
+
         move.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
-                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
+            if (ViewImpl.getIstance().getFromState().isPresent() && ViewImpl.getIstance().getToState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
+                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getFromState().get(), ViewImpl.getIstance().getToState().get(), (int) slider.getValue());
                 this.setMoveButton(false);
             }
-            
+
         });
     }
 

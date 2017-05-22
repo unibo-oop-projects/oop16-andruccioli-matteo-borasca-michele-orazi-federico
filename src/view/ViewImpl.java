@@ -15,6 +15,7 @@ import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
 import utils.enumerations.MapType;
+import utils.enumerations.Status;
 import view.gamescreen.FooterBattleInfo;
 import view.gamescreen.GameScreen;
 import view.gamescreen.VictoryScreen;
@@ -42,13 +43,11 @@ public final class ViewImpl implements View {
 
     private int tanksToDeploy;
 
-    private static final String GENERIC_ERR = "An error occurred! Please retry. ";
-
     private final List<Pair<StateInfo, Integer>> deployStateList = new ArrayList<>();
-    private Optional<StateInfo> fromState;
-    private Optional<StateInfo> toState;
-    private Optional<StateInfo> atkState;
-    private Optional<StateInfo> defState;
+    private Optional<StateInfo> fromState = Optional.empty();
+    private Optional<StateInfo> toState = Optional.empty();
+    private Optional<StateInfo> atkState = Optional.empty();
+    private Optional<StateInfo> defState = Optional.empty();
 
     private static ViewImpl istance;
 
@@ -144,7 +143,6 @@ public final class ViewImpl implements View {
 
     @Override
     public void revertAction() {
-        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(GENERIC_ERR));
         if (getController().getGameStatus().equals(utils.enumerations.Status.DEPLOYMENT) || getController().getGameStatus().equals(utils.enumerations.Status.INITIALIZATION)) {
             deployTanks(); 
         }
@@ -173,7 +171,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void printError(final String error) {
-        gameScreen.getWorldMap().printMessageonScreen(error);
+        Platform.runLater(() -> gameScreen.getWorldMap().printMessageonScreen(error));
     }
 
     @Override
@@ -414,9 +412,13 @@ public final class ViewImpl implements View {
      */
     public void resetView() {
         gameScreen.getWorldMap().resetSelectedCountry();
+        gameScreen.getWorldMap().getSlider().setVisible(false);
         gameScreen.getFooterBattleInfo().resetSelections();
+        gameScreen.getFooterPlayerInfo().resetStateInfo();
         this.atkState = Optional.empty();
         this.defState = Optional.empty();
+        this.fromState = Optional.empty();
+        this.toState = Optional.empty();
     }
 
     /**
@@ -445,28 +447,95 @@ public final class ViewImpl implements View {
     public void disableAllComponents(final boolean check) {
         this.disableAllStates(check);
         gameScreen.getWorldMap().getGameStateBtn().setDisable(check);
-        //gameScreen.getFooterBattleInfo().get
     }
 
     @Override
     public void showMovementDialog() {
-        Platform.runLater(() -> gameScreen.getWorldMap().showMoveTanksAfterAttackDiag());
+        if (atkState.get().getTanks() + defState.get().getTanks() - 1 != defState.get().getTanks()) {
+            Platform.runLater(() -> gameScreen.getWorldMap().showMoveTanksAfterAttackDiag());
+        }
     }
 
+    /**
+     * Getter for fromState.
+     * 
+     * @return
+     *          The state from which move tanks.
+     * 
+     */
     public Optional<StateInfo> getFromState() {
         return fromState;
     }
 
+    /**
+     * 
+     * Set the state from which move tanks.
+     * 
+     * @param fromState
+     *                  The actual State
+     * 
+     */
     public void setFromState(final StateInfo fromState) {
         this.fromState = Optional.of(fromState);
     }
 
+    /**
+     * 
+     * Getter for toState.
+     * 
+     * @return
+     *          The state to which move tanks.
+     * 
+     */
     public Optional<StateInfo> getToState() {
         return toState;
     }
 
+    /**
+     * 
+     * Set the state to which move tanks.
+     * 
+     * @param toState
+     *              The actual state.
+     * 
+     */
     public void setToState(final StateInfo toState) {
         this.toState = Optional.of(toState);
     }
-    
+
+    /**
+     * 
+     * Restore all view components to initial values.
+     * 
+     */
+    public void restoreViewToInitialValues() {
+        gameScreen.getToolbar().getChildren().clear();
+        gameScreen.getFooterBattleInfo().getChildren().clear();
+        gameScreen.getFooterPlayerInfo().getChildren().clear();
+        gameScreen.getWorldMap().getChildren().clear();
+    }
+
+    /**
+     * 
+     * Change text of GameStateButton depending on which Status is passed as input.
+     * 
+     * @param status
+     *                  Status passed as input.
+     * 
+     */
+    public void setGameStateButtonText(final Status status) {
+        switch(status) {
+        case DEPLOYMENT:
+            gameScreen.getWorldMap().getGameStateBtn().setText("End Deploy Phase");
+            break;
+        case ATTACK:
+            gameScreen.getWorldMap().getGameStateBtn().setText("End Attack Phase");
+            break;
+        case MOVEMENT:
+            gameScreen.getWorldMap().getGameStateBtn().setText("End Turn");
+            break;
+         default:
+             gameScreen.getWorldMap().getGameStateBtn().setText("End Deploy Phase");
+        }
+    }
 }
