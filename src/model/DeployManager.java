@@ -19,6 +19,7 @@ public final class DeployManager implements DeployManagerInterface {
     private static final String NOT_INITIALIZED_ERROR_MESSAGE = "DeployManager not initialized.";
     private CircularList<Player> players;
     private boolean initialized;
+    private boolean phaseFinished;
 
     private static class DeployManagerHolder {
         private static final DeployManager SINGLETON = new DeployManager();
@@ -76,7 +77,17 @@ public final class DeployManager implements DeployManagerInterface {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        return this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0;
+        if (this.phaseFinished) {
+            return true;
+    }
+    if (this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0) {
+                    if (!this.phaseFinished) {
+                            this.phaseFinished = true;
+                    }
+                    return true;
+            } else {
+                    return false;
+            }
     }
 
     @Override
@@ -104,7 +115,7 @@ public final class DeployManager implements DeployManagerInterface {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        if (!isDeploymentPhaseFinished()) {
+        if (!isDeploymentPhaseFinished() ) {
             if (this.players.getHead().getTotalTanksToDeploy() >= 3) {
                 this.players.getHead().addTanksToDeploy(3);
                 this.players.getHead().decreaseTotalTanksToDeploy(3);

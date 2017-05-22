@@ -231,14 +231,14 @@ public final class BonusCardManager implements BonusCardManagerInterface {
             player.addTanksToDeploy((this.basicBonusAssociation.get(tmp) + calculateStateTanks(player, combo)));
             player.removeCombo(combo);
             this.bonusCardDeck.addAll(combo);
-            /*
-             * String s = player.getName() + "traded the combo "; for (final
-             * BonusCard bc : combo) { s = s.concat(bc.toString() + " "); }
-             * 
-             * Log.getLog().send( s + "for " +
-             * (this.basicBonusAssociation.get(tmp) +
-             * calculateStateTanks(player, combo)) + " tanks");
-             */
+            
+	        String s = player.getName() + "traded the combo "; for (final
+	        BonusCard bc : combo) { s = s.concat(bc.toString() + " "); }
+	          
+	        Log.getLog().send( s + "for " +
+	        (this.basicBonusAssociation.get(tmp) +
+	        calculateStateTanks(player, combo)) + " tanks");
+             
         }
 
     }
