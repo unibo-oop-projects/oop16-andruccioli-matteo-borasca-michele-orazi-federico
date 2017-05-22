@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang3.SerializationUtils;
 
 import javafx.util.Pair;
+import model.bonus.BonusCard;
 import model.exceptions.GameOverException;
 import model.player.Player;
 
@@ -93,6 +94,9 @@ public final class AIManager implements AIManagerInterface {
             throw new IllegalStateException("AIManager not initialized yet.");
         }
         updateGameboard();
+        if (this.players.getHead().getBonusCardsList().size() >= 3) {
+            tryTradingCombo();
+        }
         final List<Pair<State, Integer>> choice = new ArrayList<>();
         final List<StateInfo> changedStates = new ArrayList<>();
         for (int i = 0; i < this.players.getHead().getTanksToDeploy(); i++) {
@@ -256,8 +260,12 @@ public final class AIManager implements AIManagerInterface {
     }
 
     private void updateGameboard() {
-        this.states.clear();
-        this.states.forEach(state -> this.statesMap.put(state.getName(), state));
+        this.statesMap.clear();
+        this.statesCopy.clear();
+        this.states.forEach(state -> {
+            this.statesMap.put(state.getName(), state);
+            this.statesCopy.add(SerializationUtils.clone(state));
+        });
         this.currentPlayerStates.clear();
         for (final State s : this.statesCopy) {
             if (s.getPlayer().getName().equals(this.players.getHead().getName())) {
@@ -307,6 +315,14 @@ public final class AIManager implements AIManagerInterface {
             throw new IllegalArgumentException("MAXIMUM_TANK_NUM is a lower bound for num");
         }
         return ((num - MAXIMUM_TANK_NUM) / 2);
+    }
+
+    @Override
+    public void tryTradingCombo() {
+        final List<BonusCard> combo = BonusCardManager.getInstance().getBestCombo(this.players.getHead());
+        if (!combo.isEmpty()) {
+            BonusCardManager.getInstance().tradeCombo(this.players.getHead(), combo);
+        }
     }
 
 }

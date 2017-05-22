@@ -65,4 +65,9 @@ public interface AttackManagerInterface {
      */
     boolean hasConquered();
 
+    /**
+     * Reset the AttackManager after a shift of the players.
+     */
+    void turnShifted();
+
 }

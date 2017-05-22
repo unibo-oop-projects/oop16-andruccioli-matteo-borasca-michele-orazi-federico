@@ -10,6 +10,11 @@ import model.state.StateInfo;
 public interface AIManagerInterface {
 
     /**
+     * Method that trade combo of BonusCards.
+     */
+    void tryTradingCombo();
+
+    /**
      * Method that deploy the tanks for AI players.
      * 
      * @throws GameOverException

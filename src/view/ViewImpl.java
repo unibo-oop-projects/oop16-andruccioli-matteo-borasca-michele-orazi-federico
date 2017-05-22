@@ -193,7 +193,10 @@ public final class ViewImpl implements View {
 
     @Override
     public void aIAttackPhaseFinished() {
-        gameScreen.getWorldMap().getGameStateBtn().setText("End Turn");
+        Platform.runLater(() -> {
+            gameScreen.getWorldMap().getGameStateBtn().setText("End Turn");
+            gameScreen.getWorldMap().getGameStateBtn().setDisable(false);
+        });
     }
 
     /**

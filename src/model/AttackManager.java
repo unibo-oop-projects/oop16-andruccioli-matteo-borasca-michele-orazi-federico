@@ -81,15 +81,8 @@ public final class AttackManager implements AttackManagerInterface {
             || attacker.availableTanks() == 0) {
                 throw new IllegalArgumentException("Invalid arguments.");
         } else {
-            if (this.attacker != null) {
-                if (!this.attackingPlayer.equals(attacker.getPlayer())) {
-                    this.attackingPlayer = attacker.getPlayer();
-                    this.getCard = false;
-                }
-            } else {
-                this.attackingPlayer = attacker.getPlayer();
-            }
             reset();
+            this.attackingPlayer = attacker.getPlayer();
             this.defendingPlayer = defender.getPlayer();
             this.attacker = attacker;
             this.defender = defender;
@@ -219,6 +212,7 @@ public final class AttackManager implements AttackManagerInterface {
     }
 
     private void reset() {
+        this.attackingPlayer = null;
         this.conquered = false;
         this.lastDiceRoll.clear();
         this.attacker = null;
@@ -236,6 +230,11 @@ public final class AttackManager implements AttackManagerInterface {
 
     private Player getCurrentPlayer() {
         return this.players.getHead();
+    }
+
+    @Override
+    public void turnShifted() {
+        this.getCard = false;
     }
 
 }

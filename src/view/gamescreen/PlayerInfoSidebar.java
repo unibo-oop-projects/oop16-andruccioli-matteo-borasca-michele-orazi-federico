@@ -17,6 +17,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
+import model.bonus.BonusCard;
 import model.bonus.StateBonusCard;
 import view.ViewImpl;
 
@@ -92,7 +93,7 @@ public class PlayerInfoSidebar extends StackPane {
        cardList.clear();
        if (!ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().isEmpty()) {
            ViewImpl.getIstance().getPlayerList().getHead().getBonusCardsList().forEach(c -> {
-               final Card card = new Card((StateBonusCard) c);
+               final Card card = new Card((BonusCard) c);
                cardsContainer.getChildren().add(card);
                cardSelectionManager(card);
            });

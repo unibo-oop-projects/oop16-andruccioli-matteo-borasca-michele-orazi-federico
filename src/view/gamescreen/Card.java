@@ -21,7 +21,7 @@ public class Card extends StackPane {
     private static final double SIZE = 28;
     private static final double ROTATION = 45;
 
-    private Label stateName = new Label("");
+    private Label stateName = new Label("Jolly");
     private boolean selected;
 
     private Shape shape;

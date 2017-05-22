@@ -54,6 +54,7 @@ public class ModelImpl implements Model {
     public void shiftPlayer() {
         this.players.shift();
         this.actualPlayer = this.players.getHead();
+        AttackManager.getInstance().turnShifted();
     }
 
     @Override
