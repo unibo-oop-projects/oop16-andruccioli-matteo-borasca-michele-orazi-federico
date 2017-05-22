@@ -150,12 +150,20 @@ public class FooterBattleInfo extends HBox {
      *              Slider from which take the tank number. //TEST
      * 
      */
-    public void registerBattlebtnListenr(final TankChooserSlider slider) {
+    public void registerBittonsListener(final TankChooserSlider slider) {
         battle.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
                 ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
                 //ViewImpl.getIstance().resetView();
             }
+        });
+        
+        move.setOnMouseClicked(e -> {
+            if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
+                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
+                this.setMoveButton(false);
+            }
+            
         });
     }
 
@@ -179,5 +187,18 @@ public class FooterBattleInfo extends HBox {
      */
     public JFXButton getMove() {
         return move;
+    }
+
+    /**
+     * 
+     * Change active button.
+     * 
+     * @param bool
+     *                  True to show move button, false show battle button.
+     * 
+     */
+    public void setMoveButton(final boolean bool) {
+        move.setVisible(bool);
+        battle.setVisible(bool);
     }
 }

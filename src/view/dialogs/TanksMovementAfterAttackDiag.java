@@ -30,7 +30,9 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
         DIAG_CONTENT.setHeading(TITLE);
         DIAG_CONTENT.setBody(BODY);
         DIAG_CONTENT.setActions(OK_BUTTON);
-        this.settingSlider(); 
+        this.registerListeners();
+        this.settingSlider();
+        this.setOverlayClose(false);
     }
 
     /**
@@ -45,13 +47,19 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
       super(diagContainer, TanksMovementAfterAttackDiag.DIAG_CONTENT, JFXDialog.DialogTransition.CENTER);
       DIAG_CONTENT.setHeading(TITLE);
       DIAG_CONTENT.setBody(BODY);
+      DIAG_CONTENT.setActions(OK_BUTTON);
       this.registerListeners();
       this.settingSlider();
       this.setOverlayClose(false);
     }
 
     private void registerListeners() {
-        OK_BUTTON.setOnMouseClicked(e -> ViewImpl.getIstance().getController().tanksToMove((int) BODY.getValue()));
+        OK_BUTTON.setOnMouseClicked(e -> {
+            if ((int) BODY.getValue() - 3 != 0) {
+                ViewImpl.getIstance().getController().tanksToMove((int) BODY.getValue() - 3);
+            }
+            this.close();
+        });
      }
 
     /**
@@ -60,7 +68,7 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
      * 
      */
     private void settingSlider() {
-        BODY.setMax(ViewImpl.getIstance().getAtkState().get().getTanks() - 1);
+        BODY.setMax(ViewImpl.getIstance().getAtkState().get().getTanks() + 2);
         BODY.setMin(ViewImpl.getIstance().getDefState().get().getTanks());
     }
 }

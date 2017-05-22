@@ -45,6 +45,8 @@ public final class ViewImpl implements View {
     private static final String GENERIC_ERR = "An error occurred! Please retry. ";
 
     private final List<Pair<StateInfo, Integer>> deployStateList = new ArrayList<>();
+    private Optional<StateInfo> fromState;
+    private Optional<StateInfo> toState;
     private Optional<StateInfo> atkState;
     private Optional<StateInfo> defState;
 
@@ -422,7 +424,7 @@ public final class ViewImpl implements View {
     public void moveTanks() {
         disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
-        //gameScreen.getFooterBattleInfo().getChildren().get(2).
+        gameScreen.getFooterBattleInfo().setMoveButton(true);
     }
 
     /**
@@ -447,4 +449,21 @@ public final class ViewImpl implements View {
     public void showMovementDialog() {
         Platform.runLater(() -> gameScreen.getWorldMap().showMoveTanksAfterAttackDiag());
     }
+
+    public Optional<StateInfo> getFromState() {
+        return fromState;
+    }
+
+    public void setFromState(final StateInfo fromState) {
+        this.fromState = Optional.of(fromState);
+    }
+
+    public Optional<StateInfo> getToState() {
+        return toState;
+    }
+
+    public void setToState(final StateInfo toState) {
+        this.toState = Optional.of(toState);
+    }
+    
 }

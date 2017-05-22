@@ -69,14 +69,14 @@ public class StateListener implements EventHandler<Event> {
                     ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
                 }
             } else 
-                if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.MOVEMENT)) {
-                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef()) && !ViewImpl.getIstance().getAtkState().isPresent()) {
-                        ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
+                if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
+                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef()) && !ViewImpl.getIstance().getFromState().isPresent()) {
+                        ViewImpl.getIstance().setFromState((((State) evt.getSource()).getStateRef()));
                     } else {
-                           if (ViewImpl.getIstance().getAtkState().get().getNeighbouringStates().contains(((State) evt.getSource()).getStateRef())) {
-                               ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
+                           if (ViewImpl.getIstance().getFromState().get().getNeighbouringStates().contains(((State) evt.getSource()).getStateRef())) {
+                               ViewImpl.getIstance().setToState(((State) evt.getSource()).getStateRef());
                            } else {
-                               ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
+                               ViewImpl.getIstance().setFromState(((State) evt.getSource()).getStateRef());
                            }
                     }
                 }

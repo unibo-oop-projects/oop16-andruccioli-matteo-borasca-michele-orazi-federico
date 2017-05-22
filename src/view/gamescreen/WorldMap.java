@@ -205,7 +205,8 @@ public class WorldMap extends StackPane {
         txt.setText(msg);
         txt.setTextAlignment(TextAlignment.CENTER);
         txt.setVisible(true);
-        final FadeTransition anim = new FadeTransition(Duration.millis(1500), txt);
+        final FadeTransition anim = new FadeTransition(Duration.millis(2500), txt);
+        //anim.setDelay(Duration.seconds(1));
         anim.setFromValue(100);
         anim.setToValue(0);
         anim.playFromStart();

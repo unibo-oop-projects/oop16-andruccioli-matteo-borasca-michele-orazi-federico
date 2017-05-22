@@ -7,6 +7,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
+import model.bonus.BonusCard;
 import model.bonus.StateBonusCard;
 
 /**
@@ -20,6 +21,7 @@ public class Card extends StackPane {
     private static final double SIZE = 28;
     private static final double ROTATION = 45;
 
+    private Label stateName = new Label("");
     private boolean selected;
 
     private Shape shape;
@@ -32,7 +34,7 @@ public class Card extends StackPane {
      *                  BonusCard.
      * 
      */
-    public Card(final StateBonusCard card) {
+    public Card(final BonusCard card) {
         switch (card.getBonusType()) {
         case ARTILLERY:
             this.drawRect();
@@ -50,7 +52,9 @@ public class Card extends StackPane {
             break;
         }
 
-        final Label stateName = new Label(card.getState().getName());
+        if (card instanceof StateBonusCard) {
+            this.stateName = new Label(((StateBonusCard) card).getState().getName());
+        }
 
         shape.getStyleClass().add("rsk-card");
         shape.setId("not-sel");

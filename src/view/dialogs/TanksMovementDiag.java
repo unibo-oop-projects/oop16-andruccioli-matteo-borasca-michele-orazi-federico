@@ -63,7 +63,7 @@ public class TanksMovementDiag extends JFXDialog {
 
         NO_BUTTON.setOnMouseClicked(e -> {
             ViewImpl.getIstance().getController().endTurn();
-            //TODO change text of GamestateButton
+            //ViewImpl.getIstance().
             this.close();
         });
     }
