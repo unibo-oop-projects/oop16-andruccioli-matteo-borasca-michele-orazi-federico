@@ -2,8 +2,6 @@ package view.playersetup;
 
 import java.util.stream.Collectors;
 
-import org.omg.PortableServer.ServantRetentionPolicyValue;
-
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXSnackbar;
