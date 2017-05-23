@@ -23,6 +23,7 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.SVGPath;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.scene.transform.Scale;
@@ -44,6 +45,7 @@ public class WorldMap extends StackPane {
 
     private static final String DEFAULT_MAP = "/map/RiskClassicMap.txt";
     private static final String GSBTN_STYLE = "menu-button";
+    private static final String BORDER_PREFIX = "BORDER";
     private static final double LBL_FONT_SIZE = 24;
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 1.3;
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.3;
@@ -80,12 +82,14 @@ public class WorldMap extends StackPane {
         final BufferedReader statesPath = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(map)));
         try {
             statesPath.lines().forEach(line -> {
-                /*if (line.startsWith("BORDER")) {
+                if (line.startsWith(BORDER_PREFIX)) {
 
-                    SVGPath svg = new SVGPath();
-                    svg.setContent(line.substring(6));
+                    final SVGPath svg = new SVGPath();
+                    svg.setStroke(javafx.scene.paint.Paint.valueOf("#000000"));
+                    svg.setStrokeWidth(3);
+                    svg.setContent(line.substring(BORDER_PREFIX.length()));
                     worldMap.getChildren().add(svg);
-                } else*/ {
+                } else {
                     final State state = new State(line.split("!"));
                     state.addEventHandler(javafx.scene.input.MouseEvent.MOUSE_CLICKED, (e -> {
                         setSelectedCountry(state);
@@ -125,7 +129,11 @@ public class WorldMap extends StackPane {
         WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
 
         txt.setLayoutY(tcSlider.getHeight());
-//        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bgbg.jpg").toExternalForm()), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
+        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bg.png").toExternalForm()),
+                                                              BackgroundRepeat.NO_REPEAT,
+                                                              BackgroundRepeat.NO_REPEAT,
+                                                              BackgroundPosition.CENTER,
+                                                              new BackgroundSize(WIDTH, HEIGHT, false, false, false, true))));
     }
 
     private void resetStyle(final State country) {
