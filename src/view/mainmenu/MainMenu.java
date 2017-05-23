@@ -6,6 +6,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -52,7 +53,8 @@ public final class MainMenu extends Application {
 
         final JFXButton loadGame = new JFXButton("Load Game");
         loadGame.getStyleClass().add(MENU_BUTTON_STYLE);
-        loadGame.setOnMouseClicked(new FileChooserHandler());
+        loadGame.addEventFilter(MouseEvent.MOUSE_CLICKED, new FileChooserHandler());
+        loadGame.setOnMouseClicked(e -> stage.close());
 
         final JFXButton gameRules = new JFXButton("Game Rules");
         gameRules.getStyleClass().add(MENU_BUTTON_STYLE);
