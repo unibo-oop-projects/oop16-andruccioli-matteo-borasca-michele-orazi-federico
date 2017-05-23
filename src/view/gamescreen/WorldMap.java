@@ -189,6 +189,7 @@ public class WorldMap extends StackPane {
     public void toggleStates(final boolean bool) {
         getStatelist().forEach(s -> {
             s.setDisable(bool);
+            s.setId(null);
         });
     }
  

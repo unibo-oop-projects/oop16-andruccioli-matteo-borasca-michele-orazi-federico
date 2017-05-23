@@ -425,6 +425,9 @@ public final class ViewImpl implements View {
         this.defState = Optional.empty();
         this.fromState = Optional.empty();
         this.toState = Optional.empty();
+        if (getController().getGameStatus().equals(Status.MOVEMENT)) {
+            gameScreen.getFooterBattleInfo().setMoveButton(false);
+        }
     }
 
     /**
