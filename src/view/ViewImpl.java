@@ -143,7 +143,7 @@ public final class ViewImpl implements View {
 
     @Override
     public void revertAction() {
-        if (getController().getGameStatus().equals(utils.enumerations.Status.DEPLOYMENT) || getController().getGameStatus().equals(utils.enumerations.Status.INITIALIZATION)) {
+        if (getController().getGameStatus().equals(Status.DEPLOYMENT) || getController().getGameStatus().equals(Status.INITIALIZATION)) {
             deployTanks(); 
         }
     }
@@ -177,8 +177,11 @@ public final class ViewImpl implements View {
     @Override
     public void showVictory() {
         final VictoryScreen vs = new VictoryScreen();
-        ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
-        ((Stage) vs.getWindow()).setFullScreen(true);
+        Platform.runLater(() -> {
+            ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
+            ((Stage) vs.getWindow()).setFullScreen(true);
+            this.restoreViewToInitialValues();
+        });
 
         getController().resetGame();
     }
@@ -317,8 +320,11 @@ public final class ViewImpl implements View {
      */
     public void setAtkState(final StateInfo atkState) {
         this.atkState = Optional.of(atkState);
-        gameScreen.getWorldMap().getSlider().setVisible(true);
-        gameScreen.getWorldMap().getSlider().setMax();
+        gameScreen.getWorldMap().getChooserSlider().setMax();
+        if (!gameScreen.getFooterBattleInfo().getMove().isVisible()) {
+            gameScreen.getWorldMap().getMoverSlider().setVisible(false);
+            gameScreen.getWorldMap().getChooserSlider().setVisible(true);
+        }
     }
 
     /**
@@ -412,7 +418,7 @@ public final class ViewImpl implements View {
      */
     public void resetView() {
         gameScreen.getWorldMap().resetSelectedCountry();
-        gameScreen.getWorldMap().getSlider().setVisible(false);
+        gameScreen.getWorldMap().getChooserSlider().setVisible(false);
         gameScreen.getFooterBattleInfo().resetSelections();
         gameScreen.getFooterPlayerInfo().resetStateInfo();
         this.atkState = Optional.empty();
@@ -440,7 +446,7 @@ public final class ViewImpl implements View {
      *          Slider set value.
      */
     public int getSliderValue() {
-        return (int) gameScreen.getWorldMap().getSlider().getValue();
+        return (int) gameScreen.getWorldMap().getChooserSlider().getValue();
     }
 
     @Override
@@ -477,6 +483,11 @@ public final class ViewImpl implements View {
      */
     public void setFromState(final StateInfo fromState) {
         this.fromState = Optional.of(fromState);
+        gameScreen.getWorldMap().getMoverSlider().setMax();
+        if (gameScreen.getFooterBattleInfo().getMove().isVisible()) {
+            gameScreen.getWorldMap().getMoverSlider().setVisible(true);
+            gameScreen.getWorldMap().getChooserSlider().setVisible(false);
+        }
     }
 
     /**

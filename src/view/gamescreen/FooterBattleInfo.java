@@ -60,9 +60,6 @@ public class FooterBattleInfo extends HBox {
 
         final StackPane btnContainer = new StackPane(battle, move);
         move.setVisible(false);
-        move.setOnMouseClicked(e -> {
-            ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), ViewImpl.getIstance().getSliderValue());
-        });
 
         atkStateName.setPrefSize(WIDTH / 3, HEIGHT);
         defStateName.setPrefSize(WIDTH / 3, HEIGHT);
@@ -148,21 +145,23 @@ public class FooterBattleInfo extends HBox {
      * 
      * Register battle button listener.
      * 
-     * @param slider
-     *              Slider from which take the tank number. //TEST
+     * @param tankChooserSlider
+     *                  Slider responsible of attack phase. 
+     * @param tankMoverSlider 
+     *                  Slider responsible of moving tanks.
      * 
      */
-    public void registerButtonsListener(final TankChooserSlider slider) {
+    public void registerButtonsListener(final TankChooserSlider tankChooserSlider, final TankMoverSlider tankMoverSlider) {
         battle.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getAtkState().isPresent() && ViewImpl.getIstance().getDefState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
-                ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) slider.getValue());
-                slider.setMax();
+                ViewImpl.getIstance().getController().checkStates(ViewImpl.getIstance().getAtkState().get(), ViewImpl.getIstance().getDefState().get(), (int) tankChooserSlider.getValue());
+                tankChooserSlider.setMax();
             }
         });
 
         move.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getFromState().isPresent() && ViewImpl.getIstance().getToState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
-                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getFromState().get(), ViewImpl.getIstance().getToState().get(), (int) slider.getValue());
+                ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getFromState().get(), ViewImpl.getIstance().getToState().get(), (int) tankMoverSlider.getValue());
                 this.setMoveButton(false);
             }
 
@@ -201,6 +200,6 @@ public class FooterBattleInfo extends HBox {
      */
     public void setMoveButton(final boolean bool) {
         move.setVisible(bool);
-        battle.setVisible(bool);
+        battle.setVisible(!bool);
     }
 }

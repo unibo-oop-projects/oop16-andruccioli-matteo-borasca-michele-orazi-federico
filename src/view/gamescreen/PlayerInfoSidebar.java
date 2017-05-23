@@ -67,17 +67,21 @@ public class PlayerInfoSidebar extends StackPane {
         cardsContainer.setPrefTileHeight(TILE_SIZE);
         cardsContainer.setPrefTileWidth(TILE_SIZE);
         sendCombo.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy()) {
                 ViewImpl.getIstance().getController().tradeCombo(new ArrayList<Card>(cardList).stream().map(c -> c.getCardType()).collect(Collectors.toList()));
+                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
                 cardList.removeIf(c -> cardList.contains(c));
+                ViewImpl.getIstance().updateInfoPlayer();
             } else {
                 ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
             }
         });
         bestCombo.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy()) {
                 ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
+                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
                 cardList.removeIf(c -> ViewImpl.getIstance().getController().getBestCombo().contains(c.getCardType()));
+                ViewImpl.getIstance().updateInfoPlayer();
             } else {
                 ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
             }

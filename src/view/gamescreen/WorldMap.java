@@ -52,7 +52,8 @@ public class WorldMap extends StackPane {
     private final Label txt = new Label();
 
     private final List<State> viewStateList = new ArrayList<>();
-    private final TankChooserSlider tankSlider = new TankChooserSlider(WIDTH / 6);
+    private final TankChooserSlider tcSlider = new TankChooserSlider(WIDTH / 6);
+    private final TankMoverSlider tmSlider = new TankMoverSlider(WIDTH / 6);
 
     private Optional<State> selectedCountry = Optional.empty();
 
@@ -90,7 +91,6 @@ public class WorldMap extends StackPane {
                         setSelectedCountry(state);
                     }));
                     viewStateList.add(state);
-                    //final TankIcon tankInfoImg = new TankIcon(state);
                     worldMap.getChildren().addAll(state, state.getIcon(), state.getnTanks());
                 }
             });
@@ -118,12 +118,13 @@ public class WorldMap extends StackPane {
         txt.setAlignment(Pos.CENTER);
         txt.setVisible(false);
 
-        this.getChildren().addAll(gameStateBtnContainer, worldMapContainer, tankSlider, txt);
-        WorldMap.setAlignment(tankSlider, Pos.BOTTOM_CENTER);
+        this.getChildren().addAll(gameStateBtnContainer, worldMapContainer, tcSlider, tmSlider, txt);
+        WorldMap.setAlignment(tcSlider, Pos.BOTTOM_CENTER);
+        WorldMap.setAlignment(tmSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(gameStateBtnContainer, Pos.TOP_CENTER);
         WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
 
-        txt.setLayoutY(tankSlider.getHeight());
+        txt.setLayoutY(tcSlider.getHeight());
 //        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bgbg.jpg").toExternalForm()), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, BackgroundSize.DEFAULT)));
     }
 
@@ -204,7 +205,6 @@ public class WorldMap extends StackPane {
         txt.setTextAlignment(TextAlignment.CENTER);
         txt.setVisible(true);
         final FadeTransition anim = new FadeTransition(Duration.millis(2500), txt);
-        //anim.setDelay(Duration.seconds(1));
         anim.setFromValue(100);
         anim.setToValue(0);
         anim.playFromStart();
@@ -228,8 +228,15 @@ public class WorldMap extends StackPane {
      *          tankChooser slider.
      * 
      */
-    public TankChooserSlider getSlider() {
-        return this.tankSlider;
+    public TankChooserSlider getChooserSlider() {
+        return this.tcSlider;
+    }
+
+    /**
+     * @return the tmSlider
+     */
+    public TankMoverSlider getMoverSlider() {
+        return tmSlider;
     }
 
     /**
