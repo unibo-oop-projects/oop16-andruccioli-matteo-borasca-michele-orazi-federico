@@ -77,7 +77,7 @@ public class PlayerInfoSidebar extends StackPane {
             }
         });
         bestCombo.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy()) {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy() && !ViewImpl.getIstance().getController().getBestCombo().isEmpty()) {
                 ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
                 ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
                 cardList.removeIf(c -> ViewImpl.getIstance().getController().getBestCombo().contains(c.getCardType()));
