@@ -195,3 +195,10 @@
 .rsk-card#sel {
 	-fx-fill: RED;
 }
+
+/**--  Toolbar  --**/
+.toolbar {
+	-fx-background-color: #5264AE;
+	/*-fx-effect: dropshadow(gaussian, black, 10, 0, 0, 0);*/
+	
+}

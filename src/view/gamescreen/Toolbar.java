@@ -14,6 +14,9 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Screen;
+import utils.enumerations.Status;
+import view.ViewImpl;
+import view.dialogs.CloseGameDiag;
 import view.dialogs.SaveGameDiag;
 
 /**
@@ -76,6 +79,7 @@ public class Toolbar extends HBox {
 
         this.setAlignment(Pos.CENTER_LEFT);
         this.getChildren().addAll(hamburgerButton, closeBtnContainer);
+        this.getStyleClass().add("toolbar");
     }
 
     /**
@@ -90,7 +94,11 @@ public class Toolbar extends HBox {
         screen.getChildren().add(0, SIDEBAR);
  
         closeBtn.setOnMouseClicked(e -> {
-            new SaveGameDiag(screen).show();
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION)) {
+                new CloseGameDiag(screen).show(); 
+            } else {
+                new SaveGameDiag(screen).show(); 
+            }
         });
     }
 
