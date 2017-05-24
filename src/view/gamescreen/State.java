@@ -5,7 +5,6 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.SVGPath;
-import javafx.scene.text.Font;
 import model.state.StateInfo;
 import view.ViewImpl;
 
@@ -16,6 +15,9 @@ import view.ViewImpl;
  *
  */
 public class State extends SVGPath {
+
+    private static final String STATE_STYLE = "state-svg";
+    private static final String TANK_LABEL_STYLE = "tank-info-lbl";
 
     private StateInfo stateRef;
     private TankIcon icon;
@@ -40,11 +42,10 @@ public class State extends SVGPath {
         Tooltip.install(this, tp);
         setContent(content[0]);
         this.icon = new TankIcon(content[1]);
+        this.nTanks.getStyleClass().add(TANK_LABEL_STYLE);
         this.nTanks.setLayoutX(this.icon.getLayoutBounds().getMinX() + (this.icon.getLayoutBounds().getWidth() / 4));
         this.nTanks.setLayoutY(this.icon.getLayoutBounds().getMinY() + (this.icon.getLayoutBounds().getHeight() / 4));
-        this.nTanks.setTextFill(Paint.valueOf("#FFFFFF"));
-        this.nTanks.setFont(new Font(32));
-        this.getStyleClass().add("state-svg");
+        this.getStyleClass().add(STATE_STYLE);
         this.setHover(true);
         this.setDisable(true);
     }
@@ -158,9 +159,8 @@ public class State extends SVGPath {
      * Updates badge icon value.
      * 
      */
-    public void updateBadge() {
-        getIcon().getBadge().setText(String.valueOf(Integer.parseInt(getIcon().getBadge().getText()) + 1));
-        //getIcon().getBadge().refreshBadge();
+    public void updateTankRealTime() {
+        this.nTanks.setText(String.valueOf(Integer.parseInt(nTanks.getText()) + 1));
     }
 
     /**

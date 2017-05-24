@@ -54,7 +54,7 @@ public class StateListener implements EventHandler<Event> {
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
             ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
-            ((State) evt.getSource()).updateBadge();
+            ((State) evt.getSource()).updateTankRealTime();
             ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);
             if (ViewImpl.getIstance().getTanksToDeploy() < 1) {
                 ViewImpl.getIstance().disableAllStates(true);
