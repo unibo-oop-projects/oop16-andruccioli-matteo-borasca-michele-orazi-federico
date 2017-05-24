@@ -64,7 +64,6 @@ public class Toolbar extends HBox {
         });
         SIDEBAR.setOnDrawerClosing(e -> {
             SIDEBAR.toBack();
-            burgerTask2.play();
         });
 
         final ImageView closeIcon = new ImageView(getClass().getResource(ICON_PATH).toExternalForm());
