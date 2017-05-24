@@ -162,6 +162,8 @@ public class FooterBattleInfo extends HBox {
         move.setOnMouseClicked(e -> {
             if (ViewImpl.getIstance().getFromState().isPresent() && ViewImpl.getIstance().getToState().isPresent() && ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
                 ViewImpl.getIstance().getController().tanksToMove(ViewImpl.getIstance().getFromState().get(), ViewImpl.getIstance().getToState().get(), (int) tankMoverSlider.getValue());
+                ViewImpl.getIstance().disableAllStates(true);
+                tankMoverSlider.setVisible(false);
                 this.setMoveButton(false);
             }
 
