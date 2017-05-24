@@ -298,7 +298,7 @@ public final class AIManager implements AIManagerInterface {
 
     private void evaluateTankReplacement(final Pair<State, State> selectedKey) {
         int toMove = 0;
-        if (isInnerState(selectedKey.getKey())) {
+        if (isInnerState(selectedKey.getKey()) && selectedKey.getKey().availableTanks() > 0) {
             AttackManager.getInstance().moveTanks(selectedKey.getKey().availableTanks());
         } else {
             if (selectedKey.getKey().availableTanks() > MAXIMUM_TANK_NUM) {
