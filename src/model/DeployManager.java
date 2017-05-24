@@ -115,7 +115,7 @@ public final class DeployManager implements DeployManagerInterface {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        if (!isDeploymentPhaseFinished() ) {
+        if (!isDeploymentPhaseFinished()) {
             if (this.players.getHead().getTotalTanksToDeploy() >= 3) {
                 this.players.getHead().addTanksToDeploy(3);
                 this.players.getHead().decreaseTotalTanksToDeploy(3);
@@ -139,7 +139,11 @@ public final class DeployManager implements DeployManagerInterface {
     }
 
     private void evaluateTanks() {
-        this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
+        if (this.players.getHead().getStates().size() <= 3) {
+            this.players.getHead().addTanksToDeploy(1);
+        } else {
+            this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
+        }
         for (final Region r : this.players.getHead().getRegions()) {
             this.players.getHead().addTanksToDeploy(r.getBonusTanks());
         }

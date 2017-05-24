@@ -6,8 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -97,7 +96,7 @@ public class TestAIAttack {
         AttackManager.getInstance().init(players);
         AimManager.getInstance().recovery(players);
         BonusCardManager.getInstance().init(this.states);
-        AIManager.getInstance().init(players, new HashMap<>());
+        AIManager.getInstance().init(players, new HashSet<>());
         Log.getLog().registerView(this.dummyView);
     }
 
