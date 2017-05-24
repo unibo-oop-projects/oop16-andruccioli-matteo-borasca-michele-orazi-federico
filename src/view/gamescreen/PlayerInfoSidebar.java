@@ -8,15 +8,18 @@ import java.util.stream.Collectors;
 import com.jfoenix.controls.JFXButton;
 
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import utils.enumerations.Status;
 import view.ViewImpl;
@@ -33,8 +36,9 @@ public class PlayerInfoSidebar extends StackPane {
     private static final double SIDEBAR_HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.20;
     private static final double SIDEBAR_WIDTH = Screen.getPrimary().getBounds().getWidth() / 6;
     private static final double TILE_SIZE = 76;
-    private static final double SPACING = 175;
+    private static final double SPACING = 100;
     private static final double LBL_AIM_HEIGHT = 35;
+    private static final double LBL_AIM_FONT_SIZE = 28;
 
     private final TilePane cardsContainer = new TilePane(Orientation.HORIZONTAL, 20, 20);
     private final Label playerAim = new Label("");
@@ -52,7 +56,9 @@ public class PlayerInfoSidebar extends StackPane {
 
         final FlowPane playerAimContainer = new FlowPane(Orientation.HORIZONTAL);
         playerAimContainer.setMaxWidth(SIDEBAR_WIDTH);
+        playerAimContainer.setPrefWrapLength(SIDEBAR_WIDTH);
         final Label target = new Label("Aim: ");
+        target.setFont(new Font(LBL_AIM_FONT_SIZE));
         playerAimContainer.getChildren().addAll(target, playerAim);
 
         final VBox cardsArea = new VBox();
@@ -86,7 +92,13 @@ public class PlayerInfoSidebar extends StackPane {
                 ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
             }
         });
+        sendCombo.setMaxWidth(Double.MAX_VALUE);
+        bestCombo.setMaxWidth(Double.MAX_VALUE);
         cardsArea.getChildren().addAll(scrollingArea, btnContainer);
+        btnContainer.setPrefWidth(SIDEBAR_WIDTH);
+        btnContainer.setAlignment(Pos.CENTER);
+        HBox.setHgrow(sendCombo, Priority.ALWAYS);
+        HBox.setHgrow(bestCombo, Priority.ALWAYS);
 
         logger.setEditable(false);
 
