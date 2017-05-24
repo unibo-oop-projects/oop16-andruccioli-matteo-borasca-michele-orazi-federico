@@ -1,5 +1,7 @@
 package utils;
 
+import java.util.Optional;
+
 import view.View;
 
 /**
@@ -7,7 +9,7 @@ import view.View;
  */
 public final class Log {
 
-    private View view;
+    private Optional<View> view;
 
     private static class LazyHolder {
         private static final Log SINGLETON = new Log();
@@ -31,7 +33,7 @@ public final class Log {
      *            represents the view to be registered.
      */
     public void registerView(final View view) {
-        this.view = view;
+        this.view = Optional.of(view);
     }
 
     /**
@@ -40,10 +42,7 @@ public final class Log {
      *           the message to be sent.
      */
     public void send(final String msg) {
-        if (view == null) {
-            throw new IllegalStateException("ERROR: the field view is empty!"); 
-        }
-        this.view.updateLog(msg);
+        this.view.get().updateLog(msg);
     }
 
 }

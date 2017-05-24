@@ -11,6 +11,7 @@ import model.region.Region;
 import model.state.State;
 import model.state.StateInfo;
 import utils.CircularList;
+import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
 
 /**
@@ -121,6 +122,11 @@ public class ModelImpl implements Model {
         AttackManager.getInstance().clear();
         DeployManager.getInstance().clear();
         AIManager.getInstance().reset();
+    }
+
+    @Override
+    public boolean allAIPlayers() {
+        return this.players.stream().filter(player -> player.playerType().equals(ControlType.AI)).count() == this.players.size();
     }
 
 }

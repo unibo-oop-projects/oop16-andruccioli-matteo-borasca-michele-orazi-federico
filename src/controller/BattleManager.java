@@ -14,7 +14,8 @@ public class BattleManager extends Thread {
 
     private final Model model;
     private final View view;
-    private static final int WAITING_TIME = 2000;
+    private static final int NORMAL_WAITING_TIME = 2000;
+    private static final int ONLY_AI_WAITING_TIME = 50;
 
     /**
      * Creates a new BattleManager.
@@ -38,7 +39,11 @@ public class BattleManager extends Thread {
                         this.model.getAIManager().attack();
                         this.view.updateDice(this.model.getAttackManager().getDice());
                         this.view.updateStates();
-                        sleep(WAITING_TIME);
+                        if (this.model.allAIPlayers()) {
+                            sleep(ONLY_AI_WAITING_TIME);
+                        } else {
+                            sleep(NORMAL_WAITING_TIME);
+                        }
                     }
                     StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
                     if (this.model.getAIManager().moveTanks()) {

@@ -81,4 +81,10 @@ public interface Model {
      */
     MapType getMap();
 
+    /**
+     * Checks if all players are AI controller.
+     * @return true if all players are AI controller, false otherwise.
+     */
+    boolean allAIPlayers();
+
 }

@@ -440,7 +440,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         fillEqualEntries(player, tmp, Bonus.ARTILLERY);
 
         for (final List<Bonus> ck : tmp.keySet()) {
-            if (tmp.get(ck).getKey() > bestComboTank) {
+            if (tmp.get(ck).getKey() >= bestComboTank) {
                 bestComboTank = tmp.get(ck).getKey();
                 bestComboKey = ck;
             }

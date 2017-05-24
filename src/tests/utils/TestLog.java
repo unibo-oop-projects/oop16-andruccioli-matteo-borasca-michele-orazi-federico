@@ -30,7 +30,7 @@ public class TestLog {
         final Model m = new Model(2, 3);
         try {
             m.modify(MODIFIED_A, MODIFIED_B);
-        } catch (IllegalStateException e) {
+        } catch (Exception e) {
             System.out.println("Exception launched: " + e.getMessage());
         }
         Log.getLog().registerView(view);
@@ -102,7 +102,7 @@ public class TestLog {
         public void drawMap() { }
 
         @Override
-        public void disableAllComponents(boolean check) { }
+        public void disableAllComponents(final boolean check) { }
 
         @Override
         public void showMovementDialog() { }
