@@ -60,6 +60,7 @@ public class StatesAnalyst extends Thread {
             }
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
+            this.view.printError(e.getMessage());
         } catch (GameOverException e) {
             this.view.showVictory();
         }

@@ -64,8 +64,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void initialization(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
-        Objects.requireNonNull(playersInfo, "ERROR: NullPointerException, playersInfo required non-null.");
-        Objects.requireNonNull(mapType, "ERROR: NullPointerException, mapType required non-null.");
+        Objects.requireNonNull(playersInfo, "NullPointerException, playersInfo required non-null.");
+        Objects.requireNonNull(mapType, "NullPointerException, mapType required non-null.");
         Log.getLog().registerView(this.view.get());
         try {
             this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
@@ -104,6 +104,7 @@ public final class ControllerImpl implements Controller {
     public void tanksToMove(final int tanksNumber) {
         try {
             this.model.get().getAttackManager().moveTanks(tanksNumber);
+            this.view.get().updateStates();
         } catch (IllegalArgumentException e) {
             this.view.get().printError(e.getMessage());
         }
@@ -111,8 +112,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void tanksToMove(final StateInfo source, final StateInfo destination, final int tanksNumber) {
-        Objects.requireNonNull(source, "ERROR: NullPointerException, source required non-null.");
-        Objects.requireNonNull(destination, "ERROR: NullPointerException, destination required non-null.");
+        Objects.requireNonNull(source, "NullPointerException, source required non-null.");
+        Objects.requireNonNull(destination, "NullPointerException, destination required non-null.");
         StatusManager.getStatusManager().setGameStatus(Status.MOVEMENT);
         this.checkStates(source, destination, tanksNumber);
     }
@@ -124,7 +125,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void loadGameFromFile(final File fileName) {
-        Objects.requireNonNull(fileName, "ERROR: NullPointerException, fileName required non-null.");
+        Objects.requireNonNull(fileName, "NullPointerException, fileName required non-null.");
         Log.getLog().registerView(this.view.get());
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
@@ -134,7 +135,7 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
-        Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
+        Objects.requireNonNull(choice, "NullPointerException, choice required non-null.");
         if (choice.isEmpty()) {
             throw new IllegalArgumentException("Choiche list void.");
         }
@@ -143,8 +144,8 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void checkStates(final StateInfo source, final StateInfo destination, final int tanksNumber) {
-        Objects.requireNonNull(source, "ERROR: NullPointerException, source required non-null.");
-        Objects.requireNonNull(destination, "ERROR: NullPointerException, destination required non-null.");
+        Objects.requireNonNull(source, "NullPointerException, source required non-null.");
+        Objects.requireNonNull(destination, "NullPointerException, destination required non-null.");
         new StatesAnalyst(this.model.get(), this.view.get(), source, destination, tanksNumber).start();
     }
 
@@ -160,8 +161,12 @@ public final class ControllerImpl implements Controller {
 
     @Override
     public void tradeCombo(final List<BonusCard> choice) {
-        Objects.requireNonNull(choice, "ERROR: NullPointerException, choice required non-null.");
+        Objects.requireNonNull(choice, "NullPointerException, choice required non-null.");
+        try {
         this.model.get().getBonusCardManager().tradeCombo(this.model.get().getActualPlayer().forwarder(), choice);
+        } catch (IllegalArgumentException e) {
+            this.view.get().printError(e.getMessage());
+        }
     }
 
     @Override
