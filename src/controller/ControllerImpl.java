@@ -152,6 +152,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void resetGame() {
         this.model.get().resetGame();
+        StatusManager.getStatusManager().setGameStatus(Status.INITIALIZATION);
     }
 
     @Override

@@ -93,10 +93,10 @@ public class Toolbar extends HBox {
         screen.getChildren().add(0, SIDEBAR);
  
         closeBtn.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION)) {
-                new CloseGameDiag(screen).show(); 
-            } else {
+            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
                 new SaveGameDiag(screen).show(); 
+            } else {
+                new CloseGameDiag(screen).show(); 
             }
         });
     }

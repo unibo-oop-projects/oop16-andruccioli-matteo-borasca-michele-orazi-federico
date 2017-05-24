@@ -36,7 +36,7 @@ public final class AIManager implements AIManagerInterface {
     private boolean initialized;
     private Optional<Map<Pair<State, State>, Double>> possibleAttacks;
     private static final int MIN_EXTERNAL_TANKS = 3;
-    private static final double ATTACK_RATIO = 1.5;
+    private static final double ATTACK_RATIO = 2.75;
     private static final int MINIMUM_TANK_NUM = 1;
     private static final int MAXIMUM_TANK_NUM = 3;
 

@@ -85,8 +85,9 @@ public class WorldMap extends StackPane {
                 if (line.startsWith(BORDER_PREFIX)) {
 
                     final SVGPath svg = new SVGPath();
-                    svg.setStroke(javafx.scene.paint.Paint.valueOf("#000000"));
-                    svg.setStrokeWidth(3);
+                    svg.setStroke(javafx.scene.paint.Color.BLACK);
+                    svg.setFill(javafx.scene.paint.Color.TRANSPARENT);
+                    svg.setStrokeWidth(2);
                     svg.setContent(line.substring(BORDER_PREFIX.length()));
                     worldMap.getChildren().add(svg);
                 } else {

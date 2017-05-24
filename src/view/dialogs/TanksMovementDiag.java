@@ -58,7 +58,7 @@ public class TanksMovementDiag extends JFXDialog {
      */
     private void registerListeners() {
         OK_BUTTON.setOnMouseClicked(e -> {
-            ViewImpl.getIstance().moveTanks();
+            ViewImpl.getIstance().moveTanks(true);
             this.close();
         });
 

@@ -94,7 +94,7 @@ public class Card extends StackPane {
     }
 
     private void drawLine() {
-        shape = new Line(getBoundsInLocal().getMinX(), getBoundsInLocal().getMinY(), 0, SIZE);
+        shape = new Rectangle(SIZE / 3, SIZE);
     }
 
     /**

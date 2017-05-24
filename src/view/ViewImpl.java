@@ -139,6 +139,7 @@ public final class ViewImpl implements View {
         disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
         setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
+        Platform.runLater(() -> gameScreen.getFooterPlayerInfo().setRemainingTanks(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy()));
     }
 
     @Override
@@ -434,11 +435,14 @@ public final class ViewImpl implements View {
      * 
      * Prepare the GUI for Movement phase.
      * 
+     * @param check
+     *              If true prepares the GUI for movement phase, if false not.
+     * 
      */
-    public void moveTanks() {
-        disableAllStates(true);
+    public void moveTanks(final boolean check) {
+        disableAllStates(check);
         gameScreen.getWorldMap().enablesActivePlayerStates();
-        gameScreen.getFooterBattleInfo().setMoveButton(true);
+        gameScreen.getFooterBattleInfo().setMoveButton(check);
     }
 
     @Override
@@ -516,6 +520,7 @@ public final class ViewImpl implements View {
         gameScreen.getFooterBattleInfo().getChildren().clear();
         gameScreen.getFooterPlayerInfo().getChildren().clear();
         gameScreen.getWorldMap().getChildren().clear();
+        this.deployPhaseCheck = false;
     }
 
     /**
@@ -540,5 +545,17 @@ public final class ViewImpl implements View {
          default:
              gameScreen.getWorldMap().getGameStateBtn().setText("End Deploy Phase");
         }
+    }
+
+    /**
+     * 
+     * Check if move button is visible or not.
+     * 
+     * @return
+     *          Boolean value that inidicate if move button is visible or not.
+     * 
+     */
+    public boolean isMoveButtonVisible() {
+        return this.gameScreen.getFooterBattleInfo().getMove().isVisible();
     }
 }

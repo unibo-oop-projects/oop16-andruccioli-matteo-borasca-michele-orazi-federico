@@ -38,6 +38,7 @@ public class FooterPlayerInfo extends StackPane {
    private final Label stateName = new Label("");
    private final Label stateTanks = new Label("");
    private final Label stateOwner = new Label("");
+   private final Label tanksRemaining = new Label("");
 
    /**
     * 
@@ -49,8 +50,9 @@ public class FooterPlayerInfo extends StackPane {
        final HBox playerInfoContainer = new HBox(SPACING);
        final Label pName = new Label("Name: ");
        final Label pColor = new Label("Color: ");
+       final Label tanksToDeploy = new Label("Tanks: ");
        playerColor.setFill(javafx.scene.paint.Color.TRANSPARENT);
-       playerInfoContainer.getChildren().addAll(pName, playerName, pColor, playerColor);
+       playerInfoContainer.getChildren().addAll(pName, playerName, pColor, playerColor, tanksToDeploy, tanksRemaining);
 
        final Label selectedState = new Label("Selected State:");
        final HBox stateInfoContainer = new HBox(SPACING);
@@ -80,16 +82,19 @@ public class FooterPlayerInfo extends StackPane {
        HBox.setHgrow(owner, Priority.ALWAYS);
        HBox.setHgrow(pName, Priority.ALWAYS);
        HBox.setHgrow(pColor, Priority.ALWAYS);
+       HBox.setHgrow(tanksToDeploy, Priority.ALWAYS);
        HBox.setHgrow(stateName, Priority.SOMETIMES);
        HBox.setHgrow(stateTanks, Priority.SOMETIMES);
        HBox.setHgrow(stateOwner, Priority.SOMETIMES);
        HBox.setHgrow(playerName, Priority.SOMETIMES);
        HBox.setHgrow(playerColor, Priority.SOMETIMES);
+       HBox.setHgrow(tanksRemaining, Priority.SOMETIMES);
 
        this.addEventHandler(InfoPlayerEvent.PLAYER_INFO_UPDATE, new InfoPlayerListener());
  
        currentPlayer.getStyleClass().add(HEADER_STYLE);
        selectedState.getStyleClass().add(HEADER_STYLE);
+       tanksToDeploy.getStyleClass().add(CONTENT_STYLE);
        state.getStyleClass().add(CONTENT_STYLE);
        tanks.getStyleClass().add(CONTENT_STYLE);
        owner.getStyleClass().add(CONTENT_STYLE);
@@ -99,6 +104,7 @@ public class FooterPlayerInfo extends StackPane {
        pName.getStyleClass().add(CONTENT_STYLE);
        pColor.getStyleClass().add(CONTENT_STYLE);
        playerName.getStyleClass().add(CONTENT_STYLE);
+       tanksRemaining.getStyleClass().add(CONTENT_STYLE);
    }
 
    /**
@@ -159,5 +165,26 @@ public class FooterPlayerInfo extends StackPane {
        this.updateOwnerName("");
        this.updateStateName("");
        this.stateTanks.setText("");
+   }
+ 
+   /**
+    * 
+    * Update remaining tanks.
+    * 
+    */
+   public void updateRemainingTanks() {
+       this.tanksRemaining.setText(String.valueOf(Integer.parseInt(this.tanksRemaining.getText()) - 1));
+   }
+
+   /**
+    * 
+    * Update remaining tanks.
+    * 
+    * @param tanksToDeploy
+    *                       Number of tanks to be deployed in this turn.
+    * 
+    */
+   public void setRemainingTanks(final int tanksToDeploy) {
+       this.tanksRemaining.setText(String.valueOf(tanksToDeploy));
    }
 }
