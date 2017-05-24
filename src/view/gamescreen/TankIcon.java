@@ -1,7 +1,5 @@
 package view.gamescreen;
 
-import com.jfoenix.controls.JFXBadge;
-
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.SVGPath;
 
@@ -12,8 +10,6 @@ import javafx.scene.shape.SVGPath;
  */
 public class TankIcon extends SVGPath {
 
-    private final JFXBadge badge = new JFXBadge(this);
-
     /**
      * 
      * Class constructor.
@@ -23,8 +19,6 @@ public class TankIcon extends SVGPath {
      */
     public TankIcon(final String content) {
         this.setContent(content);
-        badge.setText(String.valueOf(0));
-        badge.setEnabled(true);
     }
 
     /**
@@ -39,14 +33,4 @@ public class TankIcon extends SVGPath {
         this.setFill(fill);
     }
 
-    /**
-     * 
-     * Badge icon getter.
-     * 
-     * @return
-     *          State badge.
-     */
-    public JFXBadge getBadge() {
-        return badge;
-    }
 }
