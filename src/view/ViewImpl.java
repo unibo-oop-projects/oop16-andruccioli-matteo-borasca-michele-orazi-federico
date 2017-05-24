@@ -441,17 +441,6 @@ public final class ViewImpl implements View {
         gameScreen.getFooterBattleInfo().setMoveButton(true);
     }
 
-    /**
-     * 
-     * Getter for slider current value.
-     * 
-     * @return
-     *          Slider set value.
-     */
-    public int getSliderValue() {
-        return (int) gameScreen.getWorldMap().getChooserSlider().getValue();
-    }
-
     @Override
     public void disableAllComponents(final boolean check) {
         this.disableAllStates(check);
