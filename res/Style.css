@@ -173,6 +173,11 @@
 	-fx-fill: GREY;
 }
 
+.tank-info-lbl {
+	-fx-font-size: 34px;
+	-fx-text-fill: WHITE;
+}
+
 /**--   FooterPlayerInfo  --**/
 
 .hdr-label {
