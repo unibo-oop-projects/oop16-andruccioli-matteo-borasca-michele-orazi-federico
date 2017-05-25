@@ -48,7 +48,9 @@ public class TanksDealer extends Thread {
                 this.view.deployTanks();
                 this.pause();
                 this.view.updateStates();
-                StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
+                if (!StatusManager.getStatusManager().getGameStatus().equals(Status.INITIALIZATION)) {
+                    StatusManager.getStatusManager().setGameStatus(Status.ATTACK);
+                }
                 break;
             default:
         }
