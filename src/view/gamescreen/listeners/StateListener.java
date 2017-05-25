@@ -2,6 +2,7 @@ package view.gamescreen.listeners;
 
 import javafx.event.Event;
 import javafx.event.EventHandler;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
@@ -62,22 +63,23 @@ public class StateListener implements EventHandler<Event> {
             }
         } else 
             if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.ATTACK)) {
-                if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
-                    this.fbi.updateAtkStateName(((State) evt.getSource()).getName());
-                    ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
-                } else {
-                    this.fbi.updateDefStateName(((State) evt.getSource()).getName());
-                    ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
-                }
-                    if (!ViewImpl.getIstance().getFromState().isPresent()) {
-                        ViewImpl.getIstance().setFromState((((State) evt.getSource()).getStateRef()));
+                if (!ViewImpl.getIstance().isMoveButtonVisible()) {
+                    if (getActualPlayer().getStates().contains(((State) evt.getSource()).getStateRef())) {
+                        this.fbi.updateAtkStateName(((State) evt.getSource()).getName());
+                        ViewImpl.getIstance().setAtkState(((State) evt.getSource()).getStateRef());
                     } else {
-                           if (ViewImpl.getIstance().getFromState().get().getNeighbouringStates().contains(((State) evt.getSource()).getStateRef())) {
-                               ViewImpl.getIstance().setToState(((State) evt.getSource()).getStateRef());
-                           } else {
-                               ViewImpl.getIstance().setFromState(((State) evt.getSource()).getStateRef());
-                           }
+                        this.fbi.updateDefStateName(((State) evt.getSource()).getName());
+                        ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
                     }
+                }
+                else 
+                    if (evt.getButton().equals(MouseButton.PRIMARY)) {
+                        ViewImpl.getIstance().setFromState((((State) evt.getSource()).getStateRef()));
+                        this.fbi.updateAtkStateName(((State) evt.getSource()).getName());
+                    } else  if (evt.getButton().equals(MouseButton.SECONDARY)) {
+                               ViewImpl.getIstance().setToState(((State) evt.getSource()).getStateRef());
+                               this.fbi.updateDefStateName(((State) evt.getSource()).getName());
+                           }
             }
     }
     /**
