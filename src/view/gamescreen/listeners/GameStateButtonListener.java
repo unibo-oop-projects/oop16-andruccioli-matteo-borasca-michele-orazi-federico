@@ -36,12 +36,13 @@ public class GameStateButtonListener implements EventHandler<Event> {
         /* If Status = Attack */
         case ATTACK:
             if (!ViewImpl.getIstance().isMoveButtonVisible()) {
+                ((JFXButton) evt.getSource()).setText("End Turn");
                 ViewImpl.getIstance().showTanksMovementDiag();
             } else {
                 ViewImpl.getIstance().moveTanks(false);
                 ViewImpl.getIstance().getController().endTurn();
+                ((JFXButton) evt.getSource()).setText("End Deploy Phase");
             }
-            ((JFXButton) evt.getSource()).setText("End Turn");
             ViewImpl.getIstance().resetView();
             break;
 
