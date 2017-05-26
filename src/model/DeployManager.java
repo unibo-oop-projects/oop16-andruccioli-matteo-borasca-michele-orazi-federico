@@ -98,7 +98,8 @@ public final class DeployManager implements DeployManagerInterface {
         }
         if (from.getPlayer().equals(this.players.getHead()) 
             && to.getPlayer().equals(this.players.getHead())
-            && from.availableTanks() >= nTanks) {
+            && from.availableTanks() >= nTanks
+            && from.getNeighbouringStates().contains(to)) {
             from.moveTanks(to, nTanks);
             if (AimManager.getInstance().checkWin()) {
                 throw new GameOverException(this.players.getHead().getName());
