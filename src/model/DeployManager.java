@@ -57,7 +57,7 @@ public final class DeployManager implements DeployManagerInterface {
         }
         for (final Pair<State, Integer> p : choice) {
             if (!p.getKey().getPlayer().equals(this.players.getHead())) {
-                throw new IllegalArgumentException("Invalid states.");
+                throw new IllegalArgumentException("Cannot deploy tanks in " + p.getKey().getName() + ".");
             }
         }
         String temp = this.players.getHead().getName() + " added: ";
@@ -105,7 +105,7 @@ public final class DeployManager implements DeployManagerInterface {
                 throw new GameOverException(this.players.getHead().getName());
             }
         } else {
-            throw new IllegalArgumentException("Invalid arguments");
+            throw new IllegalArgumentException("Cannot move from " + from + " to " + to + ".");
         }
         Log.getLog().send(this.players.getHead().getName() + " has moved " + nTanks 
                           + " tanks from " + from.getName() + " to " + to.getName() + ".");
