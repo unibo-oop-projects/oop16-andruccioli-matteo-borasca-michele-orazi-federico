@@ -193,7 +193,7 @@ public final class GameLoader {
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
         for (final State state : this.statesSet) {
-            final List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey() == state.getName()).map(e -> e.getValue()).findFirst().get();
+            final List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey().equals(state.getName())).map(e -> e.getValue()).findFirst().get();
             final Set<State> realNeighbors = this.statesSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
             state.addNeighbouringState(realNeighbors);
         }
