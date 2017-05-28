@@ -139,7 +139,6 @@ public final class ViewImpl implements View {
         disableAllStates(true);
         gameScreen.getWorldMap().enablesActivePlayerStates();
         setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
-        Platform.runLater(() -> gameScreen.getFooterPlayerInfo().setRemainingTanks(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy()));
     }
 
     @Override
@@ -374,6 +373,7 @@ public final class ViewImpl implements View {
      */
     public void setTanksToDeploy(final int tanksToDeploy) {
         this.tanksToDeploy = tanksToDeploy;
+        Platform.runLater(() -> gameScreen.getFooterPlayerInfo().setRemainingTanks(tanksToDeploy));
     }
 
     /**
