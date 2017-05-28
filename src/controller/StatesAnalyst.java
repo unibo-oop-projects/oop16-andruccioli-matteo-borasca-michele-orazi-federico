@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.logging.Logger;
+
 import model.Model;
 import model.exceptions.GameOverException;
 import model.state.StateInfo;
@@ -20,6 +22,7 @@ public class StatesAnalyst extends Thread {
     private final StateInfo source;
     private final StateInfo destination;
     private final int tanksNumber;
+    private static final Logger LOGGER = Logger.getLogger(TanksAnalyst.class.getName());
 
     /**
      * Creates a new StatesAnalyst.
@@ -45,6 +48,7 @@ public class StatesAnalyst extends Thread {
 
     @Override
     public void run() {
+        LOGGER.info(this.getName() + " is started.");
         try {
             switch (StatusManager.getStatusManager().getGameStatus()) {
                 case ATTACK: //Control of the movement after a single attack.
@@ -58,11 +62,14 @@ public class StatesAnalyst extends Thread {
                 default:
                     break;
             }
+            LOGGER.info(this.getName() + " is over without exceptions.");
         } catch (IllegalArgumentException e) {
             this.view.revertAction();
             this.view.printError(e.getMessage());
+            LOGGER.info(this.getName() + " is over without IllegalArgumentException.");
         } catch (GameOverException e) {
             this.view.showVictory();
+            LOGGER.info(this.getName() + " is over without GameOverException.");
         }
     }
 
