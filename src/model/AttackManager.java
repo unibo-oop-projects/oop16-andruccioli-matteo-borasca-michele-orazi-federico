@@ -79,7 +79,7 @@ public final class AttackManager implements AttackManagerInterface {
             || (attacker.availableTanks() < nTanks)
             || (nTanks > 3 || nTanks < 1)
             || attacker.availableTanks() == 0) {
-                throw new IllegalArgumentException("Invalid arguments.");
+                throw new IllegalArgumentException("Cannot attack from " + attacker.getName() + " to " + defender.getName() + ".");
         } else {
             reset();
             this.attackingPlayer = attacker.getPlayer();

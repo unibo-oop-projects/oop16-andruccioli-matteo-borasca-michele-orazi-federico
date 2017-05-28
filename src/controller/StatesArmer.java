@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import model.Model;
 import model.exceptions.GameOverException;
 import utils.enumerations.Status;
@@ -13,6 +16,7 @@ public class StatesArmer extends Thread {
 
     private final Model model;
     private final View view;
+    private static final Logger LOGGER = Logger.getLogger(StatesArmer.class.getName());
 
     /**
      * Creates a new StatesArmer.
@@ -25,10 +29,12 @@ public class StatesArmer extends Thread {
         this.model = m;
         this.view = v;
         this.setName("StatesArmer");
+        LOGGER.setLevel(Level.INFO);
     }
 
     @Override
     public void run() {
+        LOGGER.info(this.getName() + " is started.");
         do {
             this.model.getDeployManager().setTanksToDeploy();
             switch (this.model.getActualPlayer().playerType()) {
@@ -41,7 +47,9 @@ public class StatesArmer extends Thread {
                     break;
                 case HUMAN:
                     this.view.deployTanks();
+                    LOGGER.info(this.getName() + " in pause.");
                     this.pause();
+                    LOGGER.info(this.getName() + " is awakened.");
                     this.view.updateStates();
                     break;
                 default:
@@ -53,6 +61,7 @@ public class StatesArmer extends Thread {
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.model.reorganize();
         this.view.deployPhaseFinished();
+        LOGGER.info(this.getName() + " is over.");
     }
 
     private void pause() {

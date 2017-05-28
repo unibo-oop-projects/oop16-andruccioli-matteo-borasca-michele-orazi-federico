@@ -27,8 +27,8 @@ public class DefinedConquerAim extends AbstractRegionAim {
     }
 
     @Override
-    public boolean aimAchieved() {
-        return checkRegions();
+    public boolean evaluateFeaturesAimAchieved() {
+        return true;
     }
 
     @Override

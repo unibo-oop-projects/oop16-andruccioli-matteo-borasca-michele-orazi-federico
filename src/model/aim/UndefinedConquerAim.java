@@ -34,8 +34,8 @@ public class UndefinedConquerAim extends AbstractRegionAim {
     }
 
     @Override
-    public boolean aimAchieved() {
-        return (checkNumRegion() && checkRegions());
+    public boolean evaluateFeaturesAimAchieved() {
+        return checkNumRegion();
     }
 
     @Override
