@@ -16,9 +16,9 @@ import view.ViewImpl;
  */
 public class TanksMovementAfterAttackDiag extends JFXDialog {
 
-    private static final Text TITLE = new Text("Are you going to move tanks?");
+    private static final Text TITLE = new Text("How many tanks you would like to move?");
     private static final JFXSlider BODY = new JFXSlider();
-    private static final JFXButton OK_BUTTON = new JFXButton("Done!");
+    private static final JFXButton OK_BUTTON = new JFXButton("DONE");
     private static final JFXDialogLayout DIAG_CONTENT = new JFXDialogLayout();
 
     /**
@@ -30,6 +30,7 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
         DIAG_CONTENT.setHeading(TITLE);
         DIAG_CONTENT.setBody(BODY);
         DIAG_CONTENT.setActions(OK_BUTTON);
+        OK_BUTTON.getStyleClass().add("dialog-accept");
         this.registerListeners();
         this.settingSlider();
         this.setOverlayClose(false);
@@ -48,6 +49,7 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
       DIAG_CONTENT.setHeading(TITLE);
       DIAG_CONTENT.setBody(BODY);
       DIAG_CONTENT.setActions(OK_BUTTON);
+      OK_BUTTON.getStyleClass().add("dialog-accept");
       this.registerListeners();
       this.settingSlider();
       this.setOverlayClose(false);
