@@ -35,7 +35,7 @@ import utils.enumerations.MapType;
 import view.View;
 
 import utils.CircularListImpl;
-import utils.Log;
+import utils.HistoryLog;
 
 /**
  * 
@@ -97,7 +97,7 @@ public class TestAIAttack {
         AimManager.getInstance().recovery(players);
         BonusCardManager.getInstance().init(this.states);
         AIManager.getInstance().init(players, new HashSet<>());
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
     }
 
     /**

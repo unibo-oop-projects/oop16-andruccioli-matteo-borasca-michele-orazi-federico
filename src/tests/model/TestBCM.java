@@ -29,7 +29,7 @@ import model.state.State;
 import model.state.StateImpl;
 import model.state.StateInfo;
 import utils.CircularList;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -90,7 +90,7 @@ public class TestBCM {
         final BonusCard inf4 = bf.getInfantry(state6);
         final BonusCard inf5 = bf.getInfantry(state6);
         final BonusCard cav4 = bf.getCavalry(state6);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(states);
 
         System.out.println("\n***testInitialization()");
@@ -152,7 +152,7 @@ public class TestBCM {
         int numCardInDeck = NUM_BONUSCARDS;
         int numTayCard = 0;
         int numGgCard = 0;
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         this.states.stream().forEach(s -> tay.addState(s));
         BonusCardManager.getInstance().init(this.states);
 
@@ -210,7 +210,7 @@ public class TestBCM {
     public void testacquireBonusCardMethod() {
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
         final Player gg = new PlayerImpl("Gossip Girl", Color.PURPLE, ControlType.HUMAN, 1);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testacquireBonusCardMethod()");
@@ -253,7 +253,7 @@ public class TestBCM {
     @Test
     public void testTrade() {
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testTrade()");
@@ -468,7 +468,7 @@ public class TestBCM {
      */
     @Test
     public void testBestCombo() {
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().init(this.states);
 
         System.out.println("\n***testBestCombo()");
@@ -684,7 +684,7 @@ public class TestBCM {
         final int numArtilleryCards = 3;
         final int numInfantryCards = 3;
         final int numCavalryCards = 1;
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         BonusCardManager.getInstance().recovery(Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1));
 
         System.out.println("\n***testRecovery()");
@@ -738,7 +738,7 @@ public class TestBCM {
 
         final Player tay = new PlayerImpl("Taylor Swift", Color.RED, ControlType.HUMAN, 100);
         final Player gg = new PlayerImpl("Gossip Girl", Color.PURPLE, ControlType.HUMAN, 1);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         System.out.println("\n***testExceptions()");
 
         // testing init method passing a null list as argument

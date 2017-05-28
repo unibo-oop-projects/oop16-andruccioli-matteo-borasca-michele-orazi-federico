@@ -7,19 +7,19 @@ import view.View;
 /**
  * A logger used to update view console, when a player makes something.
  */
-public final class Log {
+public final class HistoryLog {
 
     private Optional<View> view;
-    private static final Log SINGLETON = new Log(); //NOPMD Motivation: It gives a warning that can't be solved in this case.
+    private static final HistoryLog SINGLETON = new HistoryLog();
 
-    private Log() { }
+    private HistoryLog() { }
 
     /**
      * Gets the Log object.
      * @return
      *        the Log object.
      */
-    public static Log getLog() {
+    public static HistoryLog getLog() {
         return SINGLETON;
     }
 
