@@ -57,8 +57,8 @@ public class TanksMovementAfterAttackDiag extends JFXDialog {
 
     private void registerListeners() {
         OK_BUTTON.setOnMouseClicked(e -> {
-            if ((int) BODY.getValue() - 3 != 0) {
-                ViewImpl.getIstance().getController().tanksToMove((int) BODY.getValue() - ViewImpl.getIstance().getDefState().get().getTanks());
+            if (((int) Math.ceil(BODY.getValue())) - 3 != 0) {
+                ViewImpl.getIstance().getController().tanksToMove(((int) Math.ceil(BODY.getValue())) - ViewImpl.getIstance().getDefState().get().getTanks());
             }
             this.close();
         });

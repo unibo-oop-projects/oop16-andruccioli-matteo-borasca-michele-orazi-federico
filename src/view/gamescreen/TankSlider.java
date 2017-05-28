@@ -24,6 +24,12 @@ public abstract class TankSlider extends JFXSlider {
     }
 
     /**
+     * @return Integer round up value of double obtained using getValue() method.
+     */
+    public int getIntValue() {
+        return (int) Math.ceil(this.getValue());
+    }
+    /**
      * 
      * Set max value on slider.
      * 
