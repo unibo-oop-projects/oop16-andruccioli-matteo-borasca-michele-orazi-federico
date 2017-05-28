@@ -11,6 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import view.dialogs.CloseGameDiag;
+import view.dialogs.CreditDiag;
 import view.mainmenu.handlers.FileChooserHandler;
 
 
@@ -28,7 +29,7 @@ public final class MainMenu extends Application {
     private static final double SPACING = 23;
 
     private static final String MENU_BUTTON_STYLE = "menu-button";
-    private static final String GAMERULES_URL = "http://www.wikihow.com/Play-Risk";
+    private static final String GAMERULES_PATH = "/documentation/Risk!! Rules.pdf";
 
     @Override
     public void start(final Stage stage) {
@@ -59,12 +60,12 @@ public final class MainMenu extends Application {
         final JFXButton gameRules = new JFXButton("Game Rules");
         gameRules.getStyleClass().add(MENU_BUTTON_STYLE);
         gameRules.setOnMouseClicked(e -> {
-            getHostServices().showDocument(GAMERULES_URL);
+            getHostServices().showDocument(getClass().getResource(GAMERULES_PATH).toExternalForm());
         });
 
-        final JFXButton options = new JFXButton("Options");
+        final JFXButton options = new JFXButton("Credits");
         options.getStyleClass().add(MENU_BUTTON_STYLE);
-        options.setOnMouseClicked(e-> { }); //TODO
+        options.setOnMouseClicked(e-> new CreditDiag(mainPane).show()); 
 
         final JFXButton exit = new JFXButton("Exit");
         exit.getStyleClass().add(MENU_BUTTON_STYLE);
