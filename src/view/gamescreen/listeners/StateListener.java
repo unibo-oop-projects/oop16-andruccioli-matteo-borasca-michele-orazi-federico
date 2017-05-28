@@ -71,8 +71,7 @@ public class StateListener implements EventHandler<Event> {
                         this.fbi.updateDefStateName(((State) evt.getSource()).getName());
                         ViewImpl.getIstance().setDefState(((State) evt.getSource()).getStateRef());
                     }
-                }
-                else 
+                } else 
                     if (evt.getButton().equals(MouseButton.PRIMARY)) {
                         ViewImpl.getIstance().setFromState((((State) evt.getSource()).getStateRef()));
                         this.fbi.updateAtkStateName(((State) evt.getSource()).getName());
