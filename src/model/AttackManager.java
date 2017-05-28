@@ -32,10 +32,7 @@ public final class AttackManager implements AttackManagerInterface {
     private boolean getCard;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
-
-    private static class AttackManagerHolder {
-        private static final AttackManager SINGLETON = new AttackManager();
-    }
+    private static final AttackManager SINGLETON = new AttackManager();
 
     private AttackManager() {
         this.lastDiceRoll = new ArrayList<>();
@@ -51,7 +48,7 @@ public final class AttackManager implements AttackManagerInterface {
      * 
      */
     public static AttackManager getInstance() {
-        return AttackManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**

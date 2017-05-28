@@ -39,31 +39,32 @@ import utils.enumerations.MapType;
  * Tests {@link model.Model}.
  */
 public class TestModelImpl {
-
+    //CHECKSTYLE:OFF:checkstyle:magicnumber
     private static final int ASIA_BONUS = 7;
     private static final int EUROPE_NAMERICAS_BONUS = 5;
     private static final int AFRICA_BONUS = 3;
     private static final int SAMERICA_OCEANIA_BONUS = 2;
+    private static final String[] REGIONS_NAMES = {"Asia", "North America", "Europe", "Africa", "South America", "Oceania"};
 
     private final  CircularList<Player> playersList = new CircularListImpl<>(new ArrayList<>(Arrays.asList(new PlayerImpl("Tom Cruise", Color.RED, ControlType.HUMAN, 0),
             new PlayerImpl("Nicolas Cage", Color.RED, ControlType.HUMAN, 0),
             new PlayerImpl("Scarlett Johansson", Color.RED, ControlType.HUMAN, 0),
             new PlayerImpl("Ian McKellen", Color.RED, ControlType.HUMAN, 0),
             new PlayerImpl("Emma Watson", Color.RED, ControlType.HUMAN, 0))));
-    private final Set<Region> regionsSet = new HashSet<>(Arrays.asList(new RegionImpl("Asia", ASIA_BONUS),
-            new RegionImpl("North America", EUROPE_NAMERICAS_BONUS),
-            new RegionImpl("Europe", EUROPE_NAMERICAS_BONUS),
-            new RegionImpl("Africa", AFRICA_BONUS),
-            new RegionImpl("South America", SAMERICA_OCEANIA_BONUS),
-            new RegionImpl("Oceania", SAMERICA_OCEANIA_BONUS)));
-    private final Set<State> statesSet = new HashSet<>(Arrays.asList(new StateImpl("Nottingham", this.regionsSet.stream().filter(e -> e.getName().equals("Oceania")).findFirst().get()),
-            new StateImpl("Gotham city", this.regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get()),
-            new StateImpl("Cloud City", this.regionsSet.stream().filter(e -> e.getName().equals("Africa")).findFirst().get()),
-            new StateImpl("Zootropolis", this.regionsSet.stream().filter(e -> e.getName().equals("South America")).findFirst().get()),
-            new StateImpl("Hill Valley", this.regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get()),
-            new StateImpl("Hogsmeade", this.regionsSet.stream().filter(e -> e.getName().equals("Europe")).findFirst().get()),
-            new StateImpl("Toontown", this.regionsSet.stream().filter(e -> e.getName().equals("Asia")).findFirst().get()),
-            new StateImpl("Springfield", this.regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get())));
+    private final Set<Region> regionsSet = new HashSet<>(Arrays.asList(new RegionImpl(REGIONS_NAMES[0], ASIA_BONUS),
+            new RegionImpl(REGIONS_NAMES[1], EUROPE_NAMERICAS_BONUS),
+            new RegionImpl(REGIONS_NAMES[2], EUROPE_NAMERICAS_BONUS),
+            new RegionImpl(REGIONS_NAMES[3], AFRICA_BONUS),
+            new RegionImpl(REGIONS_NAMES[4], SAMERICA_OCEANIA_BONUS),
+            new RegionImpl(REGIONS_NAMES[5], SAMERICA_OCEANIA_BONUS)));
+    private final Set<State> statesSet = new HashSet<>(Arrays.asList(new StateImpl("Nottingham", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[5])).findFirst().get()),
+            new StateImpl("Gotham city", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get()),
+            new StateImpl("Cloud City", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[3])).findFirst().get()),
+            new StateImpl("Zootropolis", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[4])).findFirst().get()),
+            new StateImpl("Hill Valley", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get()),
+            new StateImpl("Hogsmeade", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[2])).findFirst().get()),
+            new StateImpl("Toontown", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[0])).findFirst().get()),
+            new StateImpl("Springfield", this.regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get())));
 
     /**
      * Tests {@link model.Model#getPlayers()} and {@link model.Model#getStates()} methods.

@@ -11,7 +11,6 @@ import model.aim.DestroyAim;
 import model.player.Player;
 import model.region.Region;
 import utils.CircularList;
-import utils.Log;
 import utils.enumerations.Color;
 
 /**
@@ -25,6 +24,7 @@ public final class AimManager {
     private CircularList<Player> players;
     private boolean initCalled;
     private AimFactory af;
+    private static final AimManager SINGLETON = new AimManager();
 
     /**
      * 
@@ -32,10 +32,6 @@ public final class AimManager {
      */
     public boolean isInitCalled() {
         return initCalled;
-    }
-
-    private static class AimManagerHolder {
-        private static final AimManager SINGLETON = new AimManager();
     }
 
     private AimManager() {
@@ -48,7 +44,7 @@ public final class AimManager {
      * 
      */
     public static AimManager getInstance() {
-        return AimManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**
@@ -59,7 +55,6 @@ public final class AimManager {
     private void assignAim() {
         for (final Player p : this.players) {
             p.setAim(this.af.assignAim(p));
-//            Log.getLog().send("aim assigned to " + p.getName());
         }
     }
 
@@ -79,7 +74,6 @@ public final class AimManager {
             for (final Player p : this.players) {
                 if (p.getAim() instanceof DestroyAim && !assigned.contains(((DestroyAim) p.getAim()).getEnemy())) {
                     ((DestroyAim) p.getAim()).switchAim();
-//                    Log.getLog().send(p.getName() + "'s aim switched");
                 }
             }
         }

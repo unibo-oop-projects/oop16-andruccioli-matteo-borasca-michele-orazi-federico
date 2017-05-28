@@ -20,10 +20,7 @@ public final class DeployManager implements DeployManagerInterface {
     private CircularList<Player> players;
     private boolean initialized;
     private boolean phaseFinished;
-
-    private static class DeployManagerHolder {
-        private static final DeployManager SINGLETON = new DeployManager();
-    }
+    private static final DeployManager SINGLETON = new DeployManager();
 
     private DeployManager() {
         this.initialized = false;
@@ -33,7 +30,7 @@ public final class DeployManager implements DeployManagerInterface {
      * @return The instance of the DeployManager.
      */
     public static DeployManager getInstance() {
-        return DeployManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**

@@ -29,10 +29,7 @@ public final class ControllerImpl implements Controller {
     private Optional<Model> model;
     private Optional<View> view;
     private final Semaphore sem;
-
-    private static class LazyController {
-        private static final ControllerImpl SINGLETON = new ControllerImpl();
-    }
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
 
     private ControllerImpl() {
         this.sem = new Semaphore(0);
@@ -45,7 +42,7 @@ public final class ControllerImpl implements Controller {
      * @return the singleton object.
      */
     public static ControllerImpl getController() {
-        return LazyController.SINGLETON;
+        return SINGLETON;
     }
 
     @Override

@@ -10,10 +10,7 @@ import view.View;
 public final class Log {
 
     private Optional<View> view;
-
-    private static class LazyHolder {
-        private static final Log SINGLETON = new Log();
-    }
+    private static final Log SINGLETON = new Log(); //NOPMD Motivation: It gives a warning that can't be solved in this case.
 
     private Log() { }
 
@@ -23,7 +20,7 @@ public final class Log {
      *        the Log object.
      */
     public static Log getLog() {
-        return LazyHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**

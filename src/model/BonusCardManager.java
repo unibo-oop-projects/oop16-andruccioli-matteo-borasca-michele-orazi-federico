@@ -47,6 +47,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
     private boolean initCalled;
     private final BonusFactory bf;
     private final Random random;
+    private static final BonusCardManager SINGLETON = new BonusCardManager();
 
     /**
      * 
@@ -55,10 +56,6 @@ public final class BonusCardManager implements BonusCardManagerInterface {
      */
     public List<BonusCard> getDeck() {
         return new LinkedList<>(this.bonusCardDeck);
-    }
-
-    private static class BonusCardManagerHolder {
-        private static final BonusCardManager SINGLETON = new BonusCardManager();
     }
 
     private BonusCardManager() {
@@ -75,7 +72,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
      * 
      */
     public static BonusCardManager getInstance() {
-        return BonusCardManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     private void fillDeck() {
