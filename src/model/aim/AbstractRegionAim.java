@@ -39,7 +39,16 @@ public abstract class AbstractRegionAim implements Aim {
     }
 
     @Override
-    public abstract boolean aimAchieved();
+    public boolean aimAchieved() {
+        return (checkRegions() && evaluateFeaturesAimAchieved());
+    }
+
+    /**
+     * 
+     * @return whether or not the player have satisfied particular requirements of his aim.
+     *
+     */
+    public abstract boolean evaluateFeaturesAimAchieved();
 
     /**
      * 
