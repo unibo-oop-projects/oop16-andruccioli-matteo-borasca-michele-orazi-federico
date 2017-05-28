@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import model.Model;
 import model.exceptions.GameOverException;
 import utils.enumerations.Status;
@@ -16,6 +19,7 @@ public class BattleManager extends Thread {
     private final View view;
     private static final int NORMAL_WAITING_TIME = 2000;
     private static final int ONLY_AI_WAITING_TIME = 50;
+    private static final Logger LOGGER = Logger.getLogger(BattleManager.class.getName());
 
     /**
      * Creates a new BattleManager.
@@ -28,10 +32,12 @@ public class BattleManager extends Thread {
         this.model = m;
         this.view = v;
         this.setName("BattleManager");
+        LOGGER.setLevel(Level.INFO);
     }
 
     @Override
     public void run() {
+        LOGGER.info(this.getName() + " is started.");
         try {
             switch (this.model.getActualPlayer().playerType()) {
                 case AI:
@@ -62,8 +68,10 @@ public class BattleManager extends Thread {
                     break;
                 default:
             }
+            LOGGER.info(this.getName() + " is over. Without exceptions");
         } catch (GameOverException e) {
             this.view.showVictory();
+            LOGGER.info(this.getName() + " is over catching a GameOverException.");
         } catch (InterruptedException e) { }
     }
 
