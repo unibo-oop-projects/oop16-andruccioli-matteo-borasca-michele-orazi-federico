@@ -20,7 +20,6 @@ import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundPosition;
 import javafx.scene.layout.BackgroundRepeat;
 import javafx.scene.layout.BackgroundSize;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
@@ -111,11 +110,9 @@ public class WorldMap extends StackPane {
         worldMap.getTransforms().add(new Scale(WIDTH / worldMapContainer.getLayoutBounds().getWidth(), (HEIGHT) / worldMapContainer.getLayoutBounds().getHeight(), 0, 0));
         worldMapContainer.resize(WIDTH, HEIGHT);
 
-        final HBox gameStateBtnContainer = new HBox();
         gameStateBtn.setOnMouseClicked(new GameStateButtonListener());
         gameStateBtn.getStyleClass().add(GSBTN_STYLE);
-        gameStateBtnContainer.getChildren().add(gameStateBtn);
-        gameStateBtnContainer.setAlignment(Pos.TOP_CENTER);
+        gameStateBtn.setAlignment(Pos.TOP_CENTER);
 
         txt.setMinWidth(WIDTH);
         txt.setFont(new Font(LBL_FONT_SIZE));
@@ -123,10 +120,10 @@ public class WorldMap extends StackPane {
         txt.setAlignment(Pos.CENTER);
         txt.setVisible(false);
 
-        this.getChildren().addAll(gameStateBtnContainer, worldMapContainer, tcSlider, tmSlider, txt);
+        this.getChildren().addAll(worldMapContainer, gameStateBtn, tcSlider, tmSlider, txt);
         WorldMap.setAlignment(tcSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(tmSlider, Pos.BOTTOM_CENTER);
-        WorldMap.setAlignment(gameStateBtnContainer, Pos.TOP_CENTER);
+        WorldMap.setAlignment(gameStateBtn, Pos.TOP_CENTER);
         WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
 
         txt.setLayoutY(tcSlider.getHeight());

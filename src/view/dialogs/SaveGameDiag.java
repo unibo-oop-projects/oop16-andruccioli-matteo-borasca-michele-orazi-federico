@@ -21,7 +21,7 @@ public class SaveGameDiag extends JFXDialog {
 
     private static final Text TITLE = new Text("Save Game?");
     private static final JFXTextField BODY = new JFXTextField("Insert a valid name.");
-    private static final JFXButton OK_BUTTON = new JFXButton("Done!");
+    private static final JFXButton OK_BUTTON = new JFXButton("DONE");
     private static final JFXDialogLayout DIAG_CONTENT = new JFXDialogLayout();
 
     /**
@@ -37,6 +37,7 @@ public class SaveGameDiag extends JFXDialog {
       DIAG_CONTENT.setHeading(TITLE);
       DIAG_CONTENT.setBody(BODY);
       DIAG_CONTENT.setActions(OK_BUTTON);
+      OK_BUTTON.getStyleClass().add("dialog-accept");
       this.registerListeners();
     }
 

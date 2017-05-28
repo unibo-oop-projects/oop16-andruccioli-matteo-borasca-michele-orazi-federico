@@ -3,10 +3,16 @@ package view.gamescreen;
 import com.jfoenix.controls.JFXButton;
 
 import javafx.application.Platform;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import view.ViewImpl;
 /**
@@ -18,8 +24,9 @@ import view.ViewImpl;
  */
 public class VictoryScreen extends Scene {
 
-    private static final String VICTORY_MSG = "Congratulations" + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!";
+    private static final Label VICTORY_MSG = new Label("Congratulations " + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!");
     private static final double SPACING = 15;
+    private static final double INSETS = 7;
 
     /**
      * 
@@ -27,11 +34,23 @@ public class VictoryScreen extends Scene {
      * 
      */
     public VictoryScreen() {
-        super(new BorderPane(new Label(VICTORY_MSG)));
+        super(new BorderPane());
 
+        /* Main Window */
+        final VBox mainPane = new VBox();
+        final ImageView victoryImg = new ImageView(getClass().getResource("/images/victory.png").toExternalForm());
+        VICTORY_MSG.setFont(new Font(32));
+        mainPane.setAlignment(Pos.TOP_CENTER);
+
+        /* Footer Area */
         final HBox buttonsContainer = new HBox(SPACING);
         final JFXButton toMainMenu = new JFXButton("To Main Menu");
         final JFXButton exit = new JFXButton("Exit");
+        toMainMenu.setMaxWidth(Double.MAX_VALUE);
+        exit.setMaxWidth(Double.MAX_VALUE);
+        buttonsContainer.setPadding(new Insets(INSETS));
+        toMainMenu.getStyleClass().add("victory-btn");
+        exit.getStyleClass().add("victory-btn");
 
         toMainMenu.setOnMouseClicked(e -> {
             ((Stage) ((JFXButton) e.getSource()).getScene().getWindow()).close();
@@ -47,7 +66,13 @@ public class VictoryScreen extends Scene {
             System.exit(0);
         });
 
+        HBox.setHgrow(toMainMenu, Priority.ALWAYS);
+        HBox.setHgrow(exit, Priority.ALWAYS);
+        mainPane.getChildren().addAll(victoryImg, VICTORY_MSG);
         buttonsContainer.getChildren().addAll(toMainMenu, exit);
-       ((BorderPane) getRoot()).setBottom(buttonsContainer);
+        ((BorderPane) getRoot()).setCenter(mainPane);
+        ((BorderPane) getRoot()).setBottom(buttonsContainer);
+
+        this.getStylesheets().add("/Style.css");
     }
 }

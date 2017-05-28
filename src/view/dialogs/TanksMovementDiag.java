@@ -18,9 +18,11 @@ public class TanksMovementDiag extends JFXDialog {
 
     private static final Text TITLE = new Text("Are you going to move tanks?");
     private static final Text BODY = new Text("Would you want to move tanks?");
-    private static final JFXButton OK_BUTTON = new JFXButton("Yes!");
-    private static final JFXButton NO_BUTTON = new JFXButton("Nope!");
+    private static final JFXButton OK_BUTTON = new JFXButton("YES");
+    private static final JFXButton NO_BUTTON = new JFXButton("NO");
     private static final JFXDialogLayout DIAG_CONTENT = new JFXDialogLayout();
+    private static final String BUTTON_STYLE = "dialog-accept";
+
 
     /**
      * 
@@ -31,6 +33,9 @@ public class TanksMovementDiag extends JFXDialog {
         DIAG_CONTENT.setHeading(TITLE);
         DIAG_CONTENT.setBody(BODY);
         DIAG_CONTENT.setActions(OK_BUTTON, NO_BUTTON);
+        OK_BUTTON.getStyleClass().add(BUTTON_STYLE);
+        NO_BUTTON.getStyleClass().add(BUTTON_STYLE);
+        this.setOverlayClose(false);
         this.registerListeners(); 
     }
 
@@ -47,6 +52,8 @@ public class TanksMovementDiag extends JFXDialog {
       DIAG_CONTENT.setHeading(TITLE);
       DIAG_CONTENT.setBody(BODY);
       DIAG_CONTENT.setActions(OK_BUTTON, NO_BUTTON);
+      OK_BUTTON.getStyleClass().add(BUTTON_STYLE);
+      NO_BUTTON.getStyleClass().add(BUTTON_STYLE);
       this.setOverlayClose(false);
       this.registerListeners();
     }
