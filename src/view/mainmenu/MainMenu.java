@@ -1,5 +1,12 @@
 package view.mainmenu;
 
+import java.awt.Desktop;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+
 import com.jfoenix.controls.JFXButton;
 
 import javafx.application.Application;
@@ -29,7 +36,7 @@ public final class MainMenu extends Application {
     private static final double SPACING = 23;
 
     private static final String MENU_BUTTON_STYLE = "menu-button";
-    private static final String GAMERULES_PATH = "/documentation/Risk!! Rules.pdf";
+    private static final String GAMERULES_PATH = "/documentation/Risk!!Rules.pdf";
 
     @Override
     public void start(final Stage stage) {
@@ -60,8 +67,17 @@ public final class MainMenu extends Application {
         final JFXButton gameRules = new JFXButton("Game Rules");
         gameRules.getStyleClass().add(MENU_BUTTON_STYLE);
         gameRules.setOnMouseClicked(e -> {
-            getHostServices().showDocument(getClass().getResource(GAMERULES_PATH).toExternalForm());
+            try {
+                final File temp = File.createTempFile("manual", ".pdf");
+                temp.deleteOnExit();
+                Files.copy(getClass().getResourceAsStream(GAMERULES_PATH), Paths.get(temp.toURI()), StandardCopyOption.REPLACE_EXISTING);
+                Desktop.getDesktop().open(temp);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+
         });
+
 
         final JFXButton options = new JFXButton("Credits");
         options.getStyleClass().add(MENU_BUTTON_STYLE);
