@@ -10,14 +10,14 @@ import javafx.util.Pair;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.MapType;
 import view.View;
 
 /**
- * Test of {@link Log}. 
+ * Test of {@link HistoryLog}. 
  */
-public class TestLog {
+public class TestHistoryLog {
 
     private static final int MODIFIED_A = 5;
     private static final int MODIFIED_B = 6;
@@ -31,9 +31,9 @@ public class TestLog {
         try {
             m.modify(MODIFIED_A, MODIFIED_B);
         } catch (Exception e) {
-            System.out.println("Exception launched: " + e.getMessage());
+            System.out.println("Exception catched: " + e);
         }
-        Log.getLog().registerView(view);
+        HistoryLog.getLog().registerView(view);
         m.modify(MODIFIED_A, MODIFIED_B);
     }
 
@@ -48,7 +48,7 @@ public class TestLog {
         }
 
         public void modify(final int a, final int b) {
-            Log.getLog().send("Modifies: a: " + this.a + " -> " + a + " | b: " + this.b + " -> " + b);
+            HistoryLog.getLog().send("Modifies: a: " + this.a + " -> " + a + " | b: " + this.b + " -> " + b);
             this.a = a;
             this.b = b;
         }

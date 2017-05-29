@@ -7,7 +7,7 @@ import model.player.Player;
 import model.region.Region;
 import model.state.State;
 import utils.CircularList;
-import utils.Log;
+import utils.HistoryLog;
 
 /**
  * 
@@ -20,10 +20,7 @@ public final class DeployManager implements DeployManagerInterface {
     private CircularList<Player> players;
     private boolean initialized;
     private boolean phaseFinished;
-
-    private static class DeployManagerHolder {
-        private static final DeployManager SINGLETON = new DeployManager();
-    }
+    private static final DeployManager SINGLETON = new DeployManager();
 
     private DeployManager() {
         this.initialized = false;
@@ -33,7 +30,7 @@ public final class DeployManager implements DeployManagerInterface {
      * @return The instance of the DeployManager.
      */
     public static DeployManager getInstance() {
-        return DeployManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**
@@ -65,7 +62,7 @@ public final class DeployManager implements DeployManagerInterface {
             p.getKey().addTanks(p.getValue());
             temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
         }
-        Log.getLog().send(temp);
+        HistoryLog.getLog().send(temp);
         this.players.getHead().resetTanksToDeploy();
         if (AimManager.getInstance().checkWin()) {
             throw new GameOverException(this.players.getHead().getName());
@@ -107,7 +104,7 @@ public final class DeployManager implements DeployManagerInterface {
         } else {
             throw new IllegalArgumentException("Cannot move from " + from + " to " + to + ".");
         }
-        Log.getLog().send(this.players.getHead().getName() + " has moved " + nTanks 
+        HistoryLog.getLog().send(this.players.getHead().getName() + " has moved " + nTanks 
                           + " tanks from " + from.getName() + " to " + to.getName() + ".");
     }
 
@@ -130,7 +127,7 @@ public final class DeployManager implements DeployManagerInterface {
         } else {
             evaluateTanks();
         }
-        Log.getLog().send(this.players.getHead().getName() + " has " + this.players.getHead().getTanksToDeploy() 
+        HistoryLog.getLog().send(this.players.getHead().getName() + " has " + this.players.getHead().getTanksToDeploy() 
                           + " tanks to deploy this turn.");
     }
 

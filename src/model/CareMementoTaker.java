@@ -8,10 +8,7 @@ package model;
 public final class CareMementoTaker {
 
     private ModelMemento memento;
-
-    private static class CareMementoTakerHolder {
-        private static final CareMementoTaker SINGLETON = new CareMementoTaker();
-    }
+    private static final CareMementoTaker SINGLETON = new CareMementoTaker();
 
     private CareMementoTaker() {
     }
@@ -21,7 +18,7 @@ public final class CareMementoTaker {
      * @return The instance of CareMementoTaker.
      */
     public static CareMementoTaker getInstance() {
-        return CareMementoTakerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**

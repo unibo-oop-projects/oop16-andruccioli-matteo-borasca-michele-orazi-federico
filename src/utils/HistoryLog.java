@@ -7,23 +7,20 @@ import view.View;
 /**
  * A logger used to update view console, when a player makes something.
  */
-public final class Log {
+public final class HistoryLog {
 
     private Optional<View> view;
+    private static final HistoryLog SINGLETON = new HistoryLog();
 
-    private static class LazyHolder {
-        private static final Log SINGLETON = new Log();
-    }
-
-    private Log() { }
+    private HistoryLog() { }
 
     /**
      * Gets the Log object.
      * @return
      *        the Log object.
      */
-    public static Log getLog() {
-        return LazyHolder.SINGLETON;
+    public static HistoryLog getLog() {
+        return SINGLETON;
     }
 
     /**

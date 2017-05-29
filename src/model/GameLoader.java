@@ -138,8 +138,8 @@ public final class GameLoader {
 
         this.playersList = Optional.of(this.initializePlayerList(playersInfo));
         this.statesAssignement();
-//        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(BASIC_TANKS_NUMBER - (this.playersList.get().size() - MIN_PLAYER_NUMBER) * TANKS_TO_DECREASE));
-        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(1));
+        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(BASIC_TANKS_NUMBER - (this.playersList.get().size() - MIN_PLAYER_NUMBER) * TANKS_TO_DECREASE));
+//        this.playersList.get().stream().forEach(e -> e.setTotalTanksToDeploy(1)); //Test mode
         this.initializeManagers();
         AimManager.getInstance().init(info.subList(0, DEFINED_REGION_TO), info.subList(DEFINED_REGION_TO, UNDEFINED_REGION_TO), 
                 mapType.getDefTargetNum(), mapType.getUndefTargetNum(), this.playersList.get());
@@ -193,7 +193,7 @@ public final class GameLoader {
 
     private void addNeighborStates(final Map<String, List<String>> stateNeighbor) {
         for (final State state : this.statesSet) {
-            final List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey() == state.getName()).map(e -> e.getValue()).findFirst().get();
+            final List<String> neighborsName = stateNeighbor.entrySet().stream().filter(e -> e.getKey().equals(state.getName())).map(e -> e.getValue()).findFirst().get();
             final Set<State> realNeighbors = this.statesSet.stream().filter(st -> neighborsName.contains(st.getName())).collect(Collectors.toSet());
             state.addNeighbouringState(realNeighbors);
         }

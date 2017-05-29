@@ -14,7 +14,7 @@ import model.GameLoader;
 import model.Model;
 import model.bonus.BonusCard;
 import model.state.StateInfo;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -29,10 +29,7 @@ public final class ControllerImpl implements Controller {
     private Optional<Model> model;
     private Optional<View> view;
     private final Semaphore sem;
-
-    private static class LazyController {
-        private static final ControllerImpl SINGLETON = new ControllerImpl();
-    }
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
 
     private ControllerImpl() {
         this.sem = new Semaphore(0);
@@ -45,7 +42,7 @@ public final class ControllerImpl implements Controller {
      * @return the singleton object.
      */
     public static ControllerImpl getController() {
-        return LazyController.SINGLETON;
+        return SINGLETON;
     }
 
     @Override
@@ -66,7 +63,7 @@ public final class ControllerImpl implements Controller {
     public void initialization(final List<Triple<String, Color, ControlType>> playersInfo, final MapType mapType) {
         Objects.requireNonNull(playersInfo, "NullPointerException, playersInfo required non-null.");
         Objects.requireNonNull(mapType, "NullPointerException, mapType required non-null.");
-        Log.getLog().registerView(this.view.get());
+        HistoryLog.getLog().registerView(this.view.get());
         try {
             this.registerModel(GameLoader.getGameLoader().initGame(playersInfo, mapType));
         } catch (IOException e) {
@@ -126,7 +123,7 @@ public final class ControllerImpl implements Controller {
     @Override
     public void loadGameFromFile(final File fileName) {
         Objects.requireNonNull(fileName, "NullPointerException, fileName required non-null.");
-        Log.getLog().registerView(this.view.get());
+        HistoryLog.getLog().registerView(this.view.get());
         this.registerModel(GameLoader.getGameLoader().loadGame(fileName));
         StatusManager.getStatusManager().setGameStatus(Status.DEPLOYMENT);
         this.view.get().setGameList(this.model.get().getPlayers(), this.model.get().getStates(), Optional.of(this.model.get().getMap()));

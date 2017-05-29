@@ -29,7 +29,7 @@ import model.state.StateImpl;
 import model.state.StateInfo;
 import utils.CircularList;
 import utils.CircularListImpl;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -85,7 +85,7 @@ public class TestAimManager {
                 Arrays.asList(undefinedSet0, undefinedSet1));
 
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         AimManager.getInstance().init(definedAvailableRegion, undefinedAvailableRegion, DEFAULT_STATES,
                 DEFAULT_STATES_GARRISON, cPList);
         cPList.stream().forEach(p -> assertNotNull(p.getAim()));
@@ -128,7 +128,7 @@ public class TestAimManager {
         final List<Set<Region>> undefinedAvailableRegion = new LinkedList<>(
                 Arrays.asList(undefinedSet0, undefinedSet1));
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().init(null, undefinedAvailableRegion, DEFAULT_STATES, DEFAULT_STATES_GARRISON,
                     cPList);
@@ -216,7 +216,7 @@ public class TestAimManager {
     @Test
     public void testRecovery() {
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().recovery(null);
             fail("call recovery passing null list should raise an exception!");
@@ -258,7 +258,7 @@ public class TestAimManager {
         final CircularList<Player> cPList = new CircularListImpl<>(pList);
         final State state0 = new StateImpl("State0", this.reg0);
         final State state1 = new StateImpl("State1", this.reg0);
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         try {
             AimManager.getInstance().checkWin();
             fail("call checkWin() without having initialized the istance of AimManager should raise an exception!");
@@ -289,7 +289,7 @@ public class TestAimManager {
         final State state1 = new StateImpl("State1", this.reg0);
         final State state2 = new StateImpl("State2", this.reg0);
 
-        Log.getLog().registerView(this.dummyView);
+        HistoryLog.getLog().registerView(this.dummyView);
         definedSet0.addAll(Arrays.asList(reg0, reg1));
         definedSet1.addAll(Arrays.asList(reg0, reg2));
         definedSet2.addAll(Arrays.asList(reg0, reg3));

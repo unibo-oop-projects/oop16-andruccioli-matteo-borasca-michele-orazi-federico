@@ -39,10 +39,7 @@ public final class AIManager implements AIManagerInterface {
     private static final double ATTACK_RATIO = 2.75;
     private static final int MINIMUM_TANK_NUM = 1;
     private static final int MAXIMUM_TANK_NUM = 3;
-
-    private static class AIManagerHolder {
-        private static final AIManager SINGLETON = new AIManager();
-    }
+    private static final AIManager SINGLETON = new AIManager();
 
     private AIManager() {
     }
@@ -53,7 +50,7 @@ public final class AIManager implements AIManagerInterface {
      * 
      */
     public static AIManager getInstance() {
-        return AIManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**

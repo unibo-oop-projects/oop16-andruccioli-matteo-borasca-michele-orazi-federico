@@ -22,7 +22,7 @@ import model.state.StateImpl;
 import model.state.StateInfo;
 import utils.CircularList;
 import utils.CircularListImpl;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -126,7 +126,7 @@ public class TestFactory {
         final List<Set<Region>> undefined = new ArrayList<>();
         undefined.add(this.regions);
         AimManager.getInstance().init(defined, undefined, 3, DOUBLE_GARRISON_AIM, this.players);
-        Log.getLog().registerView(new View() {
+        HistoryLog.getLog().registerView(new View() {
 
             @Override
             public void updateStates() {

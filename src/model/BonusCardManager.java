@@ -21,7 +21,7 @@ import model.bonus.BonusFactoryImpl;
 import model.bonus.StateBonusCard;
 import model.player.Player;
 import model.state.State;
-import utils.Log;
+import utils.HistoryLog;
 
 /**
  * 
@@ -47,6 +47,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
     private boolean initCalled;
     private final BonusFactory bf;
     private final Random random;
+    private static final BonusCardManager SINGLETON = new BonusCardManager();
 
     /**
      * 
@@ -55,10 +56,6 @@ public final class BonusCardManager implements BonusCardManagerInterface {
      */
     public List<BonusCard> getDeck() {
         return new LinkedList<>(this.bonusCardDeck);
-    }
-
-    private static class BonusCardManagerHolder {
-        private static final BonusCardManager SINGLETON = new BonusCardManager();
     }
 
     private BonusCardManager() {
@@ -75,7 +72,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
      * 
      */
     public static BonusCardManager getInstance() {
-        return BonusCardManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     private void fillDeck() {
@@ -201,7 +198,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
         initCheck();
         if (!this.bonusCardDeck.isEmpty()) {
             player.addBonusCard(getRandomBonusCard());
-            Log.getLog().send("A new BonusCard assigned to " + player.getName());
+            HistoryLog.getLog().send("A new BonusCard assigned to " + player.getName());
         }
     }
 
@@ -237,7 +234,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
                   s = s.concat(bc.toString() + " "); 
               }
 
-              Log.getLog().send(s + "for "
+              HistoryLog.getLog().send(s + "for "
               + (this.basicBonusAssociation.get(tmp)
               + calculateStateTanks(player, combo)) + " tanks");
 
@@ -474,7 +471,7 @@ public final class BonusCardManager implements BonusCardManagerInterface {
             final int lenght = defeated.getBonusCardsList().size();
             conqueror.addBonusCardCollection(defeated.getBonusCardsList());
             defeated.removeAllBonusCard();
-            Log.getLog().send(conqueror.getName() + " received " + lenght + " BonusCards from " + defeated.getName());
+            HistoryLog.getLog().send(conqueror.getName() + " received " + lenght + " BonusCards from " + defeated.getName());
         }
     }
 

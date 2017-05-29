@@ -50,6 +50,7 @@ public final class TestGameLoader {
     private static final int SAMERICA_OCEANIA_BONUS = 2;
     private static final int UNDEFINED_AVAILEABLE_REGIONS = 18;
     private static final int DEFINED_AVAILEABLE_REGIONS = 24;
+    private static final String[] REGIONS_NAMES = {"Asia", "North America", "Europe", "Africa", "South America", "Oceania"};
 
     private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
             new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
@@ -126,7 +127,7 @@ public final class TestGameLoader {
                     "Madagascar", "South Africa", "East Africa", "Congo", "North Africa", "Egypt", "Greenland", "Western United States", 
                     "Eastern United States", "Central America", "Quebec", "Alberta", "Northwest Territory", "Ontario", "Alaska", "Peru",
                     "Argentina", "Venezuela", "Brazil"));
-            regionsNames.addAll(Arrays.asList("Asia", "North America", "Europe", "Africa", "South America", "Oceania"));
+            regionsNames.addAll(Arrays.asList(REGIONS_NAMES));
             regionsBonus.addAll(Arrays.asList(ASIA_BONUS, EUROPE_NAMERICAS_BONUS, AFRICA_BONUS, SAMERICA_OCEANIA_BONUS));
             model.getStates().forEach(s -> assertTrue("Incorrect creation of States list: incoherence with names", statesNames.contains(s.getName())));
             model.getStates().forEach(s -> assertSame("Incorrect creation of States list: initial tanks not initialized", s.getTanks(), 1));
@@ -158,24 +159,25 @@ public final class TestGameLoader {
     /**
      * Tests the {@link model.GameLoader#loadGame(String)} method.
      */
-    @Test
+    //CHECKSTYLE:OFF:checkstyle:magicnumber 
+    @Test 
     public void testLoadGame() {
         final Set<Region> regionsSet = new HashSet<>();
-        regionsSet.add(new RegionImpl("Asia", ASIA_BONUS));
-        regionsSet.add(new RegionImpl("North America", EUROPE_NAMERICAS_BONUS));
-        regionsSet.add(new RegionImpl("Europe", EUROPE_NAMERICAS_BONUS));
-        regionsSet.add(new RegionImpl("Africa", AFRICA_BONUS));
-        regionsSet.add(new RegionImpl("South America", SAMERICA_OCEANIA_BONUS));
-        regionsSet.add(new RegionImpl("Oceania", SAMERICA_OCEANIA_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[0], ASIA_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[1], EUROPE_NAMERICAS_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[2], EUROPE_NAMERICAS_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[3], AFRICA_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[4], SAMERICA_OCEANIA_BONUS));
+        regionsSet.add(new RegionImpl(REGIONS_NAMES[5], SAMERICA_OCEANIA_BONUS));
         final Set<State> statesSet = new HashSet<>();
-        statesSet.add(new StateImpl("Nottingham", regionsSet.stream().filter(e -> e.getName().equals("Oceania")).findFirst().get()));
-        statesSet.add(new StateImpl("Gotham city", regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get()));
-        statesSet.add(new StateImpl("Cloud City", regionsSet.stream().filter(e -> e.getName().equals("Africa")).findFirst().get()));
-        statesSet.add(new StateImpl("Zootropolis", regionsSet.stream().filter(e -> e.getName().equals("South America")).findFirst().get()));
-        statesSet.add(new StateImpl("Hill Valley", regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get()));
-        statesSet.add(new StateImpl("Hogsmeade", regionsSet.stream().filter(e -> e.getName().equals("Europe")).findFirst().get()));
-        statesSet.add(new StateImpl("Toontown", regionsSet.stream().filter(e -> e.getName().equals("Asia")).findFirst().get()));
-        statesSet.add(new StateImpl("Springfield", regionsSet.stream().filter(e -> e.getName().equals("North America")).findFirst().get()));
+        statesSet.add(new StateImpl("Nottingham", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[5])).findFirst().get()));
+        statesSet.add(new StateImpl("Gotham city", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get()));
+        statesSet.add(new StateImpl("Cloud City", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[3])).findFirst().get()));
+        statesSet.add(new StateImpl("Zootropolis", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[4])).findFirst().get()));
+        statesSet.add(new StateImpl("Hill Valley", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get()));
+        statesSet.add(new StateImpl("Hogsmeade", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[2])).findFirst().get()));
+        statesSet.add(new StateImpl("Toontown", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[0])).findFirst().get()));
+        statesSet.add(new StateImpl("Springfield", regionsSet.stream().filter(e -> e.getName().equals(REGIONS_NAMES[1])).findFirst().get()));
         final List<Player> players = new ArrayList<>();
         players.add(new PlayerImpl("Tom Cruise", Color.RED, ControlType.HUMAN, 0));
         players.add(new PlayerImpl("Nicolas Cage", Color.RED, ControlType.HUMAN, 0));

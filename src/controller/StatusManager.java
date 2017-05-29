@@ -9,10 +9,7 @@ import utils.enumerations.Status;
 public final class StatusManager {
 
     private Status actualStatus;
-
-    private static class LazyStatusManager {
-        private static final StatusManager SINGLETON = new StatusManager();
-    }
+    private static final StatusManager SINGLETON = new StatusManager();
 
     private StatusManager() {
         this.actualStatus = Status.INITIALIZATION;
@@ -23,7 +20,7 @@ public final class StatusManager {
      * @return the singleton object.
      */
     public static StatusManager getStatusManager() {
-        return LazyStatusManager.SINGLETON;
+        return SINGLETON;
     }
 
     /**

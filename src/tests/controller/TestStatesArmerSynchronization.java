@@ -26,7 +26,7 @@ import model.Model;
 import model.player.PlayerInfo;
 import model.state.StateInfo;
 import utils.CircularList;
-import utils.Log;
+import utils.HistoryLog;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
 import utils.enumerations.MapType;
@@ -54,7 +54,7 @@ public class TestStatesArmerSynchronization {
         Model model = null;
         try {
             model = GameLoader.getGameLoader().initGame(playersInfo, MapType.ClassicMap);
-            Log.getLog().registerView(this.dummyView);
+            HistoryLog.getLog().registerView(this.dummyView);
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }

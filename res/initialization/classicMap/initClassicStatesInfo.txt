@@ -1,4 +1,4 @@
-Japan:Asia:Kamchatka#Mongolia
+Japan:Asia:Kamchatka#Mongolia
 India:Asia:Siam#China#Afghanistan#Middle east
 Middle east:Asia:Egypt#Southern Europe#Ukraine#Afghanistan#India
 Afghanistan:Asia:Ukraine#Ural#China#India#Middle east

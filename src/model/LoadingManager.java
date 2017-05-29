@@ -17,9 +17,8 @@ public final class LoadingManager {
 
     private final Path saveDirectory = Paths.get(System.getProperty("user.home"), "//.risk");
 
-    private static class LoadingManagerHolder {
-        private static final LoadingManager SINGLETON = new LoadingManager();
-    }
+    private static final LoadingManager SINGLETON = new LoadingManager();
+
 
     private LoadingManager() {
         if (!Files.exists(this.saveDirectory)) {
@@ -36,7 +35,7 @@ public final class LoadingManager {
      * @return The instance of the LoadingManager
      */
     public static LoadingManager getInstance() {
-        return LoadingManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**
@@ -60,7 +59,7 @@ public final class LoadingManager {
 
     /**
      * 
-     * @param pathName
+     * @param file
      *          The path where the file is stored.
      * @return
      *          The ModelMemento saved in that file.

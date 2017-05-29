@@ -8,7 +8,7 @@ import model.exceptions.GameOverException;
 import model.player.Player;
 import model.state.State;
 import utils.CircularList;
-import utils.Log;
+import utils.HistoryLog;
 
 /**
  * 
@@ -32,10 +32,7 @@ public final class AttackManager implements AttackManagerInterface {
     private boolean getCard;
     private final List<Pair<Integer, Integer>> lastDiceRoll;
     private CircularList<Player> players;
-
-    private static class AttackManagerHolder {
-        private static final AttackManager SINGLETON = new AttackManager();
-    }
+    private static final AttackManager SINGLETON = new AttackManager();
 
     private AttackManager() {
         this.lastDiceRoll = new ArrayList<>();
@@ -51,7 +48,7 @@ public final class AttackManager implements AttackManagerInterface {
      * 
      */
     public static AttackManager getInstance() {
-        return AttackManagerHolder.SINGLETON;
+        return SINGLETON;
     }
 
     /**
@@ -99,7 +96,7 @@ public final class AttackManager implements AttackManagerInterface {
         if (this.defender == null || this.attacker == null) {
             throw new IllegalArgumentException("States not declared.");
         }
-        Log.getLog().send(this.attacker.getName() + "(" + getCurrentPlayer().getName() + ") attacks "
+        HistoryLog.getLog().send(this.attacker.getName() + "(" + getCurrentPlayer().getName() + ") attacks "
                           + this.defender.getName() + "(" + this.defendingPlayer.getName() + ")");
         final List<Integer> attackerDice = new ArrayList<>(), defenderDice = new ArrayList<>();
         for (int i = 0; i < MAX_NUMBER_OF_ROLLS; i++) {
@@ -122,7 +119,7 @@ public final class AttackManager implements AttackManagerInterface {
         diceComparison();
         if (this.defender.getTanks() == 0) {
             conquerState();
-            Log.getLog().send(this.attackingPlayer.getName() + " conquered " + this.defender.getName());
+            HistoryLog.getLog().send(this.attackingPlayer.getName() + " conquered " + this.defender.getName());
         }
     }
 
@@ -152,7 +149,7 @@ public final class AttackManager implements AttackManagerInterface {
         } else {
             this.attacker.moveTanks(this.defender, nTanks);
         }
-        Log.getLog().send(getCurrentPlayer().getName() + " moved after the attack " + nTanks 
+        HistoryLog.getLog().send(getCurrentPlayer().getName() + " moved after the attack " + nTanks 
                           + " tanks from " + this.attacker.getName() + " to " + this.defender.getName());
     }
 
@@ -225,7 +222,7 @@ public final class AttackManager implements AttackManagerInterface {
     private void playerConquered() {
         this.players.remove(this.defendingPlayer);
         BonusCardManager.getInstance().acquireBonusCard(this.attackingPlayer, this.defendingPlayer);
-        Log.getLog().send(this.attackingPlayer.getName() + " eliminated " + this.defendingPlayer.getName());
+        HistoryLog.getLog().send(this.attackingPlayer.getName() + " eliminated " + this.defendingPlayer.getName());
     }
 
     private Player getCurrentPlayer() {
