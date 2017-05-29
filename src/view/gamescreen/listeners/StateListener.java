@@ -53,9 +53,9 @@ public class StateListener implements EventHandler<Event> {
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
             if (ViewImpl.getIstance().getDeployStateList().containsKey(((State) evt.getSource()).getStateRef())) {
-                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef().forwarder(), ViewImpl.getIstance().getDeployStateList().get(((State) evt.getSource()).getStateRef()) + 1);
+                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef(), ViewImpl.getIstance().getDeployStateList().get(((State) evt.getSource()).getStateRef()) + 1);
             } else {
-                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef().forwarder(), 1);
+                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef(), 1);
             }
             ((State) evt.getSource()).updateTankRealTime();
             this.fpi.updateRemainingTanks();

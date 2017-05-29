@@ -6,6 +6,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import model.Model;
 import model.exceptions.GameOverException;
+import model.state.StateInfo;
 import view.View;
 
 /**
@@ -17,7 +18,7 @@ public class TanksAnalyst extends Thread {
 
     private final Model model;
     private final View view;
-    private final Map<model.state.State, Integer> choice;
+    private final Map<StateInfo, Integer> choice;
     private static final Logger LOGGER = Logger.getLogger(TanksAnalyst.class.getName());
 
     /**
@@ -26,14 +27,14 @@ public class TanksAnalyst extends Thread {
      *         the reference to the Model.
      * @param v
      *         the reference to the View.
-     * @param choice
+     * @param choice2
      *         the choice made by the user. It's represented by a list of States where each one 
      *         is associated with the number of tanks deployed there.
      */
-    public TanksAnalyst(final Model m, final View v, final Map<model.state.State, Integer> choice) {
+    public TanksAnalyst(final Model m, final View v, final Map<StateInfo, Integer> choice2) {
         this.model = m;
         this.view = v;
-        this.choice = new HashMap<>(choice);
+        this.choice = new HashMap<>(choice2);
         this.setName("TanksAnalyst");
         LOGGER.setLevel(Level.INFO);
     }

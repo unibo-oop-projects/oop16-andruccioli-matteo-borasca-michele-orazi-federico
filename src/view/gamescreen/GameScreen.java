@@ -2,7 +2,6 @@ package view.gamescreen;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
@@ -27,7 +26,7 @@ public class GameScreen extends Application {
     private final Toolbar toolbar = new Toolbar();
     private final FooterBattleInfo footerBattleInfo = new FooterBattleInfo();
     private final FooterPlayerInfo footerPlayerInfo = new FooterPlayerInfo();
-    
+
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 

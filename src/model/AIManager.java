@@ -94,7 +94,7 @@ public final class AIManager implements AIManagerInterface {
         if (this.players.getHead().getBonusCardsList().size() >= 3) {
             tryTradingCombo();
         }
-        final Map<State, Integer> choice = new HashMap<>();
+        final Map<StateInfo, Integer> choice = new HashMap<>();
         final List<StateInfo> changedStates = new ArrayList<>();
         for (int i = 0; i < this.players.getHead().getTanksToDeploy(); i++) {
             State designedState = null;

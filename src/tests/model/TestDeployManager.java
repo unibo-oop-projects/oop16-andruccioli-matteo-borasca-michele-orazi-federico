@@ -10,7 +10,7 @@ import org.junit.Test;
 import model.DeployManager;
 import model.exceptions.GameOverException;
 import model.player.Player;
-import model.state.State;
+import model.state.StateInfo;
 
 /**
  * A class for testing {@link model.DeployManager}.
@@ -33,7 +33,7 @@ public class TestDeployManager {
         dm.init(tf.getPlayers());
         while (!dm.isDeploymentPhaseFinished()) {
             dm.setTanksToDeploy();
-            final Map<State, Integer> choice1 = new HashMap<>();
+            final Map<StateInfo, Integer> choice1 = new HashMap<>();
             choice1.put(tf.getStatesMap().get(ITALY), tf.getStatesMap().get(ITALY).getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice1);
@@ -43,7 +43,7 @@ public class TestDeployManager {
             choice1.clear();
             tf.getPlayers().shift();
             dm.setTanksToDeploy();
-            final Map<State, Integer> choice2 = new HashMap<>();
+            final Map<StateInfo, Integer> choice2 = new HashMap<>();
             choice2.put(tf.getStatesMap().get("Germany"), tf.getStatesMap().get("Germany").getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice2);
@@ -53,7 +53,7 @@ public class TestDeployManager {
             choice2.clear();
             tf.getPlayers().shift();
             dm.setTanksToDeploy();
-            final Map<State, Integer> choice3 = new HashMap<>();
+            final Map<StateInfo, Integer> choice3 = new HashMap<>();
             choice3.put(tf.getStatesMap().get("China"), tf.getStatesMap().get("China").getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice3);

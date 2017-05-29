@@ -4,6 +4,7 @@ import java.util.Map;
 
 import model.exceptions.GameOverException;
 import model.state.State;
+import model.state.StateInfo;
 
 /**
  * Interface for {@link DeployManager} class.
@@ -21,7 +22,7 @@ public interface DeployManagerInterface {
      * @throws GameOverException
      *          if the player has won the game.
      */
-    void assignmentCheck(Map<State, Integer> choice) throws IllegalArgumentException, GameOverException;
+    void assignmentCheck(Map<StateInfo, Integer> choice) throws IllegalArgumentException, GameOverException;
 
     /**
      * Method that checks if the initial deployment phase is finished.

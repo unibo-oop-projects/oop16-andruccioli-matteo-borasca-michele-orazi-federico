@@ -7,7 +7,6 @@ import java.util.Map;
 import org.apache.commons.lang3.tuple.Triple;
 
 import model.bonus.BonusCard;
-import model.state.State;
 import model.state.StateInfo;
 import utils.enumerations.Color;
 import utils.enumerations.ControlType;
@@ -27,7 +26,7 @@ public interface SurrogateController {
      *        specifies the choice made by the user: it consists of the States, where the deployment is done, 
      *        associated with their own number of tanks deployed.
      */
-    void checkDeployment(Map<State, Integer> choice);
+    void checkDeployment(Map<StateInfo, Integer> choice);
 
     /**
      * Starts the {@link StateAnalyst} thread that checks correctness of the choice.

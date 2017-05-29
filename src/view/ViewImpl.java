@@ -13,7 +13,6 @@ import javafx.event.Event;
 import javafx.stage.Stage;
 import javafx.util.Pair;
 import model.player.PlayerInfo;
-import model.state.State;
 import model.state.StateInfo;
 import utils.CircularList;
 import utils.enumerations.MapType;
@@ -45,7 +44,7 @@ public final class ViewImpl implements View {
 
     private int tanksToDeploy;
 
-    private final java.util.Map<State, Integer> deployStateList = new HashMap<>();
+    private final java.util.Map<StateInfo, Integer> deployStateList = new HashMap<>();
     private Optional<StateInfo> fromState = Optional.empty();
     private Optional<StateInfo> toState = Optional.empty();
     private Optional<StateInfo> atkState = Optional.empty();
@@ -276,7 +275,7 @@ public final class ViewImpl implements View {
      *          The list of state.
      * 
      */
-    public java.util.Map<State, Integer> getDeployStateList() {
+    public java.util.Map<StateInfo, Integer> getDeployStateList() {
         return this.deployStateList;
     }
 
