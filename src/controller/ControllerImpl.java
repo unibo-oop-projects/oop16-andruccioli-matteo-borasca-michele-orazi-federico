@@ -3,16 +3,17 @@ package controller;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.Semaphore;
 
 import org.apache.commons.lang3.tuple.Triple;
 
-import javafx.util.Pair;
 import model.GameLoader;
 import model.Model;
 import model.bonus.BonusCard;
+import model.state.State;
 import model.state.StateInfo;
 import utils.HistoryLog;
 import utils.enumerations.Color;
@@ -131,7 +132,7 @@ public final class ControllerImpl implements Controller {
     }
 
     @Override
-    public void checkDeployment(final List<Pair<StateInfo, Integer>> choice) {
+    public void checkDeployment(final Map<State, Integer> choice) {
         Objects.requireNonNull(choice, "NullPointerException, choice required non-null.");
         if (choice.isEmpty()) {
             throw new IllegalArgumentException("Choiche list void.");

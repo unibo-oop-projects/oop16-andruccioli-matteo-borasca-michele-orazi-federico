@@ -1,7 +1,7 @@
 package model;
 
-import java.util.List;
-import javafx.util.Pair;
+import java.util.Map;
+
 import model.exceptions.GameOverException;
 import model.player.Player;
 import model.region.Region;
@@ -47,20 +47,20 @@ public final class DeployManager implements DeployManagerInterface {
     }
 
     @Override
-    public void assignmentCheck(final List<Pair<State, Integer>> choice)
+    public void assignmentCheck(final Map<State, Integer> choice)
             throws IllegalArgumentException, GameOverException {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        for (final Pair<State, Integer> p : choice) {
-            if (!p.getKey().getPlayer().equals(this.players.getHead())) {
-                throw new IllegalArgumentException("Cannot deploy tanks in " + p.getKey().getName() + ".");
+        for (final Map.Entry<State, Integer> e : choice.entrySet()) {
+            if (!e.getKey().getPlayer().equals(this.players.getHead())) {
+                throw new IllegalArgumentException("Cannot deploy tanks in " + e.getKey().getName() + ".");
             }
         }
         String temp = this.players.getHead().getName() + " added: ";
-        for (final Pair<State, Integer> p : choice) {
-            p.getKey().addTanks(p.getValue());
-            temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
+        for (final Map.Entry<State, Integer> e : choice.entrySet()) {
+            e.getKey().addTanks(e.getValue());
+            temp += e.getValue() + " tanks in " + e.getKey().getName() + ", ";
         }
         HistoryLog.getLog().send(temp);
         this.players.getHead().resetTanksToDeploy();

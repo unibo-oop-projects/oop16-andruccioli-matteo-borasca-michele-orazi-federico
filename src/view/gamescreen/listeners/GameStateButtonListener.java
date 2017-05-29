@@ -1,7 +1,5 @@
 package view.gamescreen.listeners;
 
-import java.util.ArrayList;
-
 import com.jfoenix.controls.JFXButton;
 
 import javafx.event.Event;
@@ -23,7 +21,7 @@ public class GameStateButtonListener implements EventHandler<Event> {
         /* If Status = Initialization or Deployment */
         case INITIALIZATION: case DEPLOYMENT:
             if (ViewImpl.getIstance().getTanksToDeploy() == 0) {
-                ViewImpl.getIstance().getController().checkDeployment(new ArrayList<>(ViewImpl.getIstance().getDeployStateList()));
+                ViewImpl.getIstance().getController().checkDeployment(ViewImpl.getIstance().getDeployStateList());
                 ViewImpl.getIstance().getDeployStateList().clear();
                 ViewImpl.getIstance().resetView();
                 if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {

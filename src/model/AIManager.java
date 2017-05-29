@@ -94,7 +94,7 @@ public final class AIManager implements AIManagerInterface {
         if (this.players.getHead().getBonusCardsList().size() >= 3) {
             tryTradingCombo();
         }
-        final List<Pair<State, Integer>> choice = new ArrayList<>();
+        final Map<State, Integer> choice = new HashMap<>();
         final List<StateInfo> changedStates = new ArrayList<>();
         for (int i = 0; i < this.players.getHead().getTanksToDeploy(); i++) {
             State designedState = null;
@@ -111,28 +111,11 @@ public final class AIManager implements AIManagerInterface {
                     }
                 }
             }
-            if (!choice.isEmpty()) {
-                boolean added = false;
-                Pair<State, Integer> temp = null;
-                for (final Pair<State, Integer> p : choice) {
-                    if (p.getKey().getName().equals(designedState.getName()) && !added) {
-                        temp = p;
-                        added = true;
-                    }
-                }
-                if (added && temp != null) {
-                    choice.add(new Pair<State, Integer>(temp.getKey(), temp.getValue() + 1));
-                    designedState.addTanks(1);
-                    choice.remove(temp);
-                }
-                if (!added) {
-                    choice.add(new Pair<State, Integer>(statesMap.get(designedState.getName()), 1));
-                    designedState.addTanks(1);
-                    changedStates.add(statesMap.get(designedState.getName()));
-                    added = true;
-                }
+            if (choice.containsKey(statesMap.get(designedState.getName()))) {
+                choice.put(statesMap.get(designedState.getName()), choice.get(statesMap.get(designedState.getName())) + 1);
+                designedState.addTanks(1);
             } else {
-                choice.add(new Pair<State, Integer>(statesMap.get(designedState.getName()), 1));
+                choice.put(statesMap.get(designedState.getName()), 1);
                 designedState.addTanks(1);
                 changedStates.add(statesMap.get(designedState.getName()));
             }

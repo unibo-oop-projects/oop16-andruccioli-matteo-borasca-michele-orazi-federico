@@ -88,14 +88,14 @@ public class TestAimManager {
         HistoryLog.getLog().registerView(this.dummyView);
         AimManager.getInstance().init(definedAvailableRegion, undefinedAvailableRegion, DEFAULT_STATES,
                 DEFAULT_STATES_GARRISON, cPList);
-        cPList.stream().forEach(p -> assertNotNull(p.getAim()));
-        cPList.stream().forEach(p -> {
+        cPList.toStream().forEach(p -> assertNotNull(p.getAim()));
+        cPList.toStream().forEach(p -> {
             if (p.getAim() instanceof DestroyAim) {
                 present = false;
                 if (((DestroyAim) p.getAim()).getEnemy() == p.getColor()) {
                     assertTrue(((DestroyAim) p.getAim()).isSecondAimEnabled());
                 } else {
-                    cPList.stream().forEach(p1 -> {
+                    cPList.toStream().forEach(p1 -> {
                         if (((DestroyAim) p.getAim()).getEnemy() == p1.getColor()) {
                             this.present = true;
                         }
@@ -244,7 +244,7 @@ public class TestAimManager {
             fail(WRONG_EX);
         }
 
-        cPList.stream().forEach(p -> p.setAim(new StateAim(DEFAULT_STATES, p)));
+        cPList.toStream().forEach(p -> p.setAim(new StateAim(DEFAULT_STATES, p)));
         AimManager.getInstance().recovery(cPList);
         assertTrue(AimManager.getInstance().isInitCalled());
         AimManager.getInstance().resetInitCalled();
@@ -267,7 +267,7 @@ public class TestAimManager {
         } catch (Exception e) {
             fail("wrong exception thrown");
         }
-        cPList.stream().forEach(p -> p.setAim(new DoubleGarrisonAim(DEFAULT_STATES_GARRISON, p)));
+        cPList.toStream().forEach(p -> p.setAim(new DoubleGarrisonAim(DEFAULT_STATES_GARRISON, p)));
         AimManager.getInstance().recovery(cPList);
         assertFalse(AimManager.getInstance().checkWin());
         cPList.getHead().addState(state0);

@@ -4,9 +4,7 @@ import javafx.event.Event;
 import javafx.event.EventHandler;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.util.Pair;
 import model.player.PlayerInfo;
-import model.state.StateInfo;
 import utils.enumerations.Status;
 import view.ViewImpl;
 import view.gamescreen.FooterBattleInfo;
@@ -54,7 +52,11 @@ public class StateListener implements EventHandler<Event> {
         this.fpi.updateTanksNumber(((State) evt.getSource()).getTanks());
 
         if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.INITIALIZATION) || ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT)) {
-            ViewImpl.getIstance().getDeployStateList().add(new Pair<StateInfo, Integer>(((State) evt.getSource()).getStateRef(), 1));
+            if (ViewImpl.getIstance().getDeployStateList().containsKey(((State) evt.getSource()).getStateRef())) {
+                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef().forwarder(), ViewImpl.getIstance().getDeployStateList().get(((State) evt.getSource()).getStateRef()) + 1);
+            } else {
+                ViewImpl.getIstance().getDeployStateList().put(((State) evt.getSource()).getStateRef().forwarder(), 1);
+            }
             ((State) evt.getSource()).updateTankRealTime();
             this.fpi.updateRemainingTanks();
             ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getTanksToDeploy() - 1);

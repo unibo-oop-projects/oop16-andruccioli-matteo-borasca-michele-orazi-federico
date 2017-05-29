@@ -41,6 +41,7 @@ public class TestFactory {
     private static final int MIDEAST_INITIAL_TANKS = 4;
     private static final int DOUBLE_GARRISON_AIM = 5;
     private static final int INITIAL_TANKS = 20;
+    private static final int REGION_TO_CONQUER = 6;
     private final CircularList<Player> players;
     private final Map<String, State> statesMap;
     private final Set<Region> regions;
@@ -65,18 +66,25 @@ public class TestFactory {
         //Initialize states.
         final State italy = new StateImpl("Italy", europe);
         italy.addTanks(ITALY_INITIAL_TANKS);
+        europe.addAssociatedState(italy);
         final State germany = new StateImpl("Germany", europe);
         germany.addTanks(1);
+        europe.addAssociatedState(germany);
         final State spain = new StateImpl("Spain", europe);
         spain.addTanks(SPAIN_INITIAL_TANKS);
+        europe.addAssociatedState(spain);
         final State scandinavia = new StateImpl("Scandinavia", europe);
         scandinavia.addTanks(1);
+        europe.addAssociatedState(scandinavia);
         final State china = new StateImpl("China", asia);
         china.addTanks(CINA_INITIAL_TANKS);
+        asia.addAssociatedState(china);
         final State japan = new StateImpl("Japan", asia);
         japan.addTanks(1);
+        asia.addAssociatedState(japan);
         final State middleEast = new StateImpl("Middle east", asia);
         middleEast.addTanks(MIDEAST_INITIAL_TANKS);
+        asia.addAssociatedState(middleEast);
         //Create the neighbours for each state:
         final Set<State> italyNeighbours = new HashSet<>(Arrays.asList(germany, spain, middleEast));
         final Set<State> germanyNeighbours = new HashSet<>(Arrays.asList(italy, spain, china, scandinavia));
@@ -125,7 +133,7 @@ public class TestFactory {
         defined.add(this.regions);
         final List<Set<Region>> undefined = new ArrayList<>();
         undefined.add(this.regions);
-        AimManager.getInstance().init(defined, undefined, 3, DOUBLE_GARRISON_AIM, this.players);
+        AimManager.getInstance().init(defined, undefined, REGION_TO_CONQUER, DOUBLE_GARRISON_AIM, this.players);
         HistoryLog.getLog().registerView(new View() {
 
             @Override

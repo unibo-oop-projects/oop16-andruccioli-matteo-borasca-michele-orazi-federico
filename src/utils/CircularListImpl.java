@@ -41,14 +41,6 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
     }
 
     @Override
-    public E getNext() {
-        if (this.head >= (super.size() - 1)) {
-            return super.get(0);
-        }
-        return super.get(head + 1);
-    }
-
-    @Override
     public E getHead() {
         return super.get(head);
     }
@@ -93,7 +85,7 @@ public class CircularListImpl<E> extends ArrayList<E> implements CircularList<E>
     }
 
     @Override
-    public Stream<E> stream() {
+    public Stream<E> toStream() {
         return super.stream();
     }
 

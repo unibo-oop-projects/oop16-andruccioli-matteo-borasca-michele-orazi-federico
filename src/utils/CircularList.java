@@ -30,11 +30,6 @@ public interface CircularList<E> extends Serializable, Iterable<E> {
     void setHead(int pos);
 
     /**
-     * @return The next elements of the list without shifting.
-     */
-    E getNext();
-
-    /**
      * @return The element at the head of the list.
      */
     E getHead();
@@ -66,6 +61,6 @@ public interface CircularList<E> extends Serializable, Iterable<E> {
     /**
      * @return A stream of this object list.
      */
-    Stream<E> stream();
+    Stream<E> toStream();
 
 }

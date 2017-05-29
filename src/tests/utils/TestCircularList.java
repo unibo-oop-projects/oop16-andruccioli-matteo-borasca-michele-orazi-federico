@@ -29,20 +29,16 @@ public class TestCircularList {
                 new ArrayList<String>(Arrays.asList(PRIMO, SECONDO, TERZO, QUARTO)));
         assertEquals(list.size(), 4);
         assertEquals(list.getHead(), PRIMO);
-        assertEquals(list.getNext(), SECONDO);
 
         list.shift();
         assertEquals(list.getHead(), SECONDO);
-        assertEquals(list.getNext(), TERZO);
 
         list.shift();
         list.shift();
         assertEquals(list.getHead(), QUARTO);
-        assertEquals(list.getNext(), PRIMO);
 
         list.remove(PRIMO);
         assertEquals(list.size(), 3);
-        assertEquals(list.getNext(), SECONDO);
 
         list.shift();
         assertEquals(list.getHead(), SECONDO);

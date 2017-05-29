@@ -1,8 +1,7 @@
 package model;
 
-import java.util.List;
+import java.util.Map;
 
-import javafx.util.Pair;
 import model.exceptions.GameOverException;
 import model.state.State;
 
@@ -22,7 +21,7 @@ public interface DeployManagerInterface {
      * @throws GameOverException
      *          if the player has won the game.
      */
-    void assignmentCheck(List<Pair<State, Integer>> choice) throws IllegalArgumentException, GameOverException;
+    void assignmentCheck(Map<State, Integer> choice) throws IllegalArgumentException, GameOverException;
 
     /**
      * Method that checks if the initial deployment phase is finished.

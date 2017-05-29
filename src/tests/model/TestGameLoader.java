@@ -148,7 +148,7 @@ public final class TestGameLoader {
         final Set<State> statesToCompare = new HashSet<>();
         try {
             final Model model = GameLoader.getGameLoader().initGame(this.playersInfo, MapType.ClassicMap);
-            model.getPlayers().stream().map(p -> p.getStates()).forEach(e -> statesToCompare.addAll(e));
+            model.getPlayers().toStream().map(p -> p.getStates()).forEach(e -> statesToCompare.addAll(e));
             assertEquals("Incorret assignemtent of States to the players", statesToCompare, model.getStates());
         } catch (IOException e1) {
             e1.printStackTrace();
@@ -199,19 +199,19 @@ public final class TestGameLoader {
         m.saveOnFile("pippo");
         final Model m2 = GameLoader.getGameLoader().loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\pippo.rsk"));
 
-        final Set<String> playersNames1 = m.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
-        final Set<String> playersNames2 = m2.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toSet());
+        final Set<String> playersNames1 = m.getPlayers().toStream().map(e -> e.getName()).collect(Collectors.toSet());
+        final Set<String> playersNames2 = m2.getPlayers().toStream().map(e -> e.getName()).collect(Collectors.toSet());
         assertEquals("Incorrect loading of players list: incoherence with names", playersNames1, playersNames2);
 
         final Set<State> playersStates1 = new HashSet<>();
-        m2.getPlayers().stream().map(p -> p.getStates()).forEach(e -> playersStates1.addAll(e));
+        m2.getPlayers().toStream().map(p -> p.getStates()).forEach(e -> playersStates1.addAll(e));
         final Set<State> playersStates2 = new HashSet<>(); 
-        m2.getPlayers().stream().map(p -> p.getStates()).forEach(e -> playersStates2.addAll(e));
+        m2.getPlayers().toStream().map(p -> p.getStates()).forEach(e -> playersStates2.addAll(e));
         assertEquals("Incorrect loading of players list: incoherence with players' States", playersStates1, playersStates2);
         assertEquals("Incorrect correspondence between players' States and States set", playersStates2, m2.getStates());
 
-        final Set<Color> playersColor1 = m.getPlayers().stream().map(e -> e.getColor()).collect(Collectors.toSet());
-        final Set<Color> playersColor2 = m2.getPlayers().stream().map(e -> e.getColor()).collect(Collectors.toSet());
+        final Set<Color> playersColor1 = m.getPlayers().toStream().map(e -> e.getColor()).collect(Collectors.toSet());
+        final Set<Color> playersColor2 = m2.getPlayers().toStream().map(e -> e.getColor()).collect(Collectors.toSet());
         assertEquals("Incorrect loading of players list: incoherence with players' colors", playersColor1, playersColor2);
 
         final Set<String> statesNames1 = m.getStates().stream().map(e -> e.getName()).collect(Collectors.toSet());

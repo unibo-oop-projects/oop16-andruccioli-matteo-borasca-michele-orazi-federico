@@ -1,15 +1,11 @@
 package controller;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.stream.Collectors;
-
-import javafx.util.Pair;
 import model.Model;
 import model.exceptions.GameOverException;
-import model.state.StateInfo;
 import view.View;
 
 /**
@@ -21,7 +17,7 @@ public class TanksAnalyst extends Thread {
 
     private final Model model;
     private final View view;
-    private final List<Pair<StateInfo, Integer>> choice;
+    private final Map<model.state.State, Integer> choice;
     private static final Logger LOGGER = Logger.getLogger(TanksAnalyst.class.getName());
 
     /**
@@ -34,10 +30,10 @@ public class TanksAnalyst extends Thread {
      *         the choice made by the user. It's represented by a list of States where each one 
      *         is associated with the number of tanks deployed there.
      */
-    public TanksAnalyst(final Model m, final View v, final List<Pair<StateInfo, Integer>> choice) {
+    public TanksAnalyst(final Model m, final View v, final Map<model.state.State, Integer> choice) {
         this.model = m;
         this.view = v;
-        this.choice = choice;
+        this.choice = new HashMap<>(choice);
         this.setName("TanksAnalyst");
         LOGGER.setLevel(Level.INFO);
     }
@@ -46,9 +42,7 @@ public class TanksAnalyst extends Thread {
     public void run() {
         LOGGER.info(this.getName() + " is started.");
         try {
-            this.model.getDeployManager().assignmentCheck(this.choice.stream()
-                                                          .map(e -> new Pair<model.state.State, Integer>(e.getKey().forwarder(), e.getValue()))
-                                                          .collect(Collectors.toCollection(ArrayList::new)));
+            this.model.getDeployManager().assignmentCheck(this.choice);
             LOGGER.info(this.getName() + " is over without exceptions. It wakes up the first thread waiting.");
             this.awake();
         } catch (IllegalArgumentException e) {
