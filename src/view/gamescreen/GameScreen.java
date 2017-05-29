@@ -27,7 +27,7 @@ public class GameScreen extends Application {
     private final Toolbar toolbar = new Toolbar();
     private final FooterBattleInfo footerBattleInfo = new FooterBattleInfo();
     private final FooterPlayerInfo footerPlayerInfo = new FooterPlayerInfo();
-    
+
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 
@@ -86,7 +86,7 @@ public class GameScreen extends Application {
 
     /**
      * 
-     * Footer getter.
+     * FooterBattleInfo getter.
      * 
      * @return
      *          The object FooterInfoBox.
@@ -98,7 +98,7 @@ public class GameScreen extends Application {
 
     /**
      * 
-     * FooterPlayrInfo getter.
+     * FooterPlayerInfo getter.
      * 
      * @return
      *          The object FooterInfoBox.

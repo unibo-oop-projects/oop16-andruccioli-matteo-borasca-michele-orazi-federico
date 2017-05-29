@@ -22,7 +22,7 @@ import view.gamescreen.VictoryScreen;
 import view.gamescreen.events.InfoPlayerEvent;
 import view.gamescreen.events.StateUpdatedEvent;
 import view.mainmenu.MainMenu;
-import view.playersetup.Map;
+import view.playersetup.MapLabel;
 
 /**
  * 
@@ -37,7 +37,7 @@ public final class ViewImpl implements View {
     private Set<? extends StateInfo> stateList;
     private GameScreen gameScreen;
 
-    private Map gameMap;
+    private MapLabel gameMap;
 
     private boolean deployPhaseCheck;
 
@@ -103,7 +103,7 @@ public final class ViewImpl implements View {
         this.stateList = stateList;
         map.ifPresent(o -> {
             try {
-                this.gameMap = Map.getMapFromMapType(o);
+                this.gameMap = MapLabel.getMapFromMapType(o);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -179,6 +179,8 @@ public final class ViewImpl implements View {
         final VictoryScreen vs = new VictoryScreen();
         Platform.runLater(() -> {
             ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
+            ((Stage) vs.getWindow()).sizeToScene();
+            ((Stage) vs.getWindow()).setFullScreen(false);
             ((Stage) vs.getWindow()).setFullScreen(true);
             this.restoreViewToInitialValues();
         });
@@ -396,7 +398,7 @@ public final class ViewImpl implements View {
      *          Return the state list of the game.
      * 
      */
-    public Map getGameMap() {
+    public MapLabel getGameMap() {
         return gameMap;
     }
 
@@ -408,7 +410,7 @@ public final class ViewImpl implements View {
      *                  Game map selected by user.
      * 
      */
-    public void setGameMap(final Map gameMap) {
+    public void setGameMap(final MapLabel gameMap) {
         this.gameMap = gameMap;
     }
  

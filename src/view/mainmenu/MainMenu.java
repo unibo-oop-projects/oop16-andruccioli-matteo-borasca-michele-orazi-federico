@@ -2,7 +2,6 @@ package view.mainmenu;
 
 import java.awt.Desktop;
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
@@ -70,7 +69,7 @@ public final class MainMenu extends Application {
             try {
                 final File temp = File.createTempFile("manual", ".pdf");
                 temp.deleteOnExit();
-                Files.copy(getClass().getResourceAsStream(GAMERULES_PATH), Paths.get(temp.toURI()), StandardCopyOption.REPLACE_EXISTING);
+                Files.copy(MainMenu.class.getResourceAsStream(GAMERULES_PATH), Paths.get(temp.toURI()), StandardCopyOption.REPLACE_EXISTING);
                 Desktop.getDesktop().open(temp);
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -92,7 +91,7 @@ public final class MainMenu extends Application {
 
         /* Setting up Logo Image. */
         final LogoContainer logo = new LogoContainer();
-        logo.setContent(getClass().getResourceAsStream("/images/tankLogo.txt"));
+        logo.setContent(MainMenu.class.getResourceAsStream("/images/tankLogo.txt"));
 
         /* Completing Stage. */
         buttonContainer.getChildren().addAll(logo, newGame, loadGame, gameRules, options, exit);

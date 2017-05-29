@@ -27,7 +27,7 @@ import utils.enumerations.Color;
  * It is used in AddDataPanel. Extends a HBox.
  * <p>
  * @see HBox
- * @see AddDataPanel
+ * @see HeaderPanel
  *
  */
 public class ColorPicker extends HBox {
@@ -43,7 +43,7 @@ public class ColorPicker extends HBox {
     private static final int SPACING = 15;
     private static final int RECT_ARC_SIZE = 8;
     private final List<Color> colorList = new ArrayList<>(Arrays.asList(Color.BLUE, Color.PURPLE, Color.YELLOW, Color.GREEN, Color.BLACK, Color.RED));
-    private final List<ColorBtn> buttonList = new ArrayList<>();
+    private final List<ColorButton> buttonList = new ArrayList<>();
 
     /**
      * 
@@ -69,7 +69,7 @@ public class ColorPicker extends HBox {
         colorPickerBtn.setOnAction((e)-> popup.show(this, PopupVPosition.TOP, PopupHPosition.LEFT));
 
         for (int i = 0; i < N_COLOR; i++) {
-            final ColorBtn bt = new ColorBtn(colorList.get(i));
+            final ColorButton bt = new ColorButton(colorList.get(i));
             buttonList.add(bt);
             bt.setShape(new Circle(4));
             bt.setOnAction(e -> {
@@ -105,13 +105,13 @@ public class ColorPicker extends HBox {
      *          Return the button list.
      * 
      */
-    public List<ColorBtn> getButtonList() {
+    public List<ColorButton> getButtonList() {
         return buttonList;
     }
 
     /**
      * 
-     * Reset the color button and the color selection.
+     * Reset color button and color selection.
      * 
      */
     public void reset() {
@@ -140,6 +140,15 @@ public class ColorPicker extends HBox {
      */
     public Optional<Color> getValue() {
         return value;
+    }
+
+    /**
+     * 
+     * Disables the selected button.
+     * 
+     */
+    public void disableButton() {
+        getButtonList().stream().filter(bt -> bt.getValue().getPaint().equals(getColor().get())).findAny().ifPresent(c ->  c.setDisable(true));
     }
 
     private void setColor(final Optional<Paint> color) {

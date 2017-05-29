@@ -26,7 +26,7 @@ import javafx.scene.layout.StackPane;
  * Extends HBox. 
  * 
  */
-public class AddDataPanel extends HBox {
+public class HeaderPanel extends HBox {
 
     private static final double INSETS = 7;
     private static final double SPACING = 20.0;
@@ -46,7 +46,7 @@ public class AddDataPanel extends HBox {
      *                  Container of this node.
      * 
      */
-    public AddDataPanel(final BorderPane mainPane) {
+    public HeaderPanel(final BorderPane mainPane) {
         snackbar.registerSnackbarContainer(mainPane);
 
         /* Text Field */

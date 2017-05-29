@@ -10,7 +10,7 @@ import utils.enumerations.ControlType;
 
 /**
  * 
- * Temporary player class. It makes life easier :>
+ * Class that creates a TempPlayer. The player created will be added in {@link PlayersTable}.
  *
  */
 public class TempPlayer extends RecursiveTreeObject<TempPlayer> {

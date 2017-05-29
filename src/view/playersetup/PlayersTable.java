@@ -20,7 +20,6 @@ import javafx.util.Callback;
  * 
  * This class displays a {@link JFXTreeTableView} containing all {@link TempPlayer} that will play the game.
  * It has a context menu that allows user to remove a player.
- * 
  *
  */
 public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
@@ -29,8 +28,8 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
     private static final double TYPE_COLUMN_WIDTH = 110;
     private static final double WIDTH = 900;
 
-    private final ImageView aIIcon = new ImageView(getClass().getResource("/images/AI.png").toExternalForm());
-    private final ImageView humanIcon = new ImageView(getClass().getResource("/images/Human.png").toExternalForm());
+    private final ImageView aIIcon = new ImageView(PlayersTable.class.getResource("/images/AI.png").toExternalForm());
+    private final ImageView humanIcon = new ImageView(PlayersTable.class.getResource("/images/Human.png").toExternalForm());
 
 
     /**
@@ -44,7 +43,7 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
     public PlayersTable(final TreeItem<TempPlayer> root) {
         this.setRoot(root);
 
-        /* Remove Player Context Menu */
+        /* 'Remove Player' Context Menu */
         this.setRowFactory(new Callback<TreeTableView<TempPlayer>, TreeTableRow<TempPlayer>>() { 
             @Override
             public TreeTableRow<TempPlayer> call(final TreeTableView<TempPlayer> tableView) {
@@ -56,6 +55,7 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
                     refresh();
                 });
                 contextMenu.getItems().add(remove);
+
                // Set context menu on row, but use a binding to make it only show for non-empty rows:
                 row.contextMenuProperty().bind(
                         Bindings.when(row.emptyProperty())
@@ -66,6 +66,7 @@ public class PlayersTable extends  JFXTreeTableView<TempPlayer> {
             }
         });
 
+        /* Icons Sizes */
         aIIcon.setFitHeight(32);
         aIIcon.setFitWidth(32);
         humanIcon.setFitHeight(32);

@@ -11,7 +11,7 @@ import view.ViewImpl;
 /**
  * 
  * Class representation of a state. It has packed an Icon and a Tooltip.
- * Extends SVGPath
+ * Extends SVGPath.
  *
  */
 public class State extends SVGPath {
@@ -99,7 +99,7 @@ public class State extends SVGPath {
 
     /**
      * 
-     * Tanks getter.
+     * Tanks number  getter.
      * 
      * @return
      *          Return the number of tanks in the current state.
@@ -156,10 +156,10 @@ public class State extends SVGPath {
 
     /**
      * 
-     * Updates badge icon value.
+     * Update number of tanks nTanks label.
      * 
      */
-    public void updateTankRealTime() {
+    public void updateTankIconNumber() {
         this.nTanks.setText(String.valueOf(Integer.parseInt(nTanks.getText()) + 1));
     }
 

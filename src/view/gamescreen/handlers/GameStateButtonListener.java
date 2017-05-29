@@ -1,4 +1,4 @@
-package view.gamescreen.listeners;
+package view.gamescreen.handlers;
 
 import java.util.ArrayList;
 

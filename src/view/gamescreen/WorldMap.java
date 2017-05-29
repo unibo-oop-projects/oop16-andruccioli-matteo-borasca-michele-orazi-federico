@@ -31,8 +31,8 @@ import javafx.util.Duration;
 import view.ViewImpl;
 import view.dialogs.TanksMovementAfterAttackDiag;
 import view.dialogs.TanksMovementDiag;
-import view.gamescreen.listeners.GameStateButtonListener;
-import view.gamescreen.listeners.StateListener;
+import view.gamescreen.handlers.GameStateButtonListener;
+import view.gamescreen.handlers.StateListener;
 
 
 /**
@@ -44,13 +44,14 @@ public class WorldMap extends StackPane {
 
     private static final String DEFAULT_MAP = "/map/RiskClassicMap.txt";
     private static final String GSBTN_STYLE = "menu-button";
+    private static final String BORDER_STYLE = "svg-border";
     private static final String BORDER_PREFIX = "BORDER";
     private static final double LBL_FONT_SIZE = 24;
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth() / 1.3;
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.3;
 
     private final JFXButton gameStateBtn = new JFXButton("End deploy phase");
-    private final Label txt = new Label();
+    private final Label onScreenMessage = new Label();
 
     private final List<State> viewStateList = new ArrayList<>();
     private final TankChooserSlider tcSlider = new TankChooserSlider(WIDTH / 6);
@@ -69,7 +70,7 @@ public class WorldMap extends StackPane {
  
     /**
      * 
-     * Class construction, it takes as input the map to load.
+     * Class constructor, it takes as input the map to load.
      * 
      * @param map
      *              Map relative path.
@@ -78,16 +79,13 @@ public class WorldMap extends StackPane {
     public WorldMap(final String map) {
         final Group worldMapContainer = new Group();
         final Pane worldMap = new Pane();
-        final BufferedReader statesPath = new BufferedReader(new InputStreamReader(getClass().getResourceAsStream(map)));
+        final BufferedReader statesPath = new BufferedReader(new InputStreamReader(WorldMap.class.getResourceAsStream(map)));
         try {
             statesPath.lines().forEach(line -> {
                 if (line.startsWith(BORDER_PREFIX)) {
-
                     final SVGPath svg = new SVGPath();
-                    svg.setStroke(javafx.scene.paint.Color.BLACK);
-                    svg.setFill(javafx.scene.paint.Color.TRANSPARENT);
-                    svg.setStrokeWidth(2);
                     svg.setContent(line.substring(BORDER_PREFIX.length()));
+                    svg.getStyleClass().add(BORDER_STYLE);
                     worldMap.getChildren().add(svg);
                 } else {
                     final State state = new State(line.split("!"));
@@ -114,20 +112,20 @@ public class WorldMap extends StackPane {
         gameStateBtn.getStyleClass().add(GSBTN_STYLE);
         gameStateBtn.setAlignment(Pos.TOP_CENTER);
 
-        txt.setMinWidth(WIDTH);
-        txt.setFont(new Font(LBL_FONT_SIZE));
-        txt.setTextAlignment(TextAlignment.CENTER);
-        txt.setAlignment(Pos.CENTER);
-        txt.setVisible(false);
+        onScreenMessage.setMinWidth(WIDTH);
+        onScreenMessage.setFont(new Font(LBL_FONT_SIZE));
+        onScreenMessage.setTextAlignment(TextAlignment.CENTER);
+        onScreenMessage.setAlignment(Pos.CENTER);
+        onScreenMessage.setVisible(false);
 
-        this.getChildren().addAll(worldMapContainer, gameStateBtn, tcSlider, tmSlider, txt);
+        this.getChildren().addAll(worldMapContainer, gameStateBtn, tcSlider, tmSlider, onScreenMessage);
         WorldMap.setAlignment(tcSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(tmSlider, Pos.BOTTOM_CENTER);
         WorldMap.setAlignment(gameStateBtn, Pos.TOP_CENTER);
-        WorldMap.setAlignment(txt, Pos.BOTTOM_CENTER);
+        WorldMap.setAlignment(onScreenMessage, Pos.BOTTOM_CENTER);
 
-        txt.setLayoutY(tcSlider.getHeight());
-        this.setBackground(new Background(new BackgroundImage(new Image(getClass().getResource("/images/bg.png").toExternalForm()),
+        onScreenMessage.setLayoutY(tcSlider.getHeight());
+        this.setBackground(new Background(new BackgroundImage(new Image(WorldMap.class.getResource("/images/bg.png").toExternalForm()),
                                                               BackgroundRepeat.NO_REPEAT,
                                                               BackgroundRepeat.NO_REPEAT,
                                                               BackgroundPosition.CENTER,
@@ -208,19 +206,19 @@ public class WorldMap extends StackPane {
      * 
      */
     public void printMessageonScreen(final String msg) {
-        txt.setText(msg);
-        txt.setTextAlignment(TextAlignment.CENTER);
-        txt.setVisible(true);
-        final FadeTransition anim = new FadeTransition(Duration.millis(2500), txt);
+        onScreenMessage.setText(msg);
+        onScreenMessage.setTextAlignment(TextAlignment.CENTER);
+        onScreenMessage.setVisible(true);
+        final FadeTransition anim = new FadeTransition(Duration.millis(2500), onScreenMessage);
         anim.setFromValue(100);
         anim.setToValue(0);
         anim.playFromStart();
-        anim.setOnFinished(e -> txt.setVisible(false));
+        anim.setOnFinished(e -> onScreenMessage.setVisible(false));
     }
 
     /**
      * 
-     * It shows the dialog.
+     * It shows the dialog to move tanks.
      * 
      */
     public void showMoveTanksDiag() {

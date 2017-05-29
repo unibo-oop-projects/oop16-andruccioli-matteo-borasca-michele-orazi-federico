@@ -178,6 +178,12 @@
 	-fx-text-fill: WHITE;
 }
 
+.svg-border {
+	-fx-stroke:BLACK;
+	-fx-stroke-width: 2;
+	-fx-fill:TRANSPARENT;
+}
+
 /**--   FooterPlayerInfo  --**/
 
 .hdr-label {

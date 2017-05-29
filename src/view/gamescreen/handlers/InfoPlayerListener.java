@@ -1,4 +1,4 @@
-package view.gamescreen.listeners;
+package view.gamescreen.handlers;
 
 import javafx.event.EventHandler;
 import view.gamescreen.events.InfoPlayerEvent;

@@ -66,7 +66,7 @@ public class Toolbar extends HBox {
             SIDEBAR.toBack();
         });
 
-        final ImageView closeIcon = new ImageView(getClass().getResource(ICON_PATH).toExternalForm());
+        final ImageView closeIcon = new ImageView(Toolbar.class.getResource(ICON_PATH).toExternalForm());
         closeIcon.setFitHeight(32);
         closeIcon.setFitWidth(32);
 

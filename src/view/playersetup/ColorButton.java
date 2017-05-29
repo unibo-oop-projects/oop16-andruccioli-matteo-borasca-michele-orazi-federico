@@ -13,7 +13,7 @@ import utils.enumerations.Color;
  * It's a rounded button that make user choose a color. It's used in {@link ColorPicker} popup.
  *
  */
-public class ColorBtn extends JFXButton {
+public class ColorButton extends JFXButton {
 
     private Color value;
 
@@ -25,7 +25,7 @@ public class ColorBtn extends JFXButton {
      *              Button color value.
      * 
      */
-    public ColorBtn(final Color color) {
+    public ColorButton(final Color color) {
         this.setBackground(new Background(new BackgroundFill(color.getPaint(), CornerRadii.EMPTY, Insets.EMPTY)));
         this.setValue(color);
     }

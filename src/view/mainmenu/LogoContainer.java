@@ -52,12 +52,12 @@ public class LogoContainer extends StackPane {
             buffReader = new BufferedReader(isReader);
             logoSVG.setContent(buffReader.readLine());
         } catch (IOException e) {
-            System.out.println("Problem occurred when loading logo image! Please restart.");
+            System.err.println("Problem occurred when loading logo image! Please restart.");
         } finally {
             try {
                 isReader.close();
             } catch (IOException IOEx) {
-                System.out.println("Problem occurred when loading logo image! Please restart.");
+                System.err.println("Problem occurred when loading logo image! Please restart.");
             }
         }
     }

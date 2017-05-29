@@ -25,10 +25,10 @@ import view.ViewImpl;
  */
 public class VictoryScreen extends Scene {
 
-    private static final Label VICTORY_MSG = new Label("Congratulations " + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!");
     private static final double SPACING = 15;
     private static final double INSETS = 7;
-    
+    private static final double VICTORYIMG_SCALEFACT = 0.7;
+
     private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 
@@ -42,10 +42,11 @@ public class VictoryScreen extends Scene {
 
         /* Main Window */
         final VBox mainPane = new VBox();
-        final ImageView victoryImg = new ImageView(getClass().getResource("/images/victory.png").toExternalForm());
-        victoryImg.setFitHeight(HEIGHT / 2);
-        victoryImg.setFitHeight(WIDTH / 2);
-        VICTORY_MSG.setFont(new Font(32));
+        final Label victoryMsg = new Label("Congratulations " + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!");
+        final ImageView victoryImg = new ImageView(VictoryScreen.class.getResource("/images/victory.png").toExternalForm());
+        victoryImg.setFitHeight(HEIGHT * VICTORYIMG_SCALEFACT);
+        victoryImg.setPreserveRatio(true);
+        victoryMsg.setFont(new Font(32));
         mainPane.setAlignment(Pos.TOP_CENTER);
 
         /* Footer Area */
@@ -74,7 +75,7 @@ public class VictoryScreen extends Scene {
 
         HBox.setHgrow(toMainMenu, Priority.ALWAYS);
         HBox.setHgrow(exit, Priority.ALWAYS);
-        mainPane.getChildren().addAll(victoryImg, VICTORY_MSG);
+        mainPane.getChildren().addAll(victoryImg, victoryMsg);
         buttonsContainer.getChildren().addAll(toMainMenu, exit);
         ((BorderPane) getRoot()).setCenter(mainPane);
         ((BorderPane) getRoot()).setBottom(buttonsContainer);

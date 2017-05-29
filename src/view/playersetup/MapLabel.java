@@ -15,15 +15,15 @@ import utils.enumerations.MapType;
  * @see MapType
  *
  */
-public final class Map extends Label {
+public final class MapLabel extends Label {
 
     private final String mapPath;
     private final MapType mapType;
 
-    private static final List<Map> MAPLIST = new ArrayList<>();
-    private static final Map CLASSIC = new Map(MapType.ClassicMap);
+    private static final List<MapLabel> MAPLIST = new ArrayList<>();
+    private static final MapLabel CLASSIC = new MapLabel(MapType.ClassicMap);
 
-    private Map(final MapType map) {
+    private MapLabel(final MapType map) {
        this.setText(map.toString());
        this.mapPath = map.getMapInitFile();
        this.mapType = map;
@@ -62,13 +62,13 @@ public final class Map extends Label {
      *          Risk classic map.
      * 
      */
-    public static Map getClassicMap() {
-        return Map.CLASSIC;
+    public static MapLabel getClassicMap() {
+        return MapLabel.CLASSIC;
     }
 
     /**
      * 
-     * Return a map from map list based on what MapType is passed as input.
+     * Returns a map from map list based on what MapType is passed as input.
      * 
      * @param mapType
      *                  MapType on which search for a Map object.
@@ -79,7 +79,7 @@ public final class Map extends Label {
      *                  Exception thrown if a Map cannot be found.
      * 
      */
-    public static Map getMapFromMapType(final MapType mapType) throws NoSuchElementException {
-        return Map.MAPLIST.stream().filter(m -> m.getMapType().equals(mapType)).findFirst().orElseThrow(NoSuchElementException::new);
+    public static MapLabel getMapFromMapType(final MapType mapType) throws NoSuchElementException {
+        return MapLabel.MAPLIST.stream().filter(m -> m.getMapType().equals(mapType)).findFirst().orElseThrow(NoSuchElementException::new);
     }
 }

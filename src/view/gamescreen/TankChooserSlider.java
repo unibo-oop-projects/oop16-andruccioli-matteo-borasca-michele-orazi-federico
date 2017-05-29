@@ -19,7 +19,6 @@ public class TankChooserSlider extends TankSlider {
      */
     public TankChooserSlider(final double width) {
         super(width);
-        // TODO Auto-generated constructor stub
     }
 
     @Override

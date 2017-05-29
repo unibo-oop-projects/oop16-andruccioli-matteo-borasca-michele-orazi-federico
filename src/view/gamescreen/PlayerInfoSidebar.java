@@ -54,13 +54,17 @@ public class PlayerInfoSidebar extends StackPane {
     public PlayerInfoSidebar() {
         final VBox nodesContainer = new VBox(SPACING);
 
-        final FlowPane playerAimContainer = new FlowPane(Orientation.HORIZONTAL);
+        /* Player aim labels */
+        final FlowPane playerAimContainer = new FlowPane(Orientation.VERTICAL);
         playerAimContainer.setMaxWidth(SIDEBAR_WIDTH);
+        playerAim.setPrefWidth(SIDEBAR_WIDTH);
+        playerAim.setWrapText(true);
         playerAimContainer.setPrefWrapLength(SIDEBAR_WIDTH);
         final Label target = new Label("Aim: ");
         target.setFont(new Font(LBL_AIM_FONT_SIZE));
         playerAimContainer.getChildren().addAll(target, playerAim);
 
+        /* Bonus card container implementation */
         final VBox cardsArea = new VBox();
         final JFXButton sendCombo = new JFXButton("Use Combo");
         final JFXButton bestCombo = new JFXButton("Use Best Combo");
@@ -72,8 +76,10 @@ public class PlayerInfoSidebar extends StackPane {
         cardsContainer.setMaxWidth(SIDEBAR_WIDTH);
         cardsContainer.setPrefTileHeight(TILE_SIZE);
         cardsContainer.setPrefTileWidth(TILE_SIZE);
+
+        /* Combo buttons handlers */
         sendCombo.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy()) {
+            if (isComboUsable()) {
                 ViewImpl.getIstance().getController().tradeCombo(new ArrayList<Card>(cardList).stream().map(c -> c.getCardType()).collect(Collectors.toList()));
                 ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
                 cardList.removeIf(c -> cardList.contains(c));
@@ -83,15 +89,23 @@ public class PlayerInfoSidebar extends StackPane {
             }
         });
         bestCombo.setOnMouseClicked(e -> {
-            if (ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy() && !ViewImpl.getIstance().getController().getBestCombo().isEmpty()) {
-                ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
-                ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
-                cardList.removeIf(c -> ViewImpl.getIstance().getController().getBestCombo().contains(c.getCardType()));
-                ViewImpl.getIstance().updateInfoPlayer();
+            if (isComboUsable()) {
+                if (!ViewImpl.getIstance().getController().getBestCombo().isEmpty()) {
+                    ViewImpl.getIstance().printError("No combo available!");
+                } else {
+                    ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
+                    ViewImpl.getIstance().setTanksToDeploy(ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy());
+                    cardList.removeIf(c -> ViewImpl.getIstance().getController().getBestCombo().contains(c.getCardType()));
+                    ViewImpl.getIstance().updateInfoPlayer();
+                }
             } else {
                 ViewImpl.getIstance().printError("AVAILABLE ONLY IN DEPLOYMENT PHASE!");
             }
         });
+
+        logger.setEditable(false);
+
+        /* Defining components size */
         sendCombo.setMaxWidth(Double.MAX_VALUE);
         bestCombo.setMaxWidth(Double.MAX_VALUE);
         cardsArea.getChildren().addAll(scrollingArea, btnContainer);
@@ -99,9 +113,6 @@ public class PlayerInfoSidebar extends StackPane {
         btnContainer.setAlignment(Pos.CENTER);
         HBox.setHgrow(sendCombo, Priority.ALWAYS);
         HBox.setHgrow(bestCombo, Priority.ALWAYS);
-
-        logger.setEditable(false);
-
         playerAimContainer.setMinSize(SIDEBAR_WIDTH, LBL_AIM_HEIGHT);
         scrollingArea.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
         logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
@@ -166,6 +177,10 @@ public class PlayerInfoSidebar extends StackPane {
                         this.cardList.remove(c);
                     }
         }));
+    }
+
+    private boolean isComboUsable() {
+        return ViewImpl.getIstance().getController().getGameStatus().equals(Status.DEPLOYMENT) && ViewImpl.getIstance().getPlayerList().getHead().getTanksToDeploy() == ViewImpl.getIstance().getTanksToDeploy();
     }
 
 }

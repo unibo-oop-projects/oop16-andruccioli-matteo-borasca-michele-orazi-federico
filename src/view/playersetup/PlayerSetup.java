@@ -28,16 +28,17 @@ import view.ViewImpl;
  * <ul>
  * <li>The HBox containing all nodes responsible of defining all player properties (name, color, type), 
  * <li>The players table in which are displayed all players that will actually play the game
- * <li>The StackPane containing map chooser and @see #startGame button
+ * <li>The StackPane containing map chooser and {@link #startGame} button
  * </ul>
  * <p>
- *  @see AddDataPanel
+ *  @see HeaderPanel
  *  @see PlayersTable
  */
 public class PlayerSetup extends Application {
 
     private static final double WIDTH = 900;
     private static final double HEIGHT = 600;
+
     private static final double INSETS = 15.0;
     private static final double SPACING = 15.0;
     private static final long SNACKBAR_TIMEOUT = 1000;
@@ -51,10 +52,10 @@ public class PlayerSetup extends Application {
     private final BorderPane mainPane = new BorderPane();
     private final TreeItem<TempPlayer> root = new TreeItem<>(new TempPlayer("Players", null, false, null));
     private final PlayersTable playerView = new PlayersTable(root); 
-    private final AddDataPanel addDataPane = new AddDataPanel(mainPane);
+    private final HeaderPanel headerPane = new HeaderPanel(mainPane);
     private final JFXSnackbar snackBar = new JFXSnackbar(mainPane);
     private final JFXButton startGame = new JFXButton();
-    private final JFXComboBox<Map> mapChooser = new JFXComboBox<>();
+    private final JFXComboBox<MapLabel> mapChooser = new JFXComboBox<>();
 
     @Override
     public void start(final Stage stage) {
@@ -64,7 +65,7 @@ public class PlayerSetup extends Application {
         scene.getStylesheets().add("/Style.css");
 
         /* Add 'addBtn' Button Listener */
-        registerAddBtnListener();
+        registerAddButtonListener();
 
         /* Add 'remove player' Listener */
         registerRemovePlayerListener();
@@ -72,8 +73,8 @@ public class PlayerSetup extends Application {
         /* Footer Panel */
         final StackPane footerPanel = new StackPane();
         final HBox container = new HBox(SPACING);
-        final ImageView startGameIcon = new ImageView(getClass().getResource(BATTLE_ICON_PATH).toExternalForm());
-        mapChooser.getItems().add(Map.getClassicMap());
+        final ImageView startGameIcon = new ImageView(PlayerSetup.class.getResource(BATTLE_ICON_PATH).toExternalForm());
+        mapChooser.getItems().add(MapLabel.getClassicMap());
 
         startGameIcon.setFitHeight(BATTLE_ICON_SIZE);
         startGameIcon.setFitWidth(BATTLE_ICON_SIZE);
@@ -89,10 +90,10 @@ public class PlayerSetup extends Application {
         startGame.getStyleClass().add("startgame-button");
 
         /* Add 'startGame' Button Listener */
-        registerStartBtnListener();
+        registerStartButtonListener();
 
         /* Add nodes to main panel */
-        mainPane.setTop(addDataPane);
+        mainPane.setTop(headerPane);
         mainPane.setCenter(playerView);
         mainPane.setBottom(footerPanel);
 
@@ -100,47 +101,44 @@ public class PlayerSetup extends Application {
         stage.show();
     }
 
-
     private void addTempPlayer(final String name, final Paint color, final Boolean isAI, final Color value) {
         root.getChildren().add(new TreeItem<>(new TempPlayer(name, color, isAI, value)));
         playerView.refresh();
     }
 
-    private void registerAddBtnListener() {
-        addDataPane.getAddBtn().setOnMouseClicked(e -> {
-            if (!(addDataPane.getTextField().getText().isEmpty()) && addDataPane.getColorPicker().getColor().isPresent()) {
-                if (root.getChildren().stream().anyMatch(p -> p.getValue().getName().equals(addDataPane.getTextField().getText()))) {
+    private void registerAddButtonListener() {
+        headerPane.getAddBtn().setOnMouseClicked(e -> {
+            if (!(headerPane.getTextField().getText().isEmpty()) && headerPane.getColorPicker().getColor().isPresent()) {
+                if (root.getChildren().stream().anyMatch(p -> p.getValue().getName().equals(headerPane.getTextField().getText()))) {
                     snackBar.show("Name already existing!", 1000);
                 } else {
-                    addTempPlayer(addDataPane.getTextField().getText(), addDataPane.getColorPicker().getColor().get(), addDataPane.getCheckBox().isSelected(), addDataPane.getColorPicker().getValue().get());
-                    addDataPane.getColorPicker().getButtonList().stream().filter(bt -> bt.getBackground().getFills().get(0).getFill().equals(addDataPane.getColorPicker().getColor().get())).findAny().ifPresent(c -> {
-                        c.setDisable(true);
-                        addDataPane.getTextField().setText("");
-                        addDataPane.getColorPicker().reset();
-                        addDataPane.getCheckBox().setSelected(false);
-                        });
+                    addTempPlayer(headerPane.getTextField().getText(), headerPane.getColorPicker().getColor().get(), headerPane.getCheckBox().isSelected(), headerPane.getColorPicker().getValue().get());
+                    headerPane.getTextField().setText("");
+                    headerPane.getColorPicker().reset();
+                    headerPane.getColorPicker().disableButton();
+                    headerPane.getCheckBox().setSelected(false);
                 }
             } else {
-                if (addDataPane.getTextField().getText().isEmpty()) {
+                if (headerPane.getTextField().getText().isEmpty()) {
                     snackBar.show("Please insert a valid name!", 1000);
                 } else 
-                if (!addDataPane.getColorPicker().getColor().isPresent()) {
+                if (!headerPane.getColorPicker().getColor().isPresent()) {
                     snackBar.show("Please select a valid color!", 1000);
                 }
             }
         if (root.getChildren().size() == (MAX_N_PLAYERS)) {
-            addDataPane.getAddBtn().setDisable(true);
+            headerPane.getAddBtn().setDisable(true);
         }
     });
  }
 
-    private void registerStartBtnListener() {
+    private void registerStartButtonListener() {
         startGame.setOnMouseClicked(e -> {
             if (root.getChildren().size() < MIN_N_PLAYERS) {
                 snackBar.show("Please insert " + MIN_N_PLAYERS +  " players!", SNACKBAR_TIMEOUT);
             } else {
                 if (mapChooser.getValue() == null) {
-                    mapChooser.setValue(Map.getClassicMap());
+                    mapChooser.setValue(MapLabel.getClassicMap());
                 }
                 ViewImpl.getIstance().setGameMap(mapChooser.getValue());
                 ViewImpl.getIstance().getController().initialization(root.getChildren().stream().filter(p -> p.isLeaf()).map(m -> m.getValue().toTriple()).collect(Collectors.toList()), mapChooser.getValue().getMapType());
@@ -153,8 +151,8 @@ public class PlayerSetup extends Application {
         root.getChildren().addListener((ListChangeListener<? super TreeItem<TempPlayer>>) c -> {
             while (c.next()) {
                 if (c.wasRemoved()) {
-                    addDataPane.getColorPicker().refreshButtonList(c.getRemoved().get(0).getValue().getColorValue());
-                    addDataPane.getAddBtn().setDisable(false);
+                    headerPane.getColorPicker().refreshButtonList(c.getRemoved().get(0).getValue().getColorValue());
+                    headerPane.getAddBtn().setDisable(false);
                 }
             }
         });

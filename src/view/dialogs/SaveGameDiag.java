@@ -14,7 +14,7 @@ import view.mainmenu.MainMenu;
 
 /**
  * 
- * Class for dialog...
+ * Show a message dialog. It asks the player how to name the save.
  *
  */
 public class SaveGameDiag extends JFXDialog {
@@ -43,7 +43,7 @@ public class SaveGameDiag extends JFXDialog {
 
     /**
      * 
-     * Register listeners of two buttons (Ok/No).
+     * Register listener of 'Done' button.
      * 
      */
     private void registerListeners() {

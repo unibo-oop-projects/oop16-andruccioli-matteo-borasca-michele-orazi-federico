@@ -10,7 +10,7 @@ import javafx.scene.text.Text;
 
 /**
  * 
- * Class for dialog...
+ * Show a message dialog. It asks the player if he wants to exit or remain into the game.
  *
  */
 public class CloseGameDiag extends JFXDialog {

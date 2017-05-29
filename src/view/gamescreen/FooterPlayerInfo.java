@@ -9,7 +9,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import model.player.PlayerInfo;
 import view.gamescreen.events.InfoPlayerEvent;
-import view.gamescreen.listeners.InfoPlayerListener;
+import view.gamescreen.handlers.InfoPlayerListener;
 
 
 
