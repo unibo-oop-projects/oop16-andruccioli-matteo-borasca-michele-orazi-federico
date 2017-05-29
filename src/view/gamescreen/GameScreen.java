@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import view.ViewImpl;
 
@@ -26,6 +27,9 @@ public class GameScreen extends Application {
     private final Toolbar toolbar = new Toolbar();
     private final FooterBattleInfo footerBattleInfo = new FooterBattleInfo();
     private final FooterPlayerInfo footerPlayerInfo = new FooterPlayerInfo();
+    
+    private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
+    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 
     @Override
     public void start(final Stage stage) {
@@ -33,7 +37,7 @@ public class GameScreen extends Application {
         ViewImpl.getIstance().registerGameScreen(this);
 
         final BorderPane mainPane = new BorderPane();
-        final Scene scene = new Scene(mainPane);
+        final Scene scene = new Scene(mainPane, WIDTH, HEIGHT);
         scene.getStylesheets().add("/Style.css");
 
 

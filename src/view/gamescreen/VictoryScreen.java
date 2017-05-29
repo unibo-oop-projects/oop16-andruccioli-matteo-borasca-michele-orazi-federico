@@ -13,6 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import view.ViewImpl;
 /**
@@ -27,6 +28,9 @@ public class VictoryScreen extends Scene {
     private static final Label VICTORY_MSG = new Label("Congratulations " + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!");
     private static final double SPACING = 15;
     private static final double INSETS = 7;
+    
+    private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
+    private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 
     /**
      * 
@@ -34,11 +38,13 @@ public class VictoryScreen extends Scene {
      * 
      */
     public VictoryScreen() {
-        super(new BorderPane());
+        super(new BorderPane(), WIDTH, HEIGHT);
 
         /* Main Window */
         final VBox mainPane = new VBox();
         final ImageView victoryImg = new ImageView(getClass().getResource("/images/victory.png").toExternalForm());
+        victoryImg.setFitHeight(HEIGHT / 2);
+        victoryImg.setFitHeight(WIDTH / 2);
         VICTORY_MSG.setFont(new Font(32));
         mainPane.setAlignment(Pos.TOP_CENTER);
 
