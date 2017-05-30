@@ -155,6 +155,9 @@ public class TestAIAttack {
             this.state5.setPlayer(gg);
             this.gg.addState(this.state5);
             this.tay.removeState(this.state5);
+            if (this.tay.getRegions().contains(this.state5.getRegion())) {
+                this.tay.removeRegion(this.state5.getRegion());
+            }
 
         }
 
