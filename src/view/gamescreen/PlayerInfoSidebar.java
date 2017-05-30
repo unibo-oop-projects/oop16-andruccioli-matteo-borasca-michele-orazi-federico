@@ -90,7 +90,7 @@ public class PlayerInfoSidebar extends StackPane {
         });
         bestCombo.setOnMouseClicked(e -> {
             if (isComboUsable()) {
-                if (!ViewImpl.getIstance().getController().getBestCombo().isEmpty()) {
+                if (ViewImpl.getIstance().getController().getBestCombo().isEmpty()) {
                     ViewImpl.getIstance().printError("No combo available!");
                 } else {
                     ViewImpl.getIstance().getController().tradeCombo(ViewImpl.getIstance().getController().getBestCombo());
