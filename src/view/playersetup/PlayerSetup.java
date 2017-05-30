@@ -114,8 +114,8 @@ public class PlayerSetup extends Application {
                 } else {
                     addTempPlayer(headerPane.getTextField().getText(), headerPane.getColorPicker().getColor().get(), headerPane.getCheckBox().isSelected(), headerPane.getColorPicker().getValue().get());
                     headerPane.getTextField().setText("");
-                    headerPane.getColorPicker().reset();
                     headerPane.getColorPicker().disableButton();
+                    headerPane.getColorPicker().reset();
                     headerPane.getCheckBox().setSelected(false);
                 }
             } else {
