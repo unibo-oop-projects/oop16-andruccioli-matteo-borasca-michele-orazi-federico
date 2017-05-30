@@ -2,7 +2,7 @@ package model;
 
 /**
  * 
- * Class that manages the actual saved memento, is a thread-safe Singleton.
+ * Singleton that manages the actual saved {@link model.ModelMemento}.
  *
  */
 public final class CareMementoTaker {
@@ -24,7 +24,7 @@ public final class CareMementoTaker {
     /**
      * 
      * @param memento
-     *            Memento to save.
+     *            {@link model.ModelMemento} to save.
      */
     public void addMemento(final ModelMemento memento) {
         this.memento = memento;
@@ -32,7 +32,7 @@ public final class CareMementoTaker {
 
     /**
      * 
-     * @return The memento
+     * @return The {@link model.ModelMemento} stored.
      */
     public ModelMemento getMemento() {
         return this.memento;

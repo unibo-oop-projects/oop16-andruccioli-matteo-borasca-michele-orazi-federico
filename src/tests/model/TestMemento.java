@@ -21,7 +21,7 @@ import org.junit.Test;
  */
 public class TestMemento {
 
-    private static final int STATES_NUMBER = 5;
+    private static final int STATES_NUMBER = 7;
     /**
      * 
      */
@@ -45,5 +45,7 @@ public class TestMemento {
             assertTrue(tf.getStatesMap().containsKey(s.getName()));
         }
         assertEquals(memento.getRegions().size(), 2);
+        assertEquals(memento.getPlayers().getHead().getName(), "Michele");
+        assertEquals(memento.getMap(), MapType.ClassicMap);
     }
 }
