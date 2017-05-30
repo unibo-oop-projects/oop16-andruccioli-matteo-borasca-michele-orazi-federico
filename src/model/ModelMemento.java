@@ -13,8 +13,7 @@ import utils.enumerations.MapType;
 
 /**
  * Captures and externalises a partial snapshot of a Model's subclass internal state, so that the subclass can be
- * restored to this state later.
- * It's designed to be serializable so that can be used as save.
+ * serialized or loaded from a file.
  */
 public class ModelMemento implements Serializable {
 
