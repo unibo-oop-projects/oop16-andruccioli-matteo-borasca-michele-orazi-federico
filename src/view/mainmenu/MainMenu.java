@@ -1,6 +1,5 @@
 package view.mainmenu;
 
-import java.awt.Desktop;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -70,7 +69,7 @@ public final class MainMenu extends Application {
                 final File temp = File.createTempFile("manual", ".pdf");
                 temp.deleteOnExit();
                 Files.copy(MainMenu.class.getResourceAsStream(GAMERULES_PATH), Paths.get(temp.toURI()), StandardCopyOption.REPLACE_EXISTING);
-                Desktop.getDesktop().open(temp);
+                getHostServices().showDocument(temp.toURI().toString());
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
