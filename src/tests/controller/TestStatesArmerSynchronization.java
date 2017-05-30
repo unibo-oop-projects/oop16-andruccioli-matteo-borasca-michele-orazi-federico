@@ -5,9 +5,10 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -69,9 +70,9 @@ public class TestStatesArmerSynchronization {
                 assertTrue("Error: StatesArmer not alive", statesArmer.isAlive());
                 assertSame("Error: StatesArmer not waiting", statesArmer.getState(), Thread.State.WAITING);
                 assertSame("Incorrect status", ControllerFactory.getController().getGameStatus(), Status.INITIALIZATION);
-                final TanksAnalyst tanksAnalyst = new TanksAnalyst(model, this.dummyView, 
-                                                new ArrayList<>(Arrays.asList(
-                                                        new Pair<>(model.getActualPlayer().getStates().stream().findFirst().get(), model.getActualPlayer().getTanksToDeploy()))));
+                final Map<StateInfo, Integer> tmpMap = new HashMap<>();
+                tmpMap.put(model.getActualPlayer().getStates().stream().findFirst().get(), model.getActualPlayer().getTanksToDeploy());
+                final TanksAnalyst tanksAnalyst = new TanksAnalyst(model, this.dummyView, tmpMap);
                 tanksAnalyst.start();
                 try {
                     Thread.sleep(WAITING_TIME);

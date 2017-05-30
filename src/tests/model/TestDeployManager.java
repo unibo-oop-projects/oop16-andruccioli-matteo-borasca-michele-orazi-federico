@@ -2,16 +2,15 @@ package tests.model;
 
 import static org.junit.Assert.assertEquals;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+
 import org.junit.Test;
 
-import javafx.util.Pair;
 import model.DeployManager;
 import model.exceptions.GameOverException;
 import model.player.Player;
-import model.state.State;
+import model.state.StateInfo;
 
 /**
  * A class for testing {@link model.DeployManager}.
@@ -34,8 +33,8 @@ public class TestDeployManager {
         dm.init(tf.getPlayers());
         while (!dm.isDeploymentPhaseFinished()) {
             dm.setTanksToDeploy();
-            final List<Pair<State, Integer>> choice1 = new ArrayList<>(
-                    Arrays.asList(new Pair<State, Integer>(tf.getStatesMap().get(ITALY), tf.getStatesMap().get(ITALY).getPlayer().getTanksToDeploy())));
+            final Map<StateInfo, Integer> choice1 = new HashMap<>();
+            choice1.put(tf.getStatesMap().get(ITALY), tf.getStatesMap().get(ITALY).getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice1);
             } catch (IllegalArgumentException | GameOverException e) {
@@ -44,8 +43,8 @@ public class TestDeployManager {
             choice1.clear();
             tf.getPlayers().shift();
             dm.setTanksToDeploy();
-            final List<Pair<State, Integer>> choice2 = new ArrayList<>(
-                    Arrays.asList(new Pair<State, Integer>(tf.getStatesMap().get("Germany"), tf.getStatesMap().get("Germany").getPlayer().getTanksToDeploy())));
+            final Map<StateInfo, Integer> choice2 = new HashMap<>();
+            choice2.put(tf.getStatesMap().get("Germany"), tf.getStatesMap().get("Germany").getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice2);
             } catch (IllegalArgumentException | GameOverException e) {
@@ -54,8 +53,8 @@ public class TestDeployManager {
             choice2.clear();
             tf.getPlayers().shift();
             dm.setTanksToDeploy();
-            final List<Pair<State, Integer>> choice3 = new ArrayList<>(
-                    Arrays.asList(new Pair<State, Integer>(tf.getStatesMap().get("Cina"), tf.getStatesMap().get("Cina").getPlayer().getTanksToDeploy())));
+            final Map<StateInfo, Integer> choice3 = new HashMap<>();
+            choice3.put(tf.getStatesMap().get("China"), tf.getStatesMap().get("China").getPlayer().getTanksToDeploy());
             try {
                 dm.assignmentCheck(choice3);
             } catch (IllegalArgumentException | GameOverException e) {
@@ -70,7 +69,7 @@ public class TestDeployManager {
         }
         assertEquals(tf.getStatesMap().get(ITALY).getTanks(), NUMBER_OF_TANKS_AFTER_DEPLOYMENT);
         assertEquals(tf.getStatesMap().get("Germany").getTanks(), NUMBER_OF_TANKS_GERMANY);
-        assertEquals(tf.getStatesMap().get("Cina").getTanks(), NUMBER_OF_TANKS_AFTER_DEPLOYMENT);
+        assertEquals(tf.getStatesMap().get("China").getTanks(), NUMBER_OF_TANKS_AFTER_DEPLOYMENT);
 
         try {
             dm.movementStateCheck(tf.getStatesMap().get(ITALY), tf.getStatesMap().get("Spain"), NUMBER_OF_TANKS_AFTER_MOVEMENT);

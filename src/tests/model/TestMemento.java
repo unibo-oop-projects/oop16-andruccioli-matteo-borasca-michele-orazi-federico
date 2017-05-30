@@ -40,7 +40,6 @@ public class TestMemento {
         assertEquals(memento.getCards(), Collections.EMPTY_LIST);
         assertEquals(memento.getPlayers().size(), 3);
         assertEquals(memento.getPlayers().getHead().getName(), tf.getPlayers().getHead().getName());
-        assertEquals(memento.getPlayers().getNext().getName(), tf.getPlayers().getNext().getName());
         assertEquals(memento.getStates().size(), STATES_NUMBER);
         for (final State s : memento.getStates()) {
             assertTrue(tf.getStatesMap().containsKey(s.getName()));

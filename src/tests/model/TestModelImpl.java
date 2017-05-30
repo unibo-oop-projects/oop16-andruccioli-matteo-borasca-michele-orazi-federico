@@ -140,10 +140,10 @@ public class TestModelImpl {
         model.shiftPlayer();
         model.saveOnFile("pippo");
         final ModelMemento mementoLoaded = LoadingManager.getInstance().loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\pippo.rsk"));
-        final List<String> playersNames = model.getPlayers().stream().map(e -> e.getName()).collect(Collectors.toList());
-        final List<Color> playersColors = model.getPlayers().stream().map(e -> e.getColor()).collect(Collectors.toList());
-        final List<ControlType> playersControlType = model.getPlayers().stream().map(e -> e.playerType()).collect(Collectors.toList());
-        final List<Integer> playersTanksToDeploy = model.getPlayers().stream().map(e -> e.getTotalTanksToDeploy()).collect(Collectors.toList());
+        final List<String> playersNames = model.getPlayers().toStream().map(e -> e.getName()).collect(Collectors.toList());
+        final List<Color> playersColors = model.getPlayers().toStream().map(e -> e.getColor()).collect(Collectors.toList());
+        final List<ControlType> playersControlType = model.getPlayers().toStream().map(e -> e.playerType()).collect(Collectors.toList());
+        final List<Integer> playersTanksToDeploy = model.getPlayers().toStream().map(e -> e.getTotalTanksToDeploy()).collect(Collectors.toList());
         final Set<String> statesNames = model.getStates().stream().map(e -> e.getName()).collect(Collectors.toSet());
         final Set<String> regionsNames = this.regionsSet.stream().map(e -> e.getName()).collect(Collectors.toSet());
         //In these checks the list is loaded thus the objects where the information is placed are different but

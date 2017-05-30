@@ -13,7 +13,10 @@ import model.exceptions.GameOverException;
  */
 public class TestAttackManager {
 
-    private static final int SPAIN_INITIAL_TANKS = 5;
+    private static final String ITALY = "Italy";
+    private static final String GERMANY = "Germany";
+    private static final int NUMBER_OF_TANKS_AFTER_ATTACK = 5;
+
     /**
      * 
      */
@@ -23,50 +26,50 @@ public class TestAttackManager {
         final AttackManager am = AttackManager.getInstance();
         am.init(tf.getPlayers());
         try {
-            am.attackStateCheck(
-                    tf.getStatesMap().get("Italy"),
-                    tf.getStatesMap().get("Germany"), 3);
+            am.attackStateCheck(tf.getStatesMap().get(ITALY), tf.getStatesMap().get(GERMANY), 3);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
         try {
             am.evaluateResults();
         } catch (GameOverException e) {
-            e.printStackTrace();
+            System.out.println(tf.getPlayers().getHead().getName() + " has won the game! His objective was "
+                    + tf.getPlayers().getHead().getAim().toString());
         }
         System.out.println("Conquered: " + am.hasConquered());
         if (am.hasConquered()) {
-            assertEquals(tf.getPlayers().size(), 2);
-            am.moveTanks(2);
-            assertTrue(am.hasConquered());
-            tf.getPlayers().getHead().getStates().contains(tf.getStatesMap().get("Germany"));
-            assertEquals(tf.getStatesMap().get("Germany").getTanks(), SPAIN_INITIAL_TANKS);
-            assertEquals(tf.getPlayers().getHead().getRegions().size(), 1);
-            assertTrue(tf.getPlayers().getHead().getRegions().contains(tf.getStatesMap().get("Italy").getRegion()));
-            assertEquals(tf.getPlayers().getHead().getBonusCardsList().size(), 1);
-            tf.getPlayers().shift();
+            assertEquals(tf.getPlayers().getHead().getStates().size(), NUMBER_OF_TANKS_AFTER_ATTACK);
+            assertEquals(tf.getStatesMap().get(GERMANY).getTanks(), 3);
+            assertEquals(tf.getStatesMap().get("Scandinavia").getPlayer().getStates().size(), 1);
             try {
-                am.attackStateCheck(
-                        tf.getStatesMap().get("Cina"),
-                        tf.getStatesMap().get("Japan"), 3);
+                am.moveTanks(2);
+            } catch (IllegalArgumentException e) {
+                e.printStackTrace();
+            }
+            assertEquals(tf.getStatesMap().get(GERMANY).getTanks(), NUMBER_OF_TANKS_AFTER_ATTACK);
+            assertEquals(tf.getStatesMap().get(ITALY).getTanks(), 1);
+            try {
+                am.attackStateCheck(tf.getStatesMap().get(GERMANY), tf.getStatesMap().get("Scandinavia"), 3);
             } catch (IllegalArgumentException e) {
                 e.printStackTrace();
             }
             try {
                 am.evaluateResults();
             } catch (GameOverException e) {
-                e.printStackTrace();
+                System.out.println(tf.getPlayers().getHead().getName() + " has won the game! His objective was "
+                        + tf.getPlayers().getHead().getAim().toString());
             }
             System.out.println("Conquered: " + am.hasConquered());
             if (am.hasConquered()) {
-                assertEquals(tf.getPlayers().getHead().getStates().size(), 2);
+                assertTrue(tf.getPlayers().getHead().getRegions().contains(tf.getStatesMap().get(ITALY).getRegion()));
                 assertEquals(tf.getPlayers().getHead().getRegions().size(), 1);
-                assertEquals(tf.getStatesMap().get("Japan").getTanks(), 3);
-                assertTrue(tf.getStatesMap().get("Japan").getPlayer().equals(tf.getPlayers().getHead()));
+                assertTrue(tf.getPlayers().getHead().getRegions().contains(tf.getStatesMap().get(ITALY).getRegion()));
                 assertEquals(tf.getPlayers().getHead().getBonusCardsList().size(), 1);
-            } else {
-                assertEquals(tf.getStatesMap().get("Cina").getTanks(), 4);
+                assertEquals(tf.getPlayers().size(), 2);
             }
+        } else {
+            assertEquals(tf.getStatesMap().get(ITALY).getTanks(), NUMBER_OF_TANKS_AFTER_ATTACK);
+            assertEquals(tf.getStatesMap().get(GERMANY).getTanks(), 1);
         }
     }
 

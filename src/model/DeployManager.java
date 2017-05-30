@@ -1,10 +1,9 @@
 package model;
 
-import java.util.List;
-import javafx.util.Pair;
+import java.util.Map;
 import model.exceptions.GameOverException;
 import model.player.Player;
-import model.region.Region;
+import model.state.StateInfo;
 import model.state.State;
 import utils.CircularList;
 import utils.HistoryLog;
@@ -47,20 +46,18 @@ public final class DeployManager implements DeployManagerInterface {
     }
 
     @Override
-    public void assignmentCheck(final List<Pair<State, Integer>> choice)
+    public void assignmentCheck(final Map<StateInfo, Integer> choice)
             throws IllegalArgumentException, GameOverException {
         if (!this.initialized) {
             throw new IllegalStateException(NOT_INITIALIZED_ERROR_MESSAGE);
         }
-        for (final Pair<State, Integer> p : choice) {
-            if (!p.getKey().getPlayer().equals(this.players.getHead())) {
-                throw new IllegalArgumentException("Cannot deploy tanks in " + p.getKey().getName() + ".");
-            }
-        }
+        choice.entrySet().stream().filter(e -> !e.getKey().getPlayer().equals(this.players.getHead())).findFirst().ifPresent(o -> {
+            throw new IllegalArgumentException("Cannot deploy tanks in " + o.getKey().getName() + ".");
+        }); 
         String temp = this.players.getHead().getName() + " added: ";
-        for (final Pair<State, Integer> p : choice) {
-            p.getKey().addTanks(p.getValue());
-            temp += p.getValue() + " tanks in " + p.getKey().getName() + ", ";
+        for (final Map.Entry<StateInfo, Integer> e : choice.entrySet()) {
+            e.getKey().forwarder().addTanks(e.getValue());
+            temp += e.getValue() + " tanks in " + e.getKey().getName() + ", ";
         }
         HistoryLog.getLog().send(temp);
         this.players.getHead().resetTanksToDeploy();
@@ -76,15 +73,15 @@ public final class DeployManager implements DeployManagerInterface {
         }
         if (this.phaseFinished) {
             return true;
-    }
-    if (this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0) {
-                    if (!this.phaseFinished) {
-                            this.phaseFinished = true;
-                    }
-                    return true;
-            } else {
-                    return false;
+        }
+        if (this.players.getHead().getTotalTanksToDeploy() == 0 && this.players.getHead().getTanksToDeploy() == 0) {
+            if (!this.phaseFinished) {
+                this.phaseFinished = true;
             }
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override
@@ -146,9 +143,7 @@ public final class DeployManager implements DeployManagerInterface {
         } else {
             this.players.getHead().addTanksToDeploy(this.players.getHead().getStates().size() / 3);
         }
-        for (final Region r : this.players.getHead().getRegions()) {
-            this.players.getHead().addTanksToDeploy(r.getBonusTanks());
-        }
+        this.players.getHead().getRegions().stream().forEach(r -> this.players.getHead().addTanksToDeploy(r.getBonusTanks()));
     }
 
 }

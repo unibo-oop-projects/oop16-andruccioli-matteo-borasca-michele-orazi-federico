@@ -126,7 +126,7 @@ public class ModelImpl implements Model {
 
     @Override
     public boolean allAIPlayers() {
-        return this.players.stream().filter(player -> player.playerType().equals(ControlType.AI)).count() == this.players.size();
+        return this.players.toStream().filter(player -> player.playerType().equals(ControlType.AI)).count() == this.players.size();
     }
 
 }

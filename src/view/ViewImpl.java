@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -43,7 +44,7 @@ public final class ViewImpl implements View {
 
     private int tanksToDeploy;
 
-    private final List<Pair<StateInfo, Integer>> deployStateList = new ArrayList<>();
+    private final java.util.Map<StateInfo, Integer> deployStateList = new HashMap<>();
     private Optional<StateInfo> fromState = Optional.empty();
     private Optional<StateInfo> toState = Optional.empty();
     private Optional<StateInfo> atkState = Optional.empty();
@@ -276,7 +277,7 @@ public final class ViewImpl implements View {
      *          The list of state.
      * 
      */
-    public List<Pair<StateInfo, Integer>> getDeployStateList() {
+    public java.util.Map<StateInfo, Integer> getDeployStateList() {
         return this.deployStateList;
     }
 
