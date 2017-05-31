@@ -5,8 +5,8 @@ import java.util.stream.Stream;
 
 /**
  * 
- * An immutable Circular list of elements of type X. A circular list is
- * constructed from a standard list, when the end of the list is reached the
+ * A Circular list of elements of type E. A circular list is
+ * constructed from a {@link java.util.List}, when the end of the list is reached the
  * pointer returns to the beginning.
  * 
  * @param <E>
