@@ -3,6 +3,7 @@ package view;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
@@ -40,13 +41,11 @@ public final class ViewImpl implements View {
 
     private MapLabel gameMap;
 
-    private boolean deployPhaseCheck;
-
     private int tanksToDeploy;
 
-    private final java.util.Map<StateInfo, Integer> deployStateList = new HashMap<>();
-    private Optional<StateInfo> fromState = Optional.empty();
-    private Optional<StateInfo> toState = Optional.empty();
+    private final Map<StateInfo, Integer> deployStateList = new HashMap<>();
+    private Optional<StateInfo> originState = Optional.empty();
+    private Optional<StateInfo> destinationState = Optional.empty();
     private Optional<StateInfo> atkState = Optional.empty();
     private Optional<StateInfo> defState = Optional.empty();
 
@@ -179,10 +178,8 @@ public final class ViewImpl implements View {
     public void showVictory() {
         final VictoryScreen vs = new VictoryScreen();
         Platform.runLater(() -> {
-            ((Stage) gameScreen.getWorldMap().getScene().getWindow()).setScene(vs);
-            ((Stage) vs.getWindow()).sizeToScene();
-            ((Stage) vs.getWindow()).setFullScreen(false);
-            ((Stage) vs.getWindow()).setFullScreen(true);
+            ((Stage) gameScreen.getWorldMap().getScene().getWindow()).getScene().setRoot(vs);
+
             this.restoreViewToInitialValues();
         });
 
@@ -191,7 +188,6 @@ public final class ViewImpl implements View {
 
     @Override
     public void deployPhaseFinished() {
-        this.deployPhaseCheck = true;
         this.controller.initBattle();
     }
 
@@ -277,19 +273,8 @@ public final class ViewImpl implements View {
      *          The list of state.
      * 
      */
-    public java.util.Map<StateInfo, Integer> getDeployStateList() {
+    public Map<StateInfo, Integer> getDeployStateList() {
         return this.deployStateList;
-    }
-
-    /**
-     * 
-     * Return the check on the status of initial deployment phase.
-     * 
-     * @return
-     *          The check value.
-     */
-    public boolean isDeploymentFinished() {
-        return this.deployPhaseCheck;
     }
 
     /**
@@ -427,8 +412,8 @@ public final class ViewImpl implements View {
         gameScreen.getFooterPlayerInfo().resetStateInfo();
         this.atkState = Optional.empty();
         this.defState = Optional.empty();
-        this.fromState = Optional.empty();
-        this.toState = Optional.empty();
+        this.originState = Optional.empty();
+        this.destinationState = Optional.empty();
         if (getController().getGameStatus().equals(Status.MOVEMENT)) {
             gameScreen.getFooterBattleInfo().setMoveButton(false);
         }
@@ -462,14 +447,14 @@ public final class ViewImpl implements View {
     }
 
     /**
-     * Getter for fromState.
+     * Getter for originState.
      * 
      * @return
      *          The state from which move tanks.
      * 
      */
-    public Optional<StateInfo> getFromState() {
-        return fromState;
+    public Optional<StateInfo> getOriginState() {
+        return originState;
     }
 
     /**
@@ -480,8 +465,8 @@ public final class ViewImpl implements View {
      *                  The actual State
      * 
      */
-    public void setFromState(final StateInfo fromState) {
-        this.fromState = Optional.of(fromState);
+    public void setOriginState(final StateInfo fromState) {
+        this.originState = Optional.of(fromState);
         gameScreen.getWorldMap().getMoverSlider().setMax();
         if (gameScreen.getFooterBattleInfo().getMove().isVisible()) {
             gameScreen.getWorldMap().getMoverSlider().setVisible(true);
@@ -491,14 +476,14 @@ public final class ViewImpl implements View {
 
     /**
      * 
-     * Getter for toState.
+     * Getter for destinationState.
      * 
      * @return
      *          The state to which move tanks.
      * 
      */
-    public Optional<StateInfo> getToState() {
-        return toState;
+    public Optional<StateInfo> getDestState() {
+        return destinationState;
     }
 
     /**
@@ -509,8 +494,8 @@ public final class ViewImpl implements View {
      *              The actual state.
      * 
      */
-    public void setToState(final StateInfo toState) {
-        this.toState = Optional.of(toState);
+    public void setDestState(final StateInfo toState) {
+        this.destinationState = Optional.of(toState);
     }
 
     /**
@@ -523,7 +508,6 @@ public final class ViewImpl implements View {
         gameScreen.getFooterBattleInfo().getChildren().clear();
         gameScreen.getFooterPlayerInfo().getChildren().clear();
         gameScreen.getWorldMap().getChildren().clear();
-        this.deployPhaseCheck = false;
     }
 
     /**

@@ -5,7 +5,6 @@ import com.jfoenix.controls.JFXButton;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
@@ -23,13 +22,12 @@ import view.ViewImpl;
  * @see GameScreen
  *
  */
-public class VictoryScreen extends Scene {
+public class VictoryScreen extends BorderPane {
 
     private static final double SPACING = 15;
     private static final double INSETS = 7;
     private static final double VICTORYIMG_SCALEFACT = 0.7;
 
-    private static final double WIDTH = Screen.getPrimary().getBounds().getWidth();
     private static final double HEIGHT = Screen.getPrimary().getBounds().getHeight();
 
     /**
@@ -38,8 +36,6 @@ public class VictoryScreen extends Scene {
      * 
      */
     public VictoryScreen() {
-        super(new BorderPane(), WIDTH, HEIGHT);
-
         /* Main Window */
         final VBox mainPane = new VBox();
         final Label victoryMsg = new Label("Congratulations " + ViewImpl.getIstance().getPlayerList().getHead().getName() + "!");
@@ -77,8 +73,8 @@ public class VictoryScreen extends Scene {
         HBox.setHgrow(exit, Priority.ALWAYS);
         mainPane.getChildren().addAll(victoryImg, victoryMsg);
         buttonsContainer.getChildren().addAll(toMainMenu, exit);
-        ((BorderPane) getRoot()).setCenter(mainPane);
-        ((BorderPane) getRoot()).setBottom(buttonsContainer);
+        this.setCenter(mainPane);
+        this.setBottom(buttonsContainer);
 
         this.getStylesheets().add("/Style.css");
     }

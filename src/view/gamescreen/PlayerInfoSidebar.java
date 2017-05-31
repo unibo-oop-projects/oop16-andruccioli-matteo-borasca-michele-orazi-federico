@@ -13,10 +13,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.control.TextArea;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -31,13 +30,12 @@ import view.ViewImpl;
  * state info and the last shows all player's bonus card.
  *
  */
-public class PlayerInfoSidebar extends StackPane {
+public class PlayerInfoSidebar extends BorderPane {
 
     private static final double SIDEBAR_HEIGHT = Screen.getPrimary().getBounds().getHeight() / 1.20;
     private static final double SIDEBAR_WIDTH = Screen.getPrimary().getBounds().getWidth() / 6;
     private static final double TILE_SIZE = 76;
     private static final double SPACING = 100;
-    private static final double LBL_AIM_HEIGHT = 35;
     private static final double LBL_AIM_FONT_SIZE = 28;
 
     private final TilePane cardsContainer = new TilePane(Orientation.HORIZONTAL, 20, 20);
@@ -52,16 +50,14 @@ public class PlayerInfoSidebar extends StackPane {
      * 
      */
     public PlayerInfoSidebar() {
-        final VBox nodesContainer = new VBox(SPACING);
-
         /* Player aim labels */
-        final FlowPane playerAimContainer = new FlowPane(Orientation.VERTICAL);
+        final VBox playerAimContainer = new VBox();
         playerAimContainer.setMaxWidth(SIDEBAR_WIDTH);
         playerAim.setPrefWidth(SIDEBAR_WIDTH);
         playerAim.setWrapText(true);
-        playerAimContainer.setPrefWrapLength(SIDEBAR_WIDTH);
         final Label target = new Label("Aim: ");
         target.setFont(new Font(LBL_AIM_FONT_SIZE));
+        playerAimContainer.setMinHeight(SIDEBAR_HEIGHT / 3);
         playerAimContainer.getChildren().addAll(target, playerAim);
 
         /* Bonus card container implementation */
@@ -113,13 +109,13 @@ public class PlayerInfoSidebar extends StackPane {
         btnContainer.setAlignment(Pos.CENTER);
         HBox.setHgrow(sendCombo, Priority.ALWAYS);
         HBox.setHgrow(bestCombo, Priority.ALWAYS);
-        playerAimContainer.setMinSize(SIDEBAR_WIDTH, LBL_AIM_HEIGHT);
-        scrollingArea.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
-        logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 2 - LBL_AIM_HEIGHT - SPACING * 2);
+        scrollingArea.setPrefSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 3 - SPACING);
+        logger.setMinSize(SIDEBAR_WIDTH, SIDEBAR_HEIGHT / 3 - SPACING);
         scrollingArea.setFitToWidth(true);
 
-        nodesContainer.getChildren().addAll(playerAimContainer,  cardsArea, logger);
-        this.getChildren().add(nodesContainer);
+        this.setTop(playerAimContainer);
+        this.setCenter(cardsArea);
+        this.setBottom(logger);
     }
 
     /**

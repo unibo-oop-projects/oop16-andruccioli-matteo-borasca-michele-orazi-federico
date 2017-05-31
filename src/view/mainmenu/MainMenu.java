@@ -11,6 +11,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -96,6 +97,11 @@ public final class MainMenu extends Application {
         buttonContainer.getChildren().addAll(logo, newGame, loadGame, gameRules, options, exit);
         buttonContainer.setAlignment(Pos.CENTER);
         mainPane.getChildren().add(buttonContainer);
+
+        /* Add icon */
+        final Image icon = new Image(MainMenu.class.getResource("/images/icon.png").toExternalForm());
+        stage.getIcons().add(icon);
+
         /* Reset Focus. */
         mainPane.requestFocus();
 

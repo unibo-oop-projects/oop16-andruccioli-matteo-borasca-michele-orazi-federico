@@ -9,7 +9,7 @@ import view.ViewImpl;
 
 /**
  * 
- * TODO.
+ * Event handler to manage all clicks in GameStateButton. It has variable behavior related on which game state is current active.
  *
  */
 public class GameStateButtonListener implements EventHandler<Event> {
@@ -53,5 +53,6 @@ public class GameStateButtonListener implements EventHandler<Event> {
         default:
             break;
         }
+    //ViewImpl.getIstance().showVictory();
     }
 }

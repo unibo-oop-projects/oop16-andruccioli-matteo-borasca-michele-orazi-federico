@@ -11,7 +11,7 @@ import view.ViewImpl;
 
 /**
  * 
- * Show a message dialog. It asks the player if he wants to move or not tanks after he conquered a state.
+ * Show a message dialog. It asks the player how much tanks move (or not) into state conquered.
  *
  */
 public class TanksMovementAfterAttackDiag extends JFXDialog {

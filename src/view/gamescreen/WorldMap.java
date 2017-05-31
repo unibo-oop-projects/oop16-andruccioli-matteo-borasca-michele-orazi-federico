@@ -218,7 +218,9 @@ public class WorldMap extends StackPane {
 
     /**
      * 
-     * It shows the dialog to move tanks.
+     * It shows the dialog to move tanks. It's the final movement phase movement.
+     * 
+     * @see TanksMovementDiag
      * 
      */
     public void showMoveTanksDiag() {
@@ -265,7 +267,9 @@ public class WorldMap extends StackPane {
     }
 
     /**
-     * It shows the dialog.
+     * It shows the dialog to let user decide how much tanks move to conquered state.
+     * 
+     * @see TanksMovementAfterAttackDiag
      */
     public void showMoveTanksAfterAttackDiag() {
         new TanksMovementAfterAttackDiag(this).show();
