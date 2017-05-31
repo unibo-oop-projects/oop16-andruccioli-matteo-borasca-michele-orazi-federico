@@ -51,13 +51,7 @@ public final class GameLoader {
     private static final GameLoader SINGLETON = new GameLoader();
 
     private GameLoader() {
-        this.statesSet = new TreeSet<>((State st1, State st2) -> {
-                                                    final Random rand = new Random();
-                                                    return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
-                                                });
-        this.regionsSet = new HashSet<>();
-        this.playersList = Optional.empty();
-        this.alreadyCalled = false;
+        this.buildNewGame();
     }
 
     /**
@@ -176,13 +170,7 @@ public final class GameLoader {
      * to close the game but not the program.
      */
     public void gameClosed() {
-        this.alreadyCalled = false;
-        this.statesSet = new TreeSet<>((State st1, State st2) -> {
-                                            final Random rand = new Random();
-                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
-                                        });
-        this.regionsSet = new HashSet<>();
-        this.playersList = Optional.empty();
+        this.buildNewGame();
     }
 
     private void initializeManagers() {
@@ -212,6 +200,16 @@ public final class GameLoader {
             this.playersList.get().shift();
         }
         this.playersList.get().setHead(0);
+    }
+
+    private void buildNewGame() {
+        this.alreadyCalled = false;
+        this.statesSet = new TreeSet<>((State st1, State st2) -> {
+                                            final Random rand = new Random();
+                                            return (st1.hashCode() - st2.hashCode()) + rand.nextInt();
+                                        });
+        this.regionsSet = new HashSet<>();
+        this.playersList = Optional.empty();
     }
 
 }
