@@ -12,6 +12,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.TreeItem;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -80,7 +81,7 @@ public class PlayerSetup extends Application {
         startGameIcon.setFitWidth(BATTLE_ICON_SIZE);
         startGame.setGraphic(startGameIcon);
         mapChooser.setPromptText("Select a map.");
-        mapChooser.getStyleClass().add("combo-box");
+        //mapChooser.getStyleClass().add("combo-box");
         container.getChildren().addAll(mapChooser, startGame);
         footerPanel.getChildren().add(container);
         footerPanel.setAlignment(Pos.CENTER);
@@ -96,6 +97,10 @@ public class PlayerSetup extends Application {
         mainPane.setTop(headerPane);
         mainPane.setCenter(playerView);
         mainPane.setBottom(footerPanel);
+
+        /* Add icon */
+        final Image icon = new Image(PlayerSetup.class.getResource("/images/icon.png").toExternalForm());
+        stage.getIcons().add(icon);
 
         stage.setResizable(false);
         stage.show();

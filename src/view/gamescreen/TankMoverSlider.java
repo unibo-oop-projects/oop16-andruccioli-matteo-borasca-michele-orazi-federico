@@ -23,7 +23,7 @@ public class TankMoverSlider extends TankSlider {
 
     @Override
     public void setMax() {
-       this.setMax(ViewImpl.getIstance().getFromState().get().getTanks() - 1);
+       this.setMax(ViewImpl.getIstance().getOriginState().get().getTanks() - 1);
     }
 
 }

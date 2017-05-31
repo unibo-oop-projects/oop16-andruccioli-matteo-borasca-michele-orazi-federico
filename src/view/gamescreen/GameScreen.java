@@ -6,6 +6,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import view.ViewImpl;
 
 /**
@@ -49,7 +50,10 @@ public class GameScreen extends Application {
         mainPane.setBottom(new VBox(footerPlayerInfo, footerBattleInfo));
         stage.setScene(scene);
         stage.setResizable(false);
-        stage.setFullScreen(true);
+        //stage.setFullScreen(true);
+        stage.setMaximized(true);
+        stage.initStyle(StageStyle.UNDECORATED);
+        stage.centerOnScreen();
         //stage.fullScreenExitKeyProperty().set(KeyCombination.NO_MATCH);
         stage.show();
 
