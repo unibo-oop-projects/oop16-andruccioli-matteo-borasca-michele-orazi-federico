@@ -31,11 +31,11 @@ public class TestMemento {
         ModelMemento memento;
         memento = new ModelMemento(tf.getPlayers(), new HashSet<State>(tf.getStatesMap().values()), tf.getRegions(), new ArrayList<BonusCard>(), MapType.ClassicMap);
         CareMementoTaker.getInstance().addMemento(memento);
-        LoadingManager.getInstance().saveGame(memento, "testMem");
+        LoadingManager.getInstance().saveGame(memento, "testMemento");
         memento = null;
 
         memento = LoadingManager.getInstance()
-                .loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + "\\testMem.rsk"));
+                .loadGame(new File(LoadingManager.getInstance().getSaveDirectory() + File.separator + "testMemento.rsk"));
 
         assertEquals(memento.getCards(), Collections.EMPTY_LIST);
         assertEquals(memento.getPlayers().size(), 3);

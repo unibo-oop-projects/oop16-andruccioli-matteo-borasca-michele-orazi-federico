@@ -31,7 +31,7 @@ public class FileChooserHandler implements EventHandler<MouseEvent> {
         fileChooser.setInitialDirectory(Files.notExists(Paths.get(DEFAULT_PATH), LinkOption.NOFOLLOW_LINKS) ? new File(System.getProperty("user.home")) : new File(DEFAULT_PATH));
 
         /* Defining files type restriction */
-        final FileChooser.ExtensionFilter extFilterRSK = new ExtensionFilter("RSK files (*.rsk)", "*.RSK");
+        final FileChooser.ExtensionFilter extFilterRSK = new ExtensionFilter("RSK files (*.rsk)", "*.rsk");
         fileChooser.getExtensionFilters().add(extFilterRSK);
 
         final File f = fileChooser.showOpenDialog(((JFXButton) e.getSource()).getScene().getWindow());

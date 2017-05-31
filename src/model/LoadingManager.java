@@ -15,7 +15,7 @@ import java.nio.file.Paths;
  */
 public final class LoadingManager {
 
-    private final Path saveDirectory = Paths.get(System.getProperty("user.home"), "//.risk");
+    private final Path saveDirectory = Paths.get(System.getProperty("user.home"), File.separator, ".risk");
 
     private static final LoadingManager SINGLETON = new LoadingManager();
 
@@ -47,7 +47,7 @@ public final class LoadingManager {
      */
     public void saveGame(final ModelMemento memento, final String fileName) {
         try {
-            final FileOutputStream fileOut = new FileOutputStream(this.saveDirectory.toString() + "\\" + fileName + ".rsk");
+            final FileOutputStream fileOut = new FileOutputStream(this.saveDirectory.toString() + File.separator + fileName + ".rsk");
             final ObjectOutputStream out = new ObjectOutputStream(fileOut);
             out.writeObject(memento);
             out.close();
