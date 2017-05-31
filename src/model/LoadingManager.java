@@ -41,7 +41,7 @@ public final class LoadingManager {
     /**
      * 
      * @param memento
-     *            The memento to save.
+     *            The {@link model.ModelMemento} to save.
      * @param fileName
      *            The name of the file in which need to be saved.
      */
@@ -62,7 +62,7 @@ public final class LoadingManager {
      * @param file
      *          The path where the file is stored.
      * @return
-     *          The ModelMemento saved in that file.
+     *          The {@link model.ModelMemento} saved in that file.
      */
     public ModelMemento loadGame(final File file) {
         ModelMemento memento = null;
