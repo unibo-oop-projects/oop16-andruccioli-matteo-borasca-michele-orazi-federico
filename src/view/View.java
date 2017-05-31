@@ -37,7 +37,7 @@ public interface View {
      *                      the map type.
      * 
      */
-    void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map);
+    void setGameList(CircularList<? extends PlayerInfo> circularList, Set<? extends StateInfo> set, Optional<MapType> map);
 
     /**
      * 
@@ -83,7 +83,7 @@ public interface View {
      *                   List of pair with State selected by AI linked with the number of tanks to add in it.
      * 
      */
-    void updateStates(final List<StateInfo> assignment);
+    void updateStates(List<StateInfo> assignment);
 
     /**
      * 
@@ -93,7 +93,7 @@ public interface View {
      *                  List of pair containing two integer that are the value of dice thrown by players or AI.
      * 
      */
-    void updateDice(final List<Pair<Integer, Integer>> diceValue);
+    void updateDice(List<Pair<Integer, Integer>> diceValue);
 
     /**
      * 
@@ -103,7 +103,7 @@ public interface View {
      *               An error message to be displayed.
      * 
      */
-    void printError(final String error);
+    void printError(String error);
 
     /**
      * 
@@ -134,14 +134,14 @@ public interface View {
      *              String to be added to the log.
      * 
      */
-    void updateLog(final String msg);
+    void updateLog(String msg);
 
     /**
      * Disables or enable all components.
      * @param check
      *             true to disable, false to enable.
      */
-    void disableAllComponents(final boolean check);
+    void disableAllComponents(boolean check);
 
     /**
      * Shows a dialog message.
