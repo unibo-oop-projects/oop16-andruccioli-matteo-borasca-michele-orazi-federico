@@ -1,0 +1,731 @@
+Found a 62 line (239 tokens) duplication in the following files: 
+Starting at line 375 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 707 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        AimManager.getInstance().resetInitCalled();
+    }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+        @Override
+        public void disableAllComponents(final boolean check) { }
+
+        @Override
+        public void showMovementDialog() { }
+
+    };
+
+}
+=====================================================================
+Found a 62 line (232 tokens) duplication in the following files: 
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 200 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+Starting at line 375 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 707 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        assertSame("Incorrect status", ControllerFactory.getController().getGameStatus(), Status.DEPLOYMENT);
+    }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+        @Override
+        public void disableAllComponents(final boolean check) { }
+
+        @Override
+        public void showMovementDialog() { }
+
+    };
+
+}
+=====================================================================
+Found a 61 line (231 tokens) duplication in the following files: 
+Starting at line 88 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 85 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+Starting at line 202 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+Starting at line 376 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 709 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+    }
+
+    private final View dummyView = new View() {
+
+        @Override
+        public void startView() { }
+
+        @Override
+        public void setGameList(final CircularList<? extends PlayerInfo> circularList, final Set<? extends StateInfo> set, final Optional<MapType> map) { }
+
+        @Override
+        public void updateStates() { }
+
+        @Override
+        public void updateInfoPlayer() { }
+
+        @Override
+        public void deployTanks() { }
+
+        @Override
+        public void revertAction() {
+            System.out.println("Exception catched from TanksAnalyst.");
+        }
+
+        @Override
+        public void updateStates(final List<StateInfo> assignment) { }
+
+        @Override
+        public void updateDice(final List<Pair<Integer, Integer>> diceValue) { }
+
+        @Override
+        public void printError(final String error) {
+            System.out.println(error);
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+
+        @Override
+        public void disableAllComponents(final boolean check) { }
+
+        @Override
+        public void showMovementDialog() { }
+
+    };
+
+}
+=====================================================================
+Found a 15 line (159 tokens) duplication in the following files: 
+Starting at line 74 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 118 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+    public void testInitialization() {
+        definedSet0.addAll(Arrays.asList(reg0, reg1));
+        definedSet1.addAll(Arrays.asList(reg0, reg2));
+        definedSet2.addAll(Arrays.asList(reg0, reg3));
+        definedSet3.addAll(Arrays.asList(reg1, reg2));
+        undefinedSet0.addAll(Arrays.asList(reg1, reg3));
+        undefinedSet1.addAll(Arrays.asList(reg2, reg3));
+
+        final List<Set<Region>> definedAvailableRegion = new LinkedList<>(
+                Arrays.asList(definedSet0, definedSet1, definedSet2, definedSet3));
+        final List<Set<Region>> undefinedAvailableRegion = new LinkedList<>(
+                Arrays.asList(undefinedSet0, undefinedSet1));
+
+        final CircularList<Player> cPList = new CircularListImpl<>(pList);
+        HistoryLog.getLog().registerView(this.dummyView);
+=====================================================================
+Found a 12 line (131 tokens) duplication in the following files: 
+Starting at line 51 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimFactoryImpl.java
+Starting at line 75 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 119 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+        definedSet0.addAll(Arrays.asList(reg0, reg1));
+        definedSet1.addAll(Arrays.asList(reg0, reg2));
+        definedSet2.addAll(Arrays.asList(reg0, reg3));
+        definedSet3.addAll(Arrays.asList(reg1, reg2));
+        undefinedSet0.addAll(Arrays.asList(reg1, reg3));
+        undefinedSet1.addAll(Arrays.asList(reg2, reg3));
+
+        final List<Set<Region>> definedAvailableRegion = new LinkedList<>(
+                Arrays.asList(definedSet0, definedSet1, definedSet2, definedSet3));
+        final List<Set<Region>> undefinedAvailableRegion = new LinkedList<>(
+                Arrays.asList(undefinedSet0, undefinedSet1));
+        final AimFactoryImpl aF = new AimFactoryImpl(definedAvailableRegion, undefinedAvailableRegion, DEFAULT_STATES,
+=====================================================================
+Found a 13 line (119 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 40 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBonusInPlayer.java
+
+    private final State state5 = new StateImpl("State5", reg);
+
+    private final BonusFactory bf = new BonusFactoryImpl();
+    private final BonusCard j = bf.getJolly();
+    private final BonusCard art1 = bf.getArtillery(state0);
+    private final BonusCard art2 = bf.getArtillery(state1);
+    private final BonusCard art3 = bf.getArtillery(state2);
+    private final BonusCard inf1 = bf.getInfantry(state2);
+    private final BonusCard inf2 = bf.getInfantry(state3);
+    private final BonusCard inf3 = bf.getInfantry(state4);
+    private final BonusCard cav1 = bf.getCavalry(state3);
+    private final BonusCard cav2 = bf.getCavalry(state4);
+    private final BonusCard cav3 = bf.getCavalry(state5);
+=====================================================================
+Found a 11 line (112 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimAchievedMethods.java
+Starting at line 73 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimAchievedMethods.java
+
+        this.tay.setAim(new UndefinedConquerAim(regions, this.tay));
+        assertFalse(this.tay.getAim().aimAchieved());
+        this.tay.addRegion(reg0);
+        this.tay.addRegion(reg2);
+        this.tay.addRegion(reg3);
+        assertFalse(this.tay.getAim().aimAchieved());
+        this.tay.addRegion(reg1);
+        assertTrue(this.tay.getAim().aimAchieved());
+        this.tay.removeRegion(reg3);
+        assertTrue(this.tay.getAim().aimAchieved());
+        this.tay.removeRegion(reg2);
+=====================================================================
+Found a 11 line (108 tokens) duplication in the following files: 
+Starting at line 171 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+Starting at line 186 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+
+        this.state6.addTanks(HIGHEST_TANK_NUM);
+
+        this.states.forEach(
+                s -> System.out.printf(s.getName() + " " + s.getTanks() + " " + s.getPlayer().getName() + "\n"));
+
+        // try doing multiple attack
+        assertFalse(AIManager.getInstance().createBattleMap());
+        AIManager.getInstance().createBattleMap();
+        AIManager.getInstance().attack();
+        assertFalse(this.state6.getTanks() == (HIGHEST_TANK_NUM) && this.state5.getTanks() == numTank
+                && this.state7.getTanks() == numTank);
+=====================================================================
+Found a 11 line (103 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 43 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+
+    private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+            new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+            new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.HUMAN),
+            new ImmutableTriple<>("Ian McKellen", Color.BLACK, ControlType.HUMAN),
+            new ImmutableTriple<>("Emma Watson", Color.RED, ControlType.HUMAN));
+
+    /**
+     * Tests synchronization between {@link controller.StatesArmer} and {@link controller.TanksAnalyst}.
+     */
+    @Test
+    public void testStatesArmer() {
+=====================================================================
+Found a 5 line (98 tokens) duplication in the following files: 
+Starting at line 55 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestGameLoader.java
+Starting at line 167 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestModelImpl.java
+
+    private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+            new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+            new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.AI),
+            new ImmutableTriple<>("Ian McKellen", Color.BLACK, ControlType.AI),
+            new ImmutableTriple<>("Emma Watson", Color.RED, ControlType.HUMAN));;
+=====================================================================
+Found a 12 line (95 tokens) duplication in the following files: 
+Starting at line 29 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAttackManager.java
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAttackManager.java
+
+            am.attackStateCheck(tf.getStatesMap().get(ITALY), tf.getStatesMap().get(GERMANY), 3);
+        } catch (IllegalArgumentException e) {
+            e.printStackTrace();
+        }
+        try {
+            am.evaluateResults();
+        } catch (GameOverException e) {
+            System.out.println(tf.getPlayers().getHead().getName() + " has won the game! His objective was "
+                    + tf.getPlayers().getHead().getAim().toString());
+        }
+        System.out.println("Conquered: " + am.hasConquered());
+        if (am.hasConquered()) {
+=====================================================================
+Found a 9 line (89 tokens) duplication in the following files: 
+Starting at line 72 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 71 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+
+                assertSame("Incorrect status", ControllerFactory.getController().getGameStatus(), Status.INITIALIZATION);
+                final Map<StateInfo, Integer> tmpMap = new HashMap<>();
+                tmpMap.put(model.getActualPlayer().getStates().stream().findFirst().get(), model.getActualPlayer().getTanksToDeploy());
+                final TanksAnalyst tanksAnalyst = new TanksAnalyst(model, this.dummyView, tmpMap);
+                tanksAnalyst.start();
+                try {
+                    Thread.sleep(WAITING_TIME);
+                } catch (InterruptedException e1) { }
+            } else if (model.getActualPlayer().playerType() == ControlType.AI) {
+=====================================================================
+Found a 9 line (86 tokens) duplication in the following files: 
+Starting at line 53 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBonusInPlayer.java
+
+    private final Region reg = new RegionImpl("TestRegion", 0);
+    private final State state0 = new StateImpl("State0", reg);
+    private final State state1 = new StateImpl("State1", reg);
+    private final State state2 = new StateImpl("State2", reg);
+    private final State state3 = new StateImpl("State3", reg);
+    private final State state4 = new StateImpl("State4", reg);
+    private final State state5 = new StateImpl("State5", reg);
+
+    private final BonusFactory bf = new BonusFactoryImpl();
+=====================================================================
+Found a 6 line (84 tokens) duplication in the following files: 
+Starting at line 82 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBonusInPlayer.java
+Starting at line 159 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBonusInPlayer.java
+
+                .forEach(bc -> tay.addBonusCard(bc));
+        assertTrue(this.tay.getBonusCardsList()
+                .containsAll(Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1, cav2, cav3)));
+        assertEquals(this.tay.getBonusCardsList().size(),
+                Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1, cav2, cav3).size());
+    }
+=====================================================================
+Found a 10 line (82 tokens) duplication in the following files: 
+Starting at line 95 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 118 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().init(states);
+
+        // at this point the deck should contain 8 elements:
+        // 2Jolly+6StateBonusCard
+        assertEquals(BonusCardManager.getInstance().getDeck().size(), NUM_BONUSCARDS);
+        // the deck should contain 2 BonusCard object foreach type of bonus:
+
+        Arrays.asList(Bonus.values()).forEach(b -> assertEquals(
+                BonusCardManager.getInstance().getDeck().stream().filter(p -> p.getBonusType().equals(b)).count(),
+                NUM_BONUSCARD_PER_TYPE));
+=====================================================================
+Found a 10 line (80 tokens) duplication in the following files: 
+Starting at line 49 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimFactoryImpl.java
+Starting at line 292 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+        final Set<Region> undefinedSet1 = new HashSet<>();
+
+        definedSet0.addAll(Arrays.asList(reg0, reg1));
+        definedSet1.addAll(Arrays.asList(reg0, reg2));
+        definedSet2.addAll(Arrays.asList(reg0, reg3));
+        definedSet3.addAll(Arrays.asList(reg1, reg2));
+        undefinedSet0.addAll(Arrays.asList(reg1, reg3));
+        undefinedSet1.addAll(Arrays.asList(reg2, reg3));
+
+        final List<Set<Region>> definedAvailableRegion = new LinkedList<>(
+=====================================================================
+Found a 9 line (80 tokens) duplication in the following files: 
+Starting at line 225 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 314 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().tradeCombo(tay, new LinkedList<>(Arrays.asList(art3, art1, art2)));
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertFalse(tay.getBonusCardsList().contains(art3));
+        assertFalse(tay.getBonusCardsList().contains(art1));
+        assertFalse(tay.getBonusCardsList().contains(art2));
+
+        // ------------------------------------- testing infantry
+
+        Arrays.asList(inf1, inf2, inf3).forEach(bc -> tay.addBonusCard(bc));
+=====================================================================
+Found a 9 line (80 tokens) duplication in the following files: 
+Starting at line 262 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 328 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().tradeCombo(tay, new LinkedList<>(Arrays.asList(inf3, art2, cav1)));
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertFalse(tay.getBonusCardsList().contains(cav1));
+        assertFalse(tay.getBonusCardsList().contains(art2));
+        assertFalse(tay.getBonusCardsList().contains(inf3));
+
+        // ------------------------------------- testing jolly-artillery
+
+        Arrays.asList(art1, j, art2).stream().forEach(bc -> tay.addBonusCard(bc));
+=====================================================================
+Found a 8 line (79 tokens) duplication in the following files: 
+Starting at line 75 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 119 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 293 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+        definedSet0.addAll(Arrays.asList(reg0, reg1));
+        definedSet1.addAll(Arrays.asList(reg0, reg2));
+        definedSet2.addAll(Arrays.asList(reg0, reg3));
+        definedSet3.addAll(Arrays.asList(reg1, reg2));
+        undefinedSet0.addAll(Arrays.asList(reg1, reg3));
+        undefinedSet1.addAll(Arrays.asList(reg2, reg3));
+
+        final List<Set<Region>> definedAvailableRegion = new LinkedList<>(
+=====================================================================
+Found a 5 line (76 tokens) duplication in the following files: 
+Starting at line 286 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 342 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().tradeCombo(tay, new LinkedList<>(Arrays.asList(inf1, j, inf2)));
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertFalse(tay.getBonusCardsList().contains(j));
+        assertFalse(tay.getBonusCardsList().contains(inf1));
+        assertFalse(tay.getBonusCardsList().contains(inf2));
+=====================================================================
+Found a 10 line (73 tokens) duplication in the following files: 
+Starting at line 95 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 118 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 126 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().init(states);
+
+        // at this point the deck should contain 8 elements:
+        // 2Jolly+6StateBonusCard
+        assertEquals(BonusCardManager.getInstance().getDeck().size(), NUM_BONUSCARDS);
+        // the deck should contain 2 BonusCard object foreach type of bonus:
+
+        Arrays.asList(Bonus.values()).forEach(b -> assertEquals(
+                BonusCardManager.getInstance().getDeck().stream().filter(p -> p.getBonusType().equals(b)).count(),
+                NUM_BONUSCARD_PER_TYPE));
+=====================================================================
+Found a 10 line (67 tokens) duplication in the following files: 
+Starting at line 65 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/controller/StatesAnalyst.java
+Starting at line 48 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/controller/TanksAnalyst.java
+
+            LOGGER.info(this.getName() + " is over without exceptions.");
+        } catch (IllegalArgumentException e) {
+            this.view.revertAction();
+            this.view.printError(e.getMessage());
+            LOGGER.info(this.getName() + " is over without IllegalArgumentException.");
+        } catch (GameOverException e) {
+            this.view.showVictory();
+            LOGGER.info(this.getName() + " is over without GameOverException.");
+        }
+    }
+=====================================================================
+Found a 3 line (64 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 43 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+Starting at line 55 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestGameLoader.java
+
+    private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+            new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+            new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.HUMAN),
+=====================================================================
+Found a 3 line (63 tokens) duplication in the following files: 
+Starting at line 44 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 43 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+Starting at line 167 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestModelImpl.java
+
+    private final List<Triple<String, Color, ControlType>> playersInfo = Arrays.asList(new ImmutableTriple<>("Tom Cruise", Color.RED, ControlType.HUMAN),
+            new ImmutableTriple<>("Nicolas Cage", Color.YELLOW, ControlType.HUMAN),
+            new ImmutableTriple<>("Scarlett Johansson", Color.PURPLE, ControlType.HUMAN),
+=====================================================================
+Found a 7 line (62 tokens) duplication in the following files: 
+Starting at line 389 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 488 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size = (Arrays.asList(art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertEquals(tay.getBonusCardsList().size(), size);
+=====================================================================
+Found a 11 line (61 tokens) duplication in the following files: 
+Starting at line 389 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 415 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size = (Arrays.asList(art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertEquals(tay.getBonusCardsList().size(), size);
+
+        // ------------------------------------- testing Cavalry combo
+
+        Arrays.asList(inf1, cav1).stream().forEach(bc -> tay.addBonusCard(bc));
+=====================================================================
+Found a 8 line (60 tokens) duplication in the following files: 
+Starting at line 118 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/model/ModelImpl.java
+Starting at line 227 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestGameLoader.java
+
+    public void resetGame() {
+        GameLoader.getGameLoader().gameClosed();
+        AimManager.getInstance().resetInitCalled();
+        BonusCardManager.getInstance().resetInitCalled();
+        AttackManager.getInstance().clear();
+        DeployManager.getInstance().clear();
+        AIManager.getInstance().reset();
+    }
+=====================================================================
+Found a 11 line (60 tokens) duplication in the following files: 
+Starting at line 389 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 402 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 415 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 429 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size = (Arrays.asList(art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertEquals(tay.getBonusCardsList().size(), size);
+
+        // ------------------------------------- testing Cavalry combo
+
+        Arrays.asList(inf1, cav1).stream().forEach(bc -> tay.addBonusCard(bc));
+=====================================================================
+Found a 8 line (57 tokens) duplication in the following files: 
+Starting at line 128 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+Starting at line 194 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+
+        assertTrue(AIManager.getInstance().createBattleMap());
+
+        AttackManager.getInstance().clear();
+        AimManager.getInstance().resetInitCalled();
+        BonusCardManager.getInstance().resetInitCalled();
+        AIManager.getInstance().reset();
+        this.states.forEach(s -> s.destroyTanks(s.getTanks()));
+    }
+=====================================================================
+Found a 3 line (57 tokens) duplication in the following files: 
+Starting at line 50 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIManager.java
+Starting at line 53 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIManager.java
+
+        assertEquals(tf.getPlayers().getHead().getStates().stream().filter(st -> st.getName().equals("Middle east")).findFirst().get().getTanks(), 1);
+        assertTrue(ai.moveTanks());
+        assertEquals(tf.getPlayers().getHead().getStates().stream().filter(st -> st.getName().equals("Italy")).findFirst().get().getTanks(), 3);
+=====================================================================
+Found a 7 line (56 tokens) duplication in the following files: 
+Starting at line 389 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 402 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 415 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 429 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 468 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 488 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size = (Arrays.asList(art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertEquals(tay.getBonusCardsList().size(), size);
+=====================================================================
+Found a 6 line (55 tokens) duplication in the following files: 
+Starting at line 373 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 389 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size += (Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+=====================================================================
+Found a 7 line (55 tokens) duplication in the following files: 
+Starting at line 373 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 447 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        size += (Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1, cav2, cav3).size() - COMBO_SIZE);
+
+        chosen = BonusCardManager.getInstance().getBestCombo(tay);
+
+        BonusCardManager.getInstance().tradeCombo(tay, chosen);
+        assertEquals(tay.getTanksToDeploy(), supposedTanksToDeploy);
+        assertFalse(tay.getBonusCardsList().contains(j));
+=====================================================================
+Found a 11 line (53 tokens) duplication in the following files: 
+Starting at line 130 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 542 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+                NUM_BONUSCARD_PER_TYPE));
+        Arrays.asList(inf4, inf5, cav4).stream()
+                .forEach(bc -> assertFalse(BonusCardManager.getInstance().getDeck().contains(bc)));
+        BonusCardManager.getInstance().resetInitCalled();
+    }
+
+    /**
+     * Test the correctness of BonusCardManager assignments.
+     */
+    @Test
+    public void testCardAssignment() {
+=====================================================================
+Found a 18 line (52 tokens) duplication in the following files: 
+Starting at line 121 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestStatesArmerSynchronization.java
+Starting at line 118 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/controller/TestTanksDealerSynchronization.java
+Starting at line 235 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAIAttack.java
+Starting at line 409 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 742 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 79 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/utils/TestHistoryLog.java
+
+        }
+
+        @Override
+        public void showVictory() { }
+
+        @Override
+        public void deployPhaseFinished() { }
+
+        @Override
+        public void aIAttackPhaseFinished() { }
+
+        @Override
+        public void updateLog(final String msg) {
+            System.out.println(msg);
+        }
+
+        @Override
+        public void drawMap() { }
+=====================================================================
+Found a 4 line (52 tokens) duplication in the following files: 
+Starting at line 532 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 539 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+        BonusCardManager.getInstance().init(states);
+        assertEquals(BonusCardManager.getInstance().getDeck().size(), NUM_BONUSCARDS);
+        assertEquals(BonusCardManager.getInstance().getDeck(),
+                Arrays.asList(j, art1, art2, art3, inf1, inf2, inf3, cav1));
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/view/dialogs/TanksMovementDiag.java
+Starting at line 52 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/view/dialogs/TanksMovementDiag.java
+
+        DIAG_CONTENT.setHeading(TITLE);
+        DIAG_CONTENT.setBody(BODY);
+        DIAG_CONTENT.setActions(OK_BUTTON, NO_BUTTON);
+        OK_BUTTON.getStyleClass().add(BUTTON_STYLE);
+        NO_BUTTON.getStyleClass().add(BUTTON_STYLE);
+        this.setOverlayClose(false);
+        this.registerListeners(); 
+    }
+=====================================================================
+Found a 11 line (51 tokens) duplication in the following files: 
+Starting at line 625 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+Starting at line 636 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestBCM.java
+
+            fail("call tradeCombo(final Player player, final List<BonusCard> combo) passing a null combo should raise an exception!");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            fail(ERR);
+        }
+
+        // testing tradeCombo method passing an invalid combo (wrong num of
+        // BonusCard contained ) as argument
+        try {
+            BonusCardManager.getInstance().tradeCombo(tay, Arrays.asList(j, inf1));
+=====================================================================
+Found a 6 line (50 tokens) duplication in the following files: 
+Starting at line 32 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimAchievedMethods.java
+Starting at line 47 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+    private final Region reg0 = new RegionImpl("TestRegion0", 0);
+    private final Region reg1 = new RegionImpl("TestRegion1", 0);
+    private final Region reg2 = new RegionImpl("TestRegion2", 0);
+    private final Region reg3 = new RegionImpl("TestRegion3", 0);
+
+    private final State state0 = new StateImpl("State0", reg0);
+=====================================================================
+Found a 10 line (50 tokens) duplication in the following files: 
+Starting at line 165 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+Starting at line 175 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-andruccioli-matteo-borasca-michele-orazi-federico/src/tests/model/TestAimManager.java
+
+            fail("call init passing an empty undefinedAvailableRegion should raise an exception!");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch (Exception e) {
+            fail(WRONG_EX);
+        }
+
+        try {
+            AimManager.getInstance().init(definedAvailableRegion, undefinedAvailableRegion, DEFAULT_STATES,
+                    DEFAULT_STATES_GARRISON, null);
